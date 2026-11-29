@@ -7,7 +7,7 @@ FINAL TRANSACTION PROPOSAL: **BUY**
 ## Verdict
 MODIFY
 
-新倉（TSM 不在 held_tickers.txt）。方向同意，但現價 $353.34 不進場：只掛回落限價單，第二批加碼本次不核准。
+新倉（TSM 不在 held_tickers.txt）。方向同意，但現價 $353.34 不追價，僅掛回落限價單；第二批加碼本次不核准。
 
 ## Final trade card
 | Field | Value |
