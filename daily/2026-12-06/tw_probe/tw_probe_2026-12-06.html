@@ -1,0 +1,4488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trading Scan — TW_PROBE — 2026-12-06</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .verdict-BUY  { background: #dcfce7; color: #166534; }
+  .verdict-HOLD { background: #fef3c7; color: #92400e; }
+  .verdict-SELL { background: #fee2e2; color: #991b1b; }
+  .verdict-UNKNOWN { background: #f3f4f6; color: #374151; }
+  details > summary { cursor: pointer; }
+  details[open] > summary { margin-bottom: 0.5rem; }
+  .agent-prose h1, .agent-prose h2, .agent-prose h3 { font-weight: 600; margin-top: 1rem; margin-bottom: 0.5rem; }
+  .agent-prose h1 { font-size: 1.5rem; }
+  .agent-prose h2 { font-size: 1.25rem; }
+  .agent-prose h3 { font-size: 1.1rem; }
+  .agent-prose p { margin-bottom: 0.5rem; line-height: 1.5; }
+  .agent-prose ul { list-style-type: disc; margin-left: 1.5rem; margin-bottom: 0.5rem; }
+  .agent-prose ol { list-style-type: decimal; margin-left: 1.5rem; margin-bottom: 0.5rem; }
+  .agent-prose table { border-collapse: collapse; margin: 0.75rem 0; font-size: 0.875rem; }
+  .agent-prose th, .agent-prose td { border: 1px solid #d1d5db; padding: 0.375rem 0.75rem; text-align: left; }
+  .agent-prose th { background: #f9fafb; font-weight: 600; }
+  .agent-prose code { background: #f3f4f6; padding: 0.1rem 0.25rem; border-radius: 0.25rem; font-size: 0.875rem; }
+  .agent-prose pre { background: #1f2937; color: #f9fafb; padding: 0.75rem; border-radius: 0.375rem; overflow-x: auto; font-size: 0.85rem; margin: 0.5rem 0; }
+  .agent-prose strong { font-weight: 600; }
+  nav a { color: #2563eb; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+<header class="bg-slate-900 text-white p-6 shadow-md">
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-3xl font-bold">交易掃描 — TW_PROBE</h1>
+    <p class="text-slate-300 text-sm mt-1">as of 2026-12-06 · 產生於 2026-12-06 15:29</p>
+  </div>
+</header>
+
+<nav class="bg-slate-100 border-b border-slate-300 p-3 sticky top-0 z-10">
+  <div class="max-w-6xl mx-auto flex flex-wrap gap-3 text-sm">
+    <a href="#sector-overview" class="font-semibold">族群總覽</a>
+    <a href="#ticker-6510_TWO" class="px-2 py-1 rounded verdict-HOLD">6510.TWO</a>
+<a href="#ticker-6223_TWO" class="px-2 py-1 rounded verdict-HOLD">6223.TWO</a>
+<a href="#ticker-6515_TW" class="px-2 py-1 rounded verdict-HOLD">6515.TW</a>
+<a href="#ticker-6217_TWO" class="px-2 py-1 rounded verdict-HOLD">6217.TWO</a>
+    <a href="../HOWTO_READ.html" class="ml-auto text-blue-700 hover:underline" target="_blank">📖 閱讀指南</a>
+  </div>
+</nav>
+
+<main class="max-w-6xl mx-auto p-6">
+
+  <section id="sector-overview" class="mb-10 bg-white rounded-lg shadow p-6">
+    <h2 class="text-2xl font-bold mb-4">族群總覽 (Sector overview)</h2>
+    <div class="agent-prose text-sm">
+      <h1>Sector report — tw_probe as of 2026-12-06</h1>
+<h2>Ranking table</h2>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Ticker</th>
+<th>Verdict</th>
+<th>Conviction</th>
+<th>R:R</th>
+<th>Size</th>
+<th>Horizon</th>
+<th>Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6510.TWO</td>
+<td>HOLD (REJECT)</td>
+<td>M</td>
+<td>~0.7（1.5×ATR 停損下）</td>
+<td>0% NAV</td>
+<td>戰術數日~數週；基本面 1–2 季</td>
+<td>站回 MA50 $2,912.90 且量增，或跌破 $2,485／與 6223、6515 同步走弱</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6223.TWO</td>
+<td>HOLD (REJECT)</td>
+<td>M</td>
+<td>~0.47</td>
+<td>0% NAV</td>
+<td>數天~2 週；基本面 1–2 季</td>
+<td>11 月營收公布或 FOMC 後首個收盤站上 $5,060（MA200）或跌破 $4,525</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6515.TW</td>
+<td>HOLD (REJECT)</td>
+<td>L</td>
+<td>~0.67（T1）／1.3（T2）</td>
+<td>0% NAV</td>
+<td>數日~2 週；基本面數季</td>
+<td>11 月營收 ≥15 億且 YoY&gt;80%，FOMC 落地後帶量站穩 $4,370</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6217.TWO</td>
+<td>HOLD（Phase-1-only stub）</td>
+<td>N/A</td>
+<td>N/A（無進出場價位）</td>
+<td>0% NAV</td>
+<td>N/A</td>
+<td>11 月營收續驗（約 12/10）；央行 12 月理監事會議</td>
+</tr>
+</tbody>
+</table>
+<p>四者皆無 BUY，verdict 一致為 REJECT／空手觀望，0% NAV。排序依「conviction → R:R」機械規則：6510 與 6223 同為 MEDIUM，以 R:R 分出 6510 排前；6515 為 LOW 信心排第三；6217 因僅完成 Phase 1（1/5 positive-pick 條件達標，基本面轉弱、價格遠低於 MA50），未進入完整辯論流程，排最末。</p>
+<h2>共識最佳標的（Consensus top pick）</h2>
+<p>本次無共識做多標的——四個標的的最終判定皆為 REJECT，無任何一家進入可執行的 LONG 交易卡。若改以「論點支柱成立比例、最接近轉多」為標準而非機械排序，<strong>6223.TWO</strong> 的論據品質最高：四根支柱中營收動能（10 月 YoY +92.7%、MoM +8.98%）與擴產期毛利率（54.7%→61.7%）兩根已成立，且升級條件明確（11 月營收 YoY≥70% 且收盤帶量站上 $5,060）。6510.TWO 僅 1/4 支柱成立（估值與現金流品質均待驗證），6515.TW 則 0/4 支柱成立、資料品質最弱（52 週高點缺口原因未查證）。换言之，依機械規則 6510 排名第一，但若衡量「哪個標的轉多的基本面證據最紮實」，6223.TWO 更值得優先追蹤。</p>
+<h2>逆向標的（Contrarian pick）</h2>
+<p>不適用。四個標的方向判定一致（皆為 NEUTRAL／REJECT，無人獨排眾議喊 BUY），沒有標的與同業分歧到足以構成逆向機會。6217.TWO 雖最弱，但這是「連基本面篩選都未過」的弱勢確認，而非逆向多頭論點。</p>
+<h2>配對交易構想（Pairs trade idea）</h2>
+<p>目前無法建立配對交易，因四者皆無多頭或空頭部位（verdict 皆為 REJECT，非 SHORT）。僅能提出條件性構想：若未來 6223.TWO 先滿足轉多條件（11 月營收確認、站穩 MA200）而 6515.TW 仍未解決資料品質疑慮與均線空頭排列（低於 MA50 13.7%、MA200 43.0%），可考慮 <strong>Long 6223.TWO／Short 6515.TW</strong>，隔離同業共同的探針卡需求敘事，聚焦兩者執行力與估值透明度的相對差異。此構想目前未觸發，僅作觀察清單記錄。</p>
+<h2>產業層面觀察</h2>
+<ul>
+<li><strong>共同催化劑</strong>：2026-12-08~10 FOMC 利率決議；約 12/10 前後 11 月營收公布（6510、6223、6515 均在此窗口）；12/17 參議院出口管制聽證（對 6515 影響最直接，對 6223、6510 為間接傳導）。</li>
+<li><strong>共同風險</strong>：三家估值偏貴（6510 trailing P/E 62.5x、6223 trailing P/E 86.5x、6515 依管理層指引約 32–35x），且現金流品質同步轉弱（應收帳款、存貨天數同步拉長，FCF/NI 均低於 0.9），技術面皆未站穩 MA50/MA200。</li>
+<li><strong>擁擠度（Crowding）</strong>：多方論據高度互相引用——6510 引 6223「滿載」與 6515「法說」佐證需求，6223、6515 亦互引同業數據。此種交叉驗證敘事一致性高，代表市場敘事擁擠：一旦其中一家出貨或訂單出現疑慮，另兩家的多頭論點可能同步失效（12-04 6510 長黑即是此風險的初步訊號）。</li>
+<li><strong>相關性集群</strong>：6510.TWO、6223.TWO、6515.TW 同屬探針卡／半導體測試介面供應鏈，營收與股價同向性高，應視為單一主題曝險而非三個獨立標的。6217.TWO 基本面獨立疲弱（連續三年虧損、10 月營收 YoY -11.03%），與前三者相關性低，屬獨立尾部風險而非同集群。</li>
+</ul>
+<h2>行動順序</h2>
+<p>若未來要對本產業採取行動，建議順序：<br />
+1. <strong>6223.TWO</strong> 優先——支柱成立比例最高，11 月營收與 MA200 攻防在約 12/10 前後即可驗證，是最快能取得「確認或否決」訊號的標的。<br />
+2. <strong>6510.TWO</strong> 次之——需同時觀察是否隨 6223、6515 同步走弱（確認 12-04 長黑屬板塊輪動而非個股出貨），再決定是否延後或提前重啟評估。<br />
+3. <strong>6515.TW</strong> 第三——在重啟評估前，須先查證 52 週高點至現價 -66% 落差的原因與 Q2 權益增加來源，資料品質問題必須解決，否則任何價位觸發都不應進場。<br />
+4. <strong>6217.TWO</strong> 維持排除，除非基本面出現反轉（11 月營收轉正、重新進入 Phase 2-4 完整流程）。</p>
+<h2>產業風險預算</h2>
+<p>目前四者 0% NAV，建議本產業整體曝險上限維持 0%。若未來 6223.TWO 或 6510.TWO 觸發轉多條件，考量 6510/6223/6515 高度同向、共同催化劑集中於 12 月上旬同一窗口，建議即使多個標的同時轉多，產業合計曝險仍不超過 <strong>3% NAV</strong>，且單一標的不超過其各自投資計畫所載上限（6223、6510 約半倉以下，6515 約半倉），以避免對單一探針卡需求敘事形成過度集中的押注。</p>
+<p>SECTOR REPORT COMPLETE</p>
+    </div>
+  </section>
+
+  
+<section id="ticker-6510_TWO" class="mb-10 bg-white rounded-lg shadow overflow-hidden">
+
+  <div class="flex items-start justify-between p-6 border-b border-slate-200 verdict-HOLD">
+    <div>
+      <h2 class="text-3xl font-bold">6510.TWO</h2>
+      <p class="text-sm mt-1 opacity-80">中華精測 (6510) — 探針卡龍頭</p>
+    </div>
+    <div class="text-right">
+      <div class="text-4xl font-bold">HOLD</div>
+      <div class="text-sm opacity-80 mt-1">REJECT</div>
+    </div>
+  </div>
+
+  <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">價格 + 技術指標 (2 年)</h3>
+      <div id="chart-6510_TWO" style="height: 380px;"></div>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">最終決策 (Final decision)</h3>
+      <div class="agent-prose text-sm bg-slate-50 p-4 rounded border border-slate-200">
+        <p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Final decision — 6510.TWO as of 2026-12-06</h1>
+<h2>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></h2>
+<p>持倉狀態：6510.TWO 不在 <code>held_tickers.txt</code>，屬新倉，走 A 框架。第一行的 HOLD 在此代表「空手觀望、不動作」，不是續抱既有部位。</p>
+<h2>Verdict</h2>
+<p>REJECT</p>
+<h2>Final trade card</h2>
+<p>不適用（REJECT，不建倉、不設觀察倉）。</p>
+<h2>Dealbreaker</h2>
+<ol>
+<li><strong>估值支撐建立在最不可靠的數字上</strong>：以可與 Q1–Q3 累計 EPS 約 42 對帳的 FY2026 EPS 61.83 計，現價 $2,635 的 P/E 約 42x，不是 24x。多方的 base case（24x × 109.85 ≈ $2,636）等於承認現價已反映共識，上漲只能靠本益比擴張。</li>
+<li><strong>停損放不進波動裡</strong>：ATR14 約 $269.56（現價 10.2%）。Aggressive 提議的 $2,485 停損距進場區中點 $2,645 僅 $160，約 0.6 倍 ATR，FOMC 當週一根日 K 就能掃掉；改用 1.5 倍 ATR 停損（約 $400），到 T1 $2,912.90 的 R:R 掉到約 0.7，低於 LONG 1.5 的門檻。兩種設法都不成立。</li>
+<li><strong>趨勢未翻</strong>：價格在 MA20、MA50、MA200 之下，MA50 下彎，12-04 放量長黑後剛好壓在 $2,630–$2,660 防守區上。</li>
+</ol>
+<h2>Risk debate adjudication</h2>
+<ul>
+<li>Aggressive's strongest point：成長是實的，且有同業交叉驗證（11 月營收年增 101%、Q3 年增 53%、6515 與 6223 產能吃緊）；等站回 MA50 才進場，確實要先讓出約 10% 的漲幅。</li>
+<li>Conservative's strongest point：$2,130 作為退出點等於容忍 19.2% 虧損，太寬；FOMC（12-09~10）對高本益比成長股是主要風險，不是普通行事曆項目。</li>
+<li>Net：I weight neutral more here because 兩邊都同意不該重倉，分歧只剩「要不要搶跑」。Aggressive 的 R:R 1.9 只在停損小於日常波動時才算得出來；conservative 的情境機率沒有依據，但結論（不開新倉）站得住。我比 neutral 再收緊一步：不採 ≤1/8 觀察倉，沒有停損框架的小倉位是紀律漏洞。讓出 MA50 之前那段漲幅，是換取結構確認的代價，我接受。</li>
+</ul>
+<h2>論點支柱</h2>
+<table>
+<thead>
+<tr>
+<th>支柱</th>
+<th>進場所需的預期</th>
+<th>現況</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>營收與獲利動能</td>
+<td>營收年增 &gt;50%，季度 EPS 逐季上升</td>
+<td>11 月營收年增 101%；Q3 年增 53%；EPS 10.43 → 14.80 → 16.75</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>估值有獲利支撐</td>
+<td>FY2027 EPS 可達 90–100，forward P/E ≤30x</td>
+<td>FY2026 P/E 約 42x；forwardEps 109.85 無法對帳</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>獲利品質</td>
+<td>FCF/NI ≥0.9，存貨天數不再拉長</td>
+<td>H1'26 FCF/NI 0.55、TTM 0.81；存貨天數 134 → 173 天；應收 +53%</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>價格結構</td>
+<td>收盤站回 MA50 且量增</td>
+<td>三條均線之下，MA50 $2,912.90 下彎，12-04 量為 10 日均量 1.35x 的長黑</td>
+<td>已失效</td>
+</tr>
+</tbody>
+</table>
+<p>四根只有一根成立，一根已失效，不足以開新倉。</p>
+<h2>論點失效條件</h2>
+<p>此處是「多方論點徹底作廢、從觀察名單移除」的條件，與價格無關：<br />
+- 若 Q4'26 財報存貨天數高於 173 天，且 TTM FCF/NI 仍低於 0.8 → 獲利品質支柱失效，停止追蹤多方設定。<br />
+- 若 12 月營收年增低於 50%，或 Q4 EPS 低於 Q3 的 16.75 → 動能支柱失效（FY2026 EPS 約 62 的推算同時落空）。<br />
+- 若 Q4 財報後分析師 FY2027 EPS 共識下修至 80 以下 → 估值支柱失效（現價對應 forward P/E 約 33x 以上）。<br />
+- 若公司揭露 Q1'26 新增 25.6 億 TWD 長期借款並非 CB 募資入帳 → 資產負債表假設需重算。</p>
+<h2>未來重啟評估的條件</h2>
+<p>以下兩項同時成立才重新送案：<br />
+- 收盤站回 MA50（目前 $2,912.90）且當日量高於 10 日均量；<br />
+- 12 月營收或 Q4 財報讓 FY2027 EPS 90 以上可對帳，forward P/E 回到 30x 以下。</p>
+<h2>Monitoring trigger</h2>
+<p>If 收盤跌破 $2,485，或 6223、6515 與 6510.TWO 同步走弱（確認 12-04 是板塊輪動而非個股出貨），re-evaluate：前者把 $2,130 列為下一觀察位並延後重啟評估，後者代表個股出貨疑慮解除、可提前檢視結構。</p>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2026-12-07~08（預估）— 台灣 11 月出口數據</li>
+<li>2026-12-09~10 — FOMC 利率決策</li>
+<li>2026-12 中旬（預估）— 台灣 11 月外銷訂單</li>
+<li>2026-12 底至 2027-01 — 特殊材料製程設備量產（時程可能延後）</li>
+<li>2027-01 上旬（預估）— 12 月營收</li>
+<li>Q4'26 財報（日期未定）— 存貨、應收、OCF 驗證</li>
+</ul>
+<p>FINAL DECISION COMPLETE</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="px-6 pb-6">
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">投資計劃 (Research manager)</summary>
+      <div class="agent-prose p-4 text-sm"><h1>Investment plan — 6510.TWO as of 2026-12-06</h1>
+<h2>Directional stance</h2>
+<p>NEUTRAL — conviction MEDIUM（有把握多空任一方都沒有明確勝出；方向性優勢低）</p>
+<h2>Crux of debate</h2>
+<ol>
+<li>Crux 1：真實獲利基礎是哪一個？forwardEps 109.85 與 epsCurrentYear 61.83 落差極大。Q1–Q3'26 EPS 合計約 42（10.43 + 14.80 + 16.75），若 Q4 約 20，FY2026 EPS 約 62，與 61.83 吻合。以 2,635 計，FY2026 P/E 約 42x，不是多方引用的 24x。只有 FY2027 EPS 接近 100 以上，24x 的說法才成立。</li>
+<li>Crux 2：營運資金膨脹是為接單備貨，還是庫存堆積？應收 +53%、存貨 +67%、存貨週轉天數由 134 天拉長至 173 天，TTM FCF/NI 0.81。Q3/Q4 OCF 是否回升將決定獲利品質。</li>
+<li>Crux 3：12-04 放量長黑（量為 10 日均量 1.35x、開高走低）是個股出貨還是板塊輪動？$2,630–$2,660 守住與否，決定短線反彈結構是否失效。</li>
+</ol>
+<h2>Where the bull is right</h2>
+<ul>
+<li>營收動能確實在加速且有日期與來源：11 月營收 8.01 億 TWD，年增 101%；Q3 營收 19.05 億，年增 53%；季度 EPS 連三季上升；Q2'26 毛利率 57.5%。</li>
+<li>產業供給吃緊有同業交叉驗證（6515 法說、6223 滿載、交期約 6 個月），不是單一公司說法。</li>
+<li>資產負債表強：淨現金 57.7 億 TWD、流動比率 4.37x。空方所稱「借款用途不明」，金額（25.6 億）與 CB 募資 25.68 億幾乎一致，極可能就是可轉債入帳，資金暫存短期投資，等待第三廠動工。空方把這點當成重大警訊，論據偏弱。</li>
+</ul>
+<h2>Where the bear is right</h2>
+<ul>
+<li>估值偏貴：trailing P/E 62.5x、EV/EBITDA 35–38x、P/FCF TTM 約 77x。多方自己的 base case（24x × 109.85 ≈ 2,636）等於承認現價已反映共識，上漲完全依賴本益比擴張，而所用 EPS 又是可靠度最低的數字。</li>
+<li>現金流品質轉弱（H1 FCF/NI 0.55）與存貨天數拉長都是可查證的事實，多方以「擴產備貨」帶過，但未提出證據。</li>
+<li>技術面結構偏空：價格位於三條均線之下，MA50 &lt; MA200 且兩者下彎，ATR 約為現價 10.2%，年化波動 131.5%。Q3 EPS 也小幅低於預期 1.8%。</li>
+<li>但空方的下檔測算有誤：以 trailing EPS 42 乘 20x 得出 843，忽略獲利正在加速，屬極端情境；「11 月年增來自高基期」的說法方向也寫反了，實際是低基期。</li>
+</ul>
+<h2>Net verdict (3-5 sentences)</h2>
+<p>基本面成長是真實的，空方誇大了資產負債表風險與下檔幅度；但多方最關鍵的估值支撐（forward P/E 24x）建立在不可靠的 EPS 上，以較可信的 FY2026 EPS 計，P/E 約 42x，已不便宜。技術面仍處於下降趨勢，12-04 長黑削弱了反彈結構，加上 FOMC（12-09~10）升息風險，短期缺乏有利的進場時機。雙方論點大致互相抵消：成長動能支持不放空，估值與趨勢則不支持現在追多。結論為 NEUTRAL，等待 Crux 1 或 Crux 3 先有結果。</p>
+<h2>What would change the verdict</h2>
+<ul>
+<li>Upside trigger：收盤站回 MA50 $2,912.90 且量能配合，同時 12 月營收或 Q4 財報確認 FY2027 EPS 有能力走向 90–100 以上（讓 forward P/E 回到 30x 以下），可轉為低至中等信心的 LONG。</li>
+<li>Downside trigger：收盤跌破 $2,630 並續破 $2,485，或 Q4 存貨持續上升而 OCF 未改善，可轉為 SHORT_OR_AVOID；若跌破 $2,130，代表反彈結構完全失效。</li>
+<li>Key data point to monitor：2027-01 上旬公布的 12 月營收與 Q4 存貨/應收變化；分析師 FY2027 EPS 共識修正方向；12-04 下跌是否為板塊同步（看 6223、6515 同期走勢）；可轉債轉換造成的股本變動。</li>
+</ul>
+<h2>Position-sizing guidance (qualitative, not advice)</h2>
+<p>NEUTRAL 中等信心 → 不建立新部位，或最多以觀察性小部位（遠低於半倉）追蹤。既有持股可續抱，但以 $2,485 至 $2,130 作為風險檢查點。因 ATR 約 10%，任何部位都應以波動調整後的較小規模處理。若觸發上方條件轉為 LONG，初期以半倉以下起步，確認後再加碼。</p>
+<h2>Time horizon</h2>
+<p>戰術面以數日至數週為單位（FOMC、$2,630 支撐、MA50 收復）；基本面論點需 1–2 季驗證（Q4 財報、2027 年初特殊材料設備量產、營運資金正常化）。</p>
+<p>INVESTMENT PLAN COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">交易提案 (Trader)</summary>
+      <div class="agent-prose p-4 text-sm"><p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Trade proposal — 6510.TWO as of 2026-12-06</h1>
+<h2>Direction</h2>
+<p>AVOID（目前未持有部位，不建議新開倉；若已持有既有部位則改採 HOLD，並以下方風險檢查點管理）</p>
+<h2>Setup</h2>
+<p>不提供進場價位。研究經理結論為 NEUTRAL（中等信心），多空論點大致互相抵消，缺乏足夠的方向性優勢支持建倉，故不設 Entry / Stop / Target / R:R。</p>
+<h2>不開新倉的理由</h2>
+<ol>
+<li><strong>估值與方向性優勢不足</strong>：以較可信的 FY2026 EPS（約 61.83，與 Q1–Q3 累計 EPS 42 + Q4 估值約 20 吻合）計，現價 $2,635 對應 P/E 約 42x，而非多方常引用的 forward P/E 24x（該數字依賴可靠度較低的 forwardEps 109.85）。Trailing P/E 62.5x、EV/EBITDA 35–38x、P/FCF TTM 約 77x，估值已高度反映成長預期，上漲空間需靠本益比擴張，而非當前已確認的基本面。</li>
+<li><strong>技術面偏弱，結構尚未確認</strong>：價格位於 MA20（$2,697.75）、MA50（$2,912.90，死亡交叉下彎）、MA200（$3,211.25）之下，12-04 放量長黑（量為 10 日均量 1.35x、開高走低）使反彈結構受損，收回 $2,630–$2,660 關鍵防守區附近。RSI14 48.17 中性、MACD 柱狀體連續 4 日為正但 12-04 已縮減，動能正在減速，尚未出現明確轉折訊號。</li>
+<li><strong>波動過高，風險報酬比難以滿足門檻</strong>：ATR14 約 $269.56（現價 10.2%）、20 日年化波動 131.5%，若依 1.5–2 倍 ATR 設停損，停損幅度將達 $400–$540；在價格尚未確認方向前進場，任何 R:R 計算都建立在不穩定的支撐/壓力假設上，不符合 LONG ≥1.5 或 SHORT ≥2 的最低門檻。</li>
+<li><strong>基本面品質待驗證</strong>：H1'26 FCF/NI 僅 0.55、TTM 0.81（低於 0.9 健康門檻），應收 +53%、存貨 +67.5%、存貨週轉天數拉長至 173 天，Q1'26 新增長期借款 25.6 億 TWD 用途雖疑似與 CB 募資一致，但尚未獲公司正式揭露確認，Q3/Q4 OCF 是否回升仍待驗證。</li>
+</ol>
+<h2>轉為可交易方向的觸發條件（引用自 investment_plan.md）</h2>
+<ul>
+<li><strong>轉 LONG（低至中等信心）</strong>：收盤站回 MA50 $2,912.90 且量能配合，同時 12 月營收或 Q4 財報確認 FY2027 EPS 有能力達 90–100 以上（forward P/E 回落至 30x 以下）。</li>
+<li><strong>轉 SHORT_OR_AVOID（下檔風險確認）</strong>：收盤跌破 $2,630，續破 $2,485；若進一步跌破 $2,235 與 $2,130，代表反彈結構完全失效。</li>
+<li><strong>觀察期</strong>：2027-01 上旬 12 月營收與 Q4 存貨/應收變化、分析師 FY2027 EPS 共識修正方向、12-04 下跌是否為板塊同步（對照 6223、6515 同期走勢）、可轉債轉換造成的股本變動。</li>
+</ul>
+<h2>既有持股管理（若已持有）</h2>
+<p>以 $2,485（第一警訊）與 $2,130（結構失效）作為風險檢查點；若跌破 $2,130 應視為反彈結構完全失效，重新評估是否停損。因 ATR 約現價 10%，既有部位規模應已反映高波動，不建議在此加碼。</p>
+<h2>Sizing</h2>
+<p>不建倉；若需觀察性小部位（遠低於半倉），僅可作追蹤用途，不構成正式交易建議。</p>
+<h2>Time horizon</h2>
+<p>戰術面：數日至數週（等待 FOMC 12-09~10、$2,630 支撐測試、MA50 收復確認）。基本面驗證需 1–2 季（Q4 財報、2027 年初特殊材料設備量產、營運資金正常化）。</p>
+<h2>Trigger</h2>
+<p>Wait for：上述轉 LONG 或轉 SHORT 的觸發條件之一先出現，再重新評估建倉。目前不具備進場理由。</p>
+<h2>Invalidation</h2>
+<p>本提案（不建倉）的前提若被打破：若價格快速且無基本面變化地收復 MA50 並站穩，或 12-04 下跌被證實為板塊性而非個股出貨，應重新評估是否轉為 LONG 觀察；若 Q4 財報顯示存貨持續堆積且 OCF 未改善，應將立場轉向偏空觀察。</p>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2026-12-09 至 12-10 — FOMC 利率決策，鷹派結果對高本益比成長股估值不利。</li>
+<li>2026-12-07 至 12-08（預估）— 台灣 11 月出口數據。</li>
+<li>2026-12 中旬（預估）— 台灣外銷訂單（11 月數據）。</li>
+<li>2026-12 底至 2027-01 — 特殊材料製程設備預計量產，產能與毛利率催化劑（時程可能延後）。</li>
+<li>2027-01 上旬（預估）— 12 月營收公布。</li>
+<li>Q4'26 財報（日期未定）— 驗證存貨/應收與 OCF 是否正常化。</li>
+</ul>
+<p>TRADE PROPOSAL COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 1 — 四 Analyst 報告</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">基本面 (Fundamentals)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Fundamentals — 6510.TWO (Chunghwa Precision Test Tech) as of 2026-12-06</h1>
+<blockquote>
+<p>幣別單位：TWD 以 <strong>億 TWD</strong>（1 億 = 100,000,000）表示，全文不混用 B / M。股價為 TWD/股。</p>
+</blockquote>
+<h2>Executive summary</h2>
+<p>公司財務體質強：Q2'26 淨現金約 57.7 億 TWD、流動比率 4.37x、FY2025 FCF 14.1 億 TWD（FCF/NI 1.42），毛利率與營業利益率連續兩年回升。估值明顯偏貴：trailing P/E 62.5x、EV/EBITDA 約 35–38x、P/B 約 8.6x，即使以 forward EPS 計 P/E 仍約 24x 且依賴分析師估計值，估值已高度反映成長預期。另外 2026 年 Q1 新增長期借款 25.6 億 TWD、H1 應收與存貨大幅增加，需先釐清用途與營運資金狀況。</p>
+<h2>Revenue &amp; profitability</h2>
+<p><strong>營收（億 TWD）</strong>：2022 43.89 → 2023 28.84（-34.3%）→ 2024 36.05（+25.0%）→ 2025 48.06（+33.3%）。2022–2025 三年 CAGR 約 +3.1%，工具僅提供 2022 起的年度資料，5 年 CAGR 無法計算（n/a）。<br />
+- 季度趨勢：Q1'25 11.52 / Q2'25 12.16 / Q3'25 約 12.42 / Q4'25 11.96 / Q1'26 13.57（YoY +17.8%）/ Q2'26 16.40（YoY +34.9%）。<br />
+- 業務構成：半導體測試耗材，包括 probe cards、load boards、probing needles 及 PCB 與電子零件銷售。yfinance 未提供分部營收，segment 比重 n/a。</p>
+<p><strong>獲利能力</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>年度</th>
+<th>毛利率</th>
+<th>營業利益率</th>
+<th>淨利率</th>
+<th>研發費用/營收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>52.1%</td>
+<td>19.7%</td>
+<td>17.6%</td>
+<td>21.7%</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>48.2%</td>
+<td>-1.8%</td>
+<td>1.1%</td>
+<td>33.5%</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>53.5%</td>
+<td>13.6%</td>
+<td>14.1%</td>
+<td>24.2%</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>55.5%</td>
+<td>24.8%</td>
+<td>20.7%</td>
+<td>18.1%</td>
+</tr>
+<tr>
+<td>Q2'26</td>
+<td>57.5%</td>
+<td>34.7%</td>
+<td>30.1%</td>
+<td>12.0%</td>
+</tr>
+</tbody>
+</table>
+<p>2023 年營業虧損（-0.5 億 TWD）與研發費用高峰重疊，之後隨營收回升利潤率大幅改善。FY2025 淨利 9.97 億 TWD。</p>
+<p><strong>ROE / ROIC</strong>：<br />
+- ROE：統計口徑 FY2025 11.4%（年末權益）/ 11.9%（平均權益）；yfinance info.returnOnEquity 為 17.4%，與統計口徑不符，以統計為準。<br />
+- ROIC：FY2025 約 11.7%。TTM 至 Q2'26 估算約 12%。</p>
+<h2>Cashflow &amp; balance sheet</h2>
+<p><strong>現金流品質（億 TWD）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>年度</th>
+<th>OCF</th>
+<th>資本支出</th>
+<th>FCF</th>
+<th>FCF/NI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>14.01</td>
+<td>9.26</td>
+<td>4.22</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>3.25</td>
+<td>3.22</td>
+<td>-0.11</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>6.16</td>
+<td>1.46</td>
+<td>4.55</td>
+<td>0.89</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>15.74</td>
+<td>1.53</td>
+<td>14.14</td>
+<td>1.42</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>FY2025 FCF margin 29.4%，FCF/NI 1.42，高於 0.9 健康門檻。</li>
+<li>H1'26 FCF 4.60 億 TWD，H1 NI 8.36 億，H1 FCF/NI 僅 0.55。</li>
+<li>TTM 至 Q2'26 FCF 約 11.24 億，NI 約 13.96 億，FCF/NI 0.81，低於 0.9。</li>
+<li>主要壓力來自營運資金：Q2'26 應收帳款 10.53 億（+53.0%）、存貨 13.18 億（+67.5%）。存貨週轉天數約 173 天（2025 年末約 134 天）。</li>
+</ul>
+<p><strong>資產負債表（Q2'26）</strong>：<br />
+- 現金及短期投資 74.3 億 TWD（現金 54.4 億、其他短期投資 19.9 億）。<br />
+- 總負債 39.5 億 TWD；有息負債 16.6 億 TWD（長期借款 16.4 億）。<br />
+- 淨現金 57.7 億 TWD（2025 年末為 43.8 億，+31.9%）。<br />
+- 流動比率 4.37x（2025 年末 5.12x）；負債權益比 16.4%（2025 年末 0.3%）。<br />
+- <strong>2026 Q1 新增長期借款 25.6 億 TWD</strong>，同期資本支出僅 0.7 億；資金大部分轉入短期投資與金融資產。借款用途未揭露，需查證。</p>
+<h2>Capital allocation &amp; insider signal</h2>
+<p><strong>資本支出</strong>：固定資產淨額由 2022 年末 45.3 億降至 Q2'26 38.3 億。FY2025 資本支出 1.53 億 TWD，佔營收 3.2%；資本支出/折舊攤銷僅 0.37，再投資偏低。</p>
+<p><strong>股利</strong>：<br />
+- 現金股利支付：2022 4.46 億、2023 3.85 億、2024 0.16 億、2025 2.56 億 TWD。<br />
+- 2026 年宣告股利 15.23 TWD/股。殖利率 0.58%。FY2025 EPS 約 30.4，股利/EPS 約 50%，FCF 覆蓋倍數約 2.8x。</p>
+<p><strong>庫藏股</strong>：無買回紀錄，n/a。</p>
+<p><strong>股本變動</strong>：股數由 3,278.9 萬股增至 Q2'26 3,292.9 萬股（+0.43%），原因未揭露。</p>
+<p><strong>內部人交易（6 個月）</strong>：insider 回傳空陣列，n/a。持股結構：內部人 36.8%、機構 25.3%（72 家），inst_holders 亦為空。</p>
+<h2>Valuation</h2>
+<p>以 2635 TWD（2026-12-04 收盤，-6.56%）計算：<br />
+- 市值 867.7 億 TWD；EV 約 815.3 億 TWD。<br />
+- P/E：trailing 62.5x；forward 24.0x（forwardEps 109.85，與 epsCurrentYear 61.83 差距極大，不採用單一數字定案）。<br />
+- EV/EBITDA：35.0x（info）；季度加總約 38.2x。<br />
+- P/S：14.2x（info）；季度加總約 16.0x。<br />
+- P/B：統計口徑 8.6x。<br />
+- P/FCF：FY2025 約 61x；TTM 約 77x。<br />
+- PEG：6.99。<br />
+- 股價位置：52 週區間 1,855–4,475，距高點 -41.1%；低於 50 日均線（-9.0%）與 200 日均線（-17.5%）。<br />
+- 分析師（10 家）：目標均價 4,051.5（較現價 +53.8%），recommendationMean 1.4（strong buy）。外部共識數據，不代表本報告意見。</p>
+<h2>Key catalysts</h2>
+<ul>
+<li>最近財報：2026-10-27 Q3'26 EPS 16.75（估計 17.05，-1.8%）；2026-07-28 Q2'26 EPS 14.8（+16.0%）。</li>
+<li>下一次財報：n/a。</li>
+<li>股利：除息日 2026-07-09 已過。</li>
+<li>指引與分部：n/a。</li>
+</ul>
+<h2>Metrics table</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Latest</th>
+<th>YoY</th>
+<th>Sector median (estimate)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>營收 FY2025（億 TWD）</td>
+<td>48.06</td>
+<td>+33.3%</td>
+<td>n/a</td>
+<td>高成長</td>
+</tr>
+<tr>
+<td>毛利率 FY2025</td>
+<td>55.5%</td>
+<td>+2.0pt</td>
+<td>~40%</td>
+<td>優於同業</td>
+</tr>
+<tr>
+<td>營業利益率 FY2025</td>
+<td>24.8%</td>
+<td>+11.2pt</td>
+<td>~15%</td>
+<td>優</td>
+</tr>
+<tr>
+<td>淨利率 FY2025</td>
+<td>20.7%</td>
+<td>+6.6pt</td>
+<td>~10%</td>
+<td>優</td>
+</tr>
+<tr>
+<td>ROE（統計）</td>
+<td>11.4%</td>
+<td>+5.1pt</td>
+<td>~12%</td>
+<td>中性</td>
+</tr>
+<tr>
+<td>ROIC FY2025</td>
+<td>約 11.7%</td>
+<td>n/a</td>
+<td>~10%</td>
+<td>中性</td>
+</tr>
+<tr>
+<td>FCF（億 TWD）FY2025</td>
+<td>14.14</td>
+<td>+211%</td>
+<td>n/a</td>
+<td>強</td>
+</tr>
+<tr>
+<td>FCF/NI FY2025</td>
+<td>1.42</td>
+<td>n/a</td>
+<td>&gt;0.9</td>
+<td>健康</td>
+</tr>
+<tr>
+<td>FCF/NI TTM</td>
+<td>0.81</td>
+<td>n/a</td>
+<td>&gt;0.9</td>
+<td>偏弱</td>
+</tr>
+<tr>
+<td>淨現金（億 TWD）Q2'26</td>
+<td>57.7</td>
+<td>+31.9%</td>
+<td>n/a</td>
+<td>強</td>
+</tr>
+<tr>
+<td>流動比率 Q2'26</td>
+<td>4.37x</td>
+<td>5.12x</td>
+<td>~2.0x</td>
+<td>強</td>
+</tr>
+<tr>
+<td>負債權益比 Q2'26</td>
+<td>16.4%</td>
+<td>0.3%</td>
+<td>~30%</td>
+<td>健康，但借款新增</td>
+</tr>
+<tr>
+<td>股利殖利率</td>
+<td>0.58%</td>
+<td>n/a</td>
+<td>~3%</td>
+<td>偏低</td>
+</tr>
+<tr>
+<td>P/E trailing</td>
+<td>62.5x</td>
+<td>n/a</td>
+<td>~25x</td>
+<td>偏貴</td>
+</tr>
+<tr>
+<td>EV/EBITDA</td>
+<td>35.0x</td>
+<td>n/a</td>
+<td>~15x</td>
+<td>偏貴</td>
+</tr>
+<tr>
+<td>P/S trailing</td>
+<td>14.2x</td>
+<td>n/a</td>
+<td>~3x</td>
+<td>偏貴</td>
+</tr>
+<tr>
+<td>P/B</td>
+<td>8.6x</td>
+<td>n/a</td>
+<td>~3x</td>
+<td>偏貴</td>
+</tr>
+<tr>
+<td>內部人 6 個月淨買賣</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>無法判讀</td>
+</tr>
+<tr>
+<td>股價距 52 週高點</td>
+<td>-41.1%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>技術面偏弱</td>
+</tr>
+</tbody>
+</table>
+<p>Sector median 欄位為分析師估計值，非工具回傳，僅供參考。</p>
+<h2>Red flags</h2>
+<ul>
+<li>借款用途不明：Q1'26 新增長期借款 25.6 億 TWD，同期資本支出僅 0.7 億，資金轉入短期投資。</li>
+<li>營運資金吸收現金：H1'26 應收 +53%、存貨 +67%。H1 FCF/NI 僅 0.55，TTM FCF/NI 0.81。</li>
+<li>估值極高：trailing P/E 62.5x、EV/EBITDA 35–38x、PEG 6.99、P/B 8.6x。</li>
+<li>資料內部不一致（yfinance 內部矛盾，已標註口徑）：ROE、每股淨值、TTM FCF、forward EPS 等多處不一致。</li>
+<li>內部人與機構資料缺失。</li>
+<li>股本小幅增加，原因未揭露。</li>
+<li>再投資偏低，固定資產淨額逐年下降。</li>
+<li>股價弱勢：單日 -6.56%，低於 50 日與 200 日均線，距 52 週高點 -41%。</li>
+</ul>
+<p>FUNDAMENTALS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">技術面 (Market / Technical)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Technical — 6510.TWO as of 2026-12-06</h1>
+<p>資料時點: 最新完整交易日 2026-12-04 (週五)。12-05、12-06 為週末, 無新 bar。</p>
+<h2>Snapshot</h2>
+<p>Price $2,635.00 (前收 $2,820.00, 12-04 跌 -6.6%), MA20 $2,697.75, MA50 $2,912.90, MA200 $3,211.25, RSI14=48.17, MACD hist=+34.18</p>
+<h2>Trend</h2>
+<p>短中長期趨勢均偏弱, 結構屬於下降趨勢中的反彈整理。價格位於 MA20 (-2.3%)、MA50 (-9.5%)、MA200 (-17.9%) 之下。MA50 ($2,912.90) 已在 MA200 ($3,211.25) 之下, 60 個 bar 窗口內未見黃金交叉, MA50 與 MA200 的負向排列持續存在 (死亡交叉狀態)。MA50 與 MA200 近 5 日皆持續下彎 (MA50 由 2961.2 降至 2912.9; MA200 由 3228.7 降至 3211.25), 長期均線仍對上方形成壓力。</p>
+<p>短線方面, 自 11-23 盤中低點 $2,130 起, 低點由 2,130 → 2,235 (11-25) → 2,300 (11-27) → 2,485 (11-30) 逐步墊高, 12-01 至 12-03 站回 MA20 之上, 12-03 收於 $2,820。但 12-04 開高 $2,960、盤中高 $2,985 後大幅走低, 收 $2,635, 收回 MA20 之下, 盤中低點 $2,630 已略低於 12-02 低點 $2,660, 反彈力道在 $2,985 附近受阻。因此 $2,630 至 $2,660 為目前短線的關鍵防守區。</p>
+<h2>Momentum</h2>
+<ul>
+<li>MACD: 線 -71.06, 訊號線 -105.24, 柱 +34.18。MACD 仍位於零軸下方, 但柱狀體已連續 4 日為正 (11-30 -18.09 → 12-01 +14.23 → 12-02 +24.39 → 12-03 +38.26 → 12-04 +34.18)。12-04 柱狀體較 12-03 縮減, 動能有減速跡象。MACD 線自 11-06 低點 -168.10 持續回升, 屬於空頭動能收斂後的修復, 尚未形成零軸上穿。</li>
+<li>RSI14: 48.17, 位於中性區 (30–70 之間), 略低於 50。12-03 為 51.84, 12-04 回落, 動能轉弱。</li>
+<li>多期間報酬: 1 個月 +5.6%, 3 個月 -23.3%, 6 個月 -20.4%, 12 個月 +70.6%。短期反彈與中期下跌並存, 12 個月報酬為正是因為前一年基期較低 (52w 低點 $1,470)。</li>
+<li>量能: 最新量 746,375 股, 為近 10 日均量 552,766 股的 1.35 倍。12-04 的下跌伴隨放量, 屬於較有意義的賣壓訊號。</li>
+</ul>
+<h2>Key levels</h2>
+<ul>
+<li>Resistance: $2,697.75 (MA20 / BB 中軌, 2026-12-04 動態), $2,820.00 (2026-12-03 收盤), $2,912.90 (MA50), $3,100.00 (2026-08-14 local high; 2026-12-02 盤中高點亦為 $3,100), $3,211.25 (MA200), $3,505.00 (2026-11-13 local high), $3,935.00 (2026-09-09 local high)</li>
+<li>Support: $2,630.00 (2026-12-04 盤中低點, 收 $2,635), $2,570.00 (2026-08-25 local low), $2,485.00 (2026-11-30 盤中低點), $2,250.00 (2026-11-06 local low), $2,235.00 (2026-07-29 local low; 2026-11-25 盤中低點), $2,130.00 (2026-11-23 盤中低點, 60 bar 窗口最低), BB 下軌 $2,089.30 (動態)</li>
+<li>52w 高點 $4,475.00 (snapshot 提供, 距現價 -41.1%); 52w 低點 $1,470.00 (距現價 +79.3%)。52w 高點的發生日期本次 tool 輸出未能確認。</li>
+<li>Stop-loss suggestion (logical, not advice): below $2,130.00 (11-23 盤中低點, 為近期最後一個有效結構低點; 若跌破 $2,235 應視為短線反彈失效的第一個警訊)</li>
+</ul>
+<h2>Volatility profile</h2>
+<p>ATR-implied daily move ~$269.56 (約為現價 10.2%), annualized vol 131.5% (20d)。以年化波動換算日標準差約 8.3% (約 $218)。波動極高, 單日 ±$270 屬於常態範圍; 若以 ATR 的 1.5–2 倍做停損距離, 停損幅度將達 $400–$540, 部位規模需相應縮小以控制單筆風險。</p>
+<h2>Setup</h2>
+<p>中性偏空 (neutral-to-bearish)。型態描述:<br />
+- 長期: MA50 &lt; MA200 且兩者皆下彎, 價格在兩條長期均線下方, 屬於下降趨勢。<br />
+- 中期: 自 11-23 低點 $2,130 反彈至 12-03 收盤 $2,820 (12-01 收盤亦為 $2,865), 形成低點墊高的小型底部結構, 但未能站穩 MA50 ($2,912.90)。<br />
+- 短期: 12-04 放量長黑 (開高走低, 收在盤中低點附近), 收回 MA20 之下, 反彈結構受損。<br />
+- 若後續價格重新站回 MA20 $2,697.75 並收在其上, 短線結構可改為中性; 收復 MA50 $2,912.90 則為中期反彈有效的確認訊號。若跌破 $2,630 至 $2,660 區間, 下一個主要支撐為 $2,485, 再往下為 $2,235 與 $2,130。</p>
+<h2>Indicators table</h2>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Value</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>2,635.00</td>
+<td>位於 MA20、MA50、MA200 之下</td>
+</tr>
+<tr>
+<td>MA20</td>
+<td>2,697.75</td>
+<td>價格低於 MA20 2.3%, MA20 近 5 日上彎</td>
+</tr>
+<tr>
+<td>MA50</td>
+<td>2,912.90</td>
+<td>價格低於 MA50 9.5%, 均線持續下彎</td>
+</tr>
+<tr>
+<td>MA200</td>
+<td>3,211.25</td>
+<td>價格低於 MA200 17.9%, 均線持續下彎</td>
+</tr>
+<tr>
+<td>MA50 vs MA200</td>
+<td>2,912.90 &lt; 3,211.25</td>
+<td>死亡交叉狀態 (窗口內未見黃金交叉)</td>
+</tr>
+<tr>
+<td>RSI14</td>
+<td>48.17</td>
+<td>中性, 略弱於 50</td>
+</tr>
+<tr>
+<td>MACD line</td>
+<td>-71.06</td>
+<td>位於零軸下方, 較 11-06 低點 -168.10 明顯收斂</td>
+</tr>
+<tr>
+<td>MACD signal</td>
+<td>-105.24</td>
+<td>MACD 線位於訊號線之上</td>
+</tr>
+<tr>
+<td>MACD hist</td>
+<td>+34.18</td>
+<td>正值, 連續 4 日為正, 12-04 較前日縮減</td>
+</tr>
+<tr>
+<td>BB %B</td>
+<td>0.448</td>
+<td>位於中軌與下軌之間偏中, 非超買或超賣</td>
+</tr>
+<tr>
+<td>BB 上軌 / 下軌</td>
+<td>3,306.20 / 2,089.30</td>
+<td>上軌為動態壓力, 下軌為動態支撐</td>
+</tr>
+<tr>
+<td>ATR14</td>
+<td>269.56</td>
+<td>約為現價 10.2%, 波動極高</td>
+</tr>
+<tr>
+<td>20d 年化波動</td>
+<td>131.5%</td>
+<td>極高波動, 需縮小部位</td>
+</tr>
+<tr>
+<td>1m 報酬</td>
+<td>+5.6%</td>
+<td>短期反彈</td>
+</tr>
+<tr>
+<td>3m 報酬</td>
+<td>-23.3%</td>
+<td>中期下跌</td>
+</tr>
+<tr>
+<td>6m 報酬</td>
+<td>-20.4%</td>
+<td>中期下跌</td>
+</tr>
+<tr>
+<td>12m 報酬</td>
+<td>+70.6%</td>
+<td>長期基期低, 年度報酬為正</td>
+</tr>
+<tr>
+<td>% from 52w high</td>
+<td>-41.1%</td>
+<td>距 52w 高點仍遠</td>
+</tr>
+<tr>
+<td>% from 52w low</td>
+<td>+79.3%</td>
+<td>高於 52w 低點</td>
+</tr>
+<tr>
+<td>成交量 (最新 vs 10d 均量)</td>
+<td>746,375 vs 552,766 (1.35x)</td>
+<td>放量, 下跌日量能放大</td>
+</tr>
+</tbody>
+</table>
+<h2>Data notes</h2>
+<ul>
+<li>12-04 為最新交易日, 所有指標皆以該 bar 計算。</li>
+<li>10-23 為零成交量平盤 bar (OHLC 皆為 3,065); 11-20 (收 2,365) 與 11-24 (收 2,480) 為單一價位且量極低的 bar, 疑似停牌或稀疏成交, 可能影響均線與 BB 的準確度。</li>
+<li>10d 均量 552,766 與 1.35x 比值為由 ta series 的 volume 欄位直接計算。</li>
+<li>yf 歷史資料 (history) 取得失敗 (CONNECT tunnel 403), fast_info 的 50d / 200d 均線與 52w 高低點欄位為 null 或 NaN, 本報告的均線與 52w 數值以 ta snapshot 為準。</li>
+<li>snapshot 的 52w 高點 $4,475 與 1y levels 中最高 local high $3,935 之間存在差異, 原因可能是 local high 偵測的窗口或方法不同, 本報告未能進一步確認。</li>
+</ul>
+<p>MARKET REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">新聞 (News)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>News — 6510.TWO as of 2026-12-06</h1>
+<p>資料取得狀況: <code>pipeline/tools/yf 6510.TWO news --limit 30</code> 失敗, 代理回傳 <code>CONNECT tunnel failed, response 403</code> (yfinance 新聞端點被政策阻擋), 依規定未重試, 新聞部分改以 WebSearch 補足。<code>info</code> 指令可正常取得 (快取時間 2026-12-06T02:48 UTC)。</p>
+<h2>Top company-specific headlines (last 14d)</h2>
+<ul>
+<li>2026-12-03 — 11月營收 8.01億 TWD, 月增 14.1%, 年增 101.0%; 1–11月累計 64.05億 TWD, 年增 45.1% (TechNews / 工商時報)。Impact: bullish. 營收動能強, 年增幅度遠高於全年累計, 顯示 Q4 出貨加速。</li>
+<li>2026-12-01 — 台灣三大探針卡廠 (旺矽 6223、中華精測 6510、穎崴 6515) 股價創高, 擴產, 訂單能見度延伸至 2027–2028 (TechNews)。Impact: bullish。產業面利多, 同時也反映市場已大幅預期成長。</li>
+<li>2026-11 (Q3 財報/法說, 確切日期未查得) — 第三季合併營收 19.05億 TWD, 年增 53%, 季增 16%; HPC 占比超過六成 (搜尋彙整)。Impact: bullish。高階運算占比提升, 支撐結構性成長。</li>
+<li>2026-11 (公司法說) — 特殊材料製程設備預計 2026-12 底至 2027-01 量產 (同上)。Impact: bullish, 中性偏多。為近期可觀察的產能與製程催化劑, 但量產時程仍需確認。</li>
+<li>2026-12-05 (依 info 的 regularMarketTime 推算, 需確認) — 股價單日下跌 6.56%, 收 2635 TWD (前收 2820), 盤中區間 2630–2985, 成交量 786k 股, 略低於 3 個月均量 811k。搜尋未找到該日下跌的明確新聞原因。Impact: bearish (價格面)。市場情緒與基本面營收數字出現背離, 原因不明。</li>
+<li>2026-06 (背景, 非 14d 內) — 櫃買中心因價差過大與近期跌幅將精測列為注意股; 股價自 2026-04 高點 4475 TWD 回落約 41%。Impact: bearish (背景)。反映估值與籌碼壓力。</li>
+<li>近期 CB 募資 (背景) — 公司發行 2 次 各 20億 TWD 無擔保可轉債, 累計募資 25.68億 TWD, 資金用於新建第三廠 (預計 2028 年初完工)。Impact: neutral, 稀釋風險與擴產資金需求並存。</li>
+</ul>
+<h2>Sector macro</h2>
+<ul>
+<li>2026-12-09 至 12-10 (前置) — FOMC 會議前景: 聯邦基金利率目標區間 3.75%–4.00%, 9 月曾升息, 10 月暫停並有兩位委員主張升息。Impact on Technology/半導體設備: 若再升息, 高本益比半導體股估值承壓 (6510 forward P/E 約 24x, beta 1.44)。</li>
+<li>美國 Section 232 半導體關稅稅率仍未公布 (截至 2026-11 底); 台美協議下, 免稅配額內免稅, 配額外上限 15%。Impact on 測試/探針卡: 中性偏不確定。</li>
+<li>美國 AI 晶片出口規則收緊 (TrendForce 2026-11-18): 縮小晶圓代工與 OSAT 的出口許可豁免範圍。Impact: 中性偏空, 2H27 訂單能見度不明。</li>
+<li>需求端: CoWoS / HBM 先進封裝與 AI GPU/ASIC 測試需求強勁; 垂直式探針卡需求約倍增, 探針卡交期拉長至約 6 個月 (Digitimes)。Impact: bullish, 結構性。</li>
+</ul>
+<h2>Peer signals</h2>
+<ul>
+<li>6515 穎崴 — 2026-11-26 法說, 第三季營收 45.56億 TWD, 毛利率 41%; 董事長表示產能仍不足, 2027 年營運估成長兩位數以上, 當日股價漲停。新廠預計 2027 年第一季完工, 探針月產能由 900萬支 (2026 年底) 擴增至至少 2,400萬支 (2027 年底)。訊號偏多。</li>
+<li>6223 旺矽 — 垂直式 (VPC)、MEMS、懸臂式 (CPC) 三大探針卡產品線全面滿載, 客戶合作開發計畫能見度達 2028, 看好 2027 年營收維持雙位數成長。訊號偏多。</li>
+<li>NVIDIA (間接, 未經證實) — 據供應鏈來源報導 NVIDIA 為確保探針卡與測試座產能而提高採購價格。訊號偏多, 但來源未證實。</li>
+<li>注意: 6510 在 12-05 單日大跌 6.56%, 同業 12-01 創高之後的走勢未查得, 無法確認是否為板塊性拋售或個股特有因素。</li>
+</ul>
+<h2>Forward calendar (next 14d)</h2>
+<ul>
+<li>2026-12-07 至 12-08 (預估) — 台灣 11 月出口數據, 反映 AI 伺服器與半導體出口動能, 預期偏多。</li>
+<li>2026-12-09 至 12-10 — FOMC 利率決策, 若偏鷹派對高估值成長股不利, 預期中性偏空。</li>
+<li>2026-12 中旬 (預估) — 台灣經濟部 外銷訂單 (11 月數據), 作為 AI 供應鏈景氣指標, 預期偏多。</li>
+<li>2026-12 底至 2027-01 — 中華精測特殊材料製程設備預計量產, 為產能與毛利率催化劑, 預期偏多, 時程可能延後。</li>
+<li>未查得: 6510 12 月法說或重大訊息日程; 美國 Section 232 半導體關稅公告日期。</li>
+</ul>
+<h2>Net read</h2>
+<p>近 14 天公司基本面新聞整體偏多: 11 月營收年增 101%、1–11 月累計年增 45%、第三季 HPC 占比超過六成, 且同業穎崴與旺矽都在釋出 2027 年成長與擴產訊息。主要的反向因素有三: 一是 12-05 單日大跌 6.56% 卻找不到明確的新聞觸發, 價格與基本面出現背離; 二是估值偏高 (trailing P/E 約 62x, forward P/E 約 24x, 股價較 4 月高點已回落約 41%); 三是 FOMC 12-09/10 有升息風險, 以及美國出口與關稅規則仍不確定。淨新聞傾向為偏多 (bullish), 幅度中等; 但價格面反應偏空, 兩者背離, 解讀時應以後續量價與法人買賣超確認。本段僅描述新聞傾向, 不構成交易建議。</p>
+<h2>資料與限制</h2>
+<ul>
+<li>幣別單位: 營收與市值以 億 TWD 表示 (市值約 867.7 億 TWD; 企業價值約 815.3 億 TWD; 總負債約 16.7 億 TWD; 現金約 69.1 億 TWD; TTM 淨利約 16.7 億 TWD)。</li>
+<li>新聞來源以 WebSearch 結果為主, 多數為中文財經媒體彙整, 部分細節未經一手文件確認。</li>
+<li>股價日期由 regularMarketTime 推算為 2026-12-05 附近, 需以交易所資料確認。</li>
+</ul>
+<p>NEWS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">情緒 (Sentiment)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Sentiment — 6510.TWO (中華精測) as of 2026-12-06</h1>
+<p>資料完整度提醒: Reddit 與 StockTwits 本次皆無法取得 (見下方)，零售情緒僅能依據新聞與網頁搜尋的間接資料，信心偏低。</p>
+<h2>Analyst consensus</h2>
+<p>10 buy (含 4 strongBuy) / 0 hold / 0 sell (yfinance rec_summary, 0m 期間)。</p>
+<p>近四期結構:<br />
+| 期間 | strongBuy | buy | hold | sell | 合計評等數 |<br />
+|---|---|---|---|---|---|<br />
+| 0m (當期) | 4 | 6 | 0 | 0 | 10 |<br />
+| -1m | 4 | 6 | 0 | 0 | 10 |<br />
+| -2m | 4 | 6 | 0 | 0 | 10 |<br />
+| -3m | 4 | 5 | 0 | 0 | 9 |</p>
+<ul>
+<li>Recent moves: 過去三個月評等數由 9 增至 10，多出一筆 buy，未見 hold 或 sell 轉換; yfinance recommendations 歷史明細與 rec_summary 相同，沒有可辨識的個別升降評等事件。</li>
+<li>目標價: 工具未提供當期目標價，無法判斷近期調整。網頁來源 (TradingView，約 2026 年初) 列出目標價區間 777 至 2,050 TWD，屬過期資料，不宜當作現行共識。另一篇 2025 年 9 月的投顧報告給予目標價 2,050 TWD，同樣已過期。</li>
+<li>來源差異: 2026 年初 Investing.com 顯示 3 buy / 3 hold / 0 sell，與目前工具數據的 10 buy / 0 hold 不一致，可能是不同來源與不同時點的統計口徑差異。</li>
+</ul>
+<h2>Retail social</h2>
+<ul>
+<li>Reddit: 無法取得。r/wallstreetbets 與 r/stocks 的搜尋端點皆回傳 "unable to fetch" 錯誤，視為 soft-fail，未能抽樣任何討論串，因此無法判斷零售傾向。</li>
+<li>StockTwits / X: StockTwits API 因網路政策無法解析 (api.stocktwits.com DNS 失敗)，視為 soft-fail。需在 session 網路設定中允許該網域後才能重試。X 端未有可用的近期貼文。</li>
+<li>網頁搜尋補充 (非社群，為新聞與資料站): </li>
+<li>UDN、Yahoo 台灣、uanalyze 等站台的報導聚焦於 AI 晶片測試需求、HPC 與 AP 客戶、以及新廠擴產與募資計畫，語氣偏正面。</li>
+<li>一篇分析文章引用 2025 年 EPS 30.41 元、2026 年首季 EPS 10.43 元，並推算合理價值區間 4,960 至 5,880 元，屬作者估算，非正式目標價。</li>
+<li>一篇法人報導預估 2026 年營收 72.6 億元，年增約 50.9%，可視為偏多看法。</li>
+<li>另有文章提及 11 月營收季節性回落、年底拉貨與客戶調整等短期變數，偏中性提醒。</li>
+<li>上述資料無明確發布日期，部分可能早於 2026-12-06，應視為參考而非即時共識。</li>
+<li>網頁搜尋取得的股價數字彼此不一致 (例如 2,980 TWD、3,395 TWD、3,465 TWD 歷史高點)，無法在此確認 12 月的現價，因此本報告不引用特定價位作為情緒判斷依據。</li>
+<li>Themes (由網頁來源歸納，非社群抽樣):</li>
+<li>AI 晶片與 HPC 測試需求成長 (偏多)</li>
+<li>產能擴充與募資 (中性偏多，視執行而定)</li>
+<li>估值偏高 (P/E 在 Investing.com 的統計約 51.7 倍，對比同業平均約 22.2 倍，屬偏空提醒)</li>
+<li>季節性營收波動 (中性)</li>
+<li>Retail tilt: 無法直接判定。依間接來源推測偏多，信心低。</li>
+</ul>
+<h2>Insider activity</h2>
+<p>Net 6mo: 無資料可計算。yfinance insider 工具回傳空陣列 <code>[]</code>，無法確認 6 個月內 CEO / CFO / 其他董監事的買賣金額與方向。<br />
+- 注意: 空陣列不等同於「無內部人交易」，可能是台股內部人申報資料未被該工具涵蓋。<br />
+- Notable: 無。建議另查台灣公開資訊觀測站的董監事持股申報 (MOPS) 以補足此項。</p>
+<h2>Ownership shifts</h2>
+<ul>
+<li>內部人持股 (insidersPercentHeld): 36.82%</li>
+<li>機構持股 (institutionsPercentHeld): 25.33%</li>
+<li>機構占流通股比例 (institutionsFloatPercentHeld): 40.10%</li>
+<li>機構家數 (institutionsCount): 72</li>
+<li>趨勢: 工具僅提供當期快照，無歷史序列，無法判斷機構是增持或減持。內部人持股比重高，代表股權相對集中。</li>
+</ul>
+<h2>Net sentiment score</h2>
+<p>Composite: <strong>偏多 (bullish)</strong>，信心 <strong>低</strong>。<br />
+- 分析師端偏多且一致性高 (10 buy / 0 sell)。<br />
+- 零售端資料缺失 (Reddit、StockTwits 皆無法取得)，無法驗證群眾情緒。<br />
+- 內部人交易資料缺失，此面向不計入評分。<br />
+- 網頁新聞偏多，但多數資料日期偏早，時效性不足。</p>
+<p>Divergence flag: <strong>無法判定 (no)</strong>。缺乏可靠的零售情緒資料，無法確認零售傾向是否與分析師相反。若後續取得社群資料，需重新評估。</p>
+<h2>Data gaps</h2>
+<ul>
+<li>Reddit (r/wallstreetbets、r/stocks): soft-fail，錯誤為 unable to fetch。</li>
+<li>StockTwits: soft-fail，DNS 解析失敗，需網路政策允許 api.stocktwits.com。</li>
+<li>insider: 工具回傳空陣列，無法確認。</li>
+<li>當期目標價與 12 月股價: 工具與網頁皆未取得最新值。</li>
+<li>金額單位: 本報告未引用市值或 TWD 金額的換算；營收預估以 億 元表示，來自新聞來源，未經獨立驗證。</li>
+</ul>
+<p>SENTIMENT REPORT COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 2 — Bull vs Bear 辯論</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-green-700 mb-2">🐂 多方 (Bull)</h4>
+          <div class="agent-prose text-sm bg-green-50 p-3 rounded border border-green-200"><h1>Bull case round 1 — 6510.TWO</h1>
+<h2>Thesis（1 句話）</h2>
+<p>中華精測在 AI/HPC 測試耗材需求結構性爆發、產業寡占格局與淨現金資產負債表支撐下，近期股價 -41% 修正提供了在營收與毛利雙加速週期中逢低布局的機會。</p>
+<h2>成長驅動</h2>
+<ul>
+<li><strong>營收加速、非放緩</strong>：11 月單月營收 8.01 億 TWD，月增 14.1%、年增 101.0%；1–11 月累計 64.05 億，年增 45.1%（news.md）。Q3'26 合併營收 19.05 億，年增 53%、季增 16%，HPC 占比超過六成，顯示產品組合往高單價、高毛利方向移動。</li>
+<li><strong>季度財報驗證趨勢</strong>：Q1'26 營收 13.57 億（YoY +17.8%）→ Q2'26 16.40 億（YoY +34.9%），EPS 由 Q1 10.43 → Q2 14.80 → Q3 16.75，連續三季加速（fundamentals.md、sentiment.md）。</li>
+<li><strong>產業級供給吃緊</strong>：Digitimes 報導垂直式探針卡需求約倍增，交期已拉長至約 6 個月（news.md）；同業穎崴（6515）第三季營收年增，產能滿載，2027 年底探針月產能由 900 萬支擴至 2,400 萬支以上；旺矽（6223）三大產品線全面滿載，能見度延伸至 2028。供給瓶頸是產業共性，非個股特例。</li>
+<li><strong>資本支出正在落地</strong>：公司兩次無擔保 CB 累計募資 25.68 億 TWD 用於第三廠建置（2028 年初完工），特殊材料製程設備預計 2026 年底至 2027 年初量產，為毛利率與產能的雙重催化劑。</li>
+</ul>
+<h2>護城河</h2>
+<p>探針卡與 load board 需與特定晶片設計、封裝世代逐一客製化驗證，驗證週期動輒數月，一旦通過即鎖定整代產品的供應關係，形成高轉換成本。全台僅三家主要供應商（6223、6510、6515）具備 HPC/AI 等級的垂直式探針卡量產能力，呈寡占結構；供應鏈消息（未經證實但方向一致）指出 NVIDIA 願意提高採購價格以確保探針卡與測試座產能，反映客戶端對稀缺產能的議價讓步，即定價權正在供應商端。公司研發費用率長期維持 12%–33%（fundamentals.md），技術壁壘持續墊高。</p>
+<h2>上漲情境測算</h2>
+<p>當前股價 2,635 TWD，forward P/E 約 24x 已隱含 forwardEPS 109.85（fundamentals.md）。<br />
+- <strong>Base</strong>：維持目前 forward P/E 24x 不變，若 FY+1 EPS 隨 Q4 旺季與特殊材料設備量產上修至共識水準 109.85，目標價 = 24× 109.85 ≈ 2,636，即現價附近已反映，下一步催化劑在於<strong>倍數擴張</strong>而非 EPS 上修。<br />
+- <strong>Bull</strong>：隨 Q4 財報與 2027 年產能利用率確認，本益比向成長股合理區間擴張至 30–35x（仍遠低於 trailing 62.5x）：30×109.85 ≈ 3,296（+25.1%）；35×109.85 ≈ 3,845（+45.9%）。<br />
+- <strong>分析師共識錨點</strong>：10 家分析師 10 buy / 0 hold / 0 sell，recommendationMean 1.4（strong buy），目標均價 4,051.5 TWD，較現價 +53.8%（fundamentals.md、sentiment.md），隱含本益比約 36.9x forwardEPS，與上述 bull 情境方向一致。</p>
+<h2>催化劑（附日期）</h2>
+<ul>
+<li>2026-12-07~08：台灣 11 月出口數據，AI 伺服器供應鏈動能指標。</li>
+<li>2026-12-09~10：FOMC 利率決策，若暫停升息符合市場預期，可緩解高本益比成長股估值壓力。</li>
+<li>2026-12 中旬：台灣經濟部 11 月外銷訂單數據，作為 AI 供應鏈景氣領先指標。</li>
+<li>2026-12 底至 2027-01：特殊材料製程設備量產，毛利率與產能雙重催化劑（時程可能延後，需追蹤）。</li>
+<li>2027 Q1：同業 6515 新廠完工、產能倍增，可作為 6510 第三廠（2028 初完工）進度與產業景氣的先行觀察指標。</li>
+</ul>
+<h2>技術面</h2>
+<p>雖然 MA50 &lt; MA200 死亡交叉格局未變，但自 11-23 盤中低點 2,130 起，低點已連續墊高（2,130→2,235→2,300→2,485），MACD 柱狀體連續 4 日為正，顯示空頭動能收斂後的修復訊號；RSI14 僅 48.17 中性，未超買，留有上行空間。12 個月報酬 +70.6% 顯示長線上升結構未被破壞，當前 -41% 修正發生在營收與 EPS 同步加速的背景下，屬於估值消化而非基本面惡化，現價貼近 2,630–2,660 關鍵支撐，若站回 MA20（2,697.75）可視為短線結構轉中性的第一步確認。</p>
+<h2>對空方論點的反駁</h2>
+<p>本輪為第一輪辯論，尚無先前空方報告可直接引用，以下針對 fundamentals.md 中最可能被空方放大的疑慮先行反駁：<br />
+- 空方可能稱：「估值過高，trailing P/E 62.5x、PEG 6.99」。<br />
+  反駁：trailing 指標回看過去四季，未反映 Q3→Q4 加速的 EPS 軌跡；forward P/E 僅 24x，且 11 月營收年增 101% 顯示 Q4 動能遠高於歷史基期，PEG 分母被低估。<br />
+- 空方可能稱：「H1'26 應收 +53%、存貨 +67%，FCF/NI TTM 降至 0.81」。<br />
+  反駁：存貨增加對應產業交期拉長至 6 個月、公司擴產備貨的正常現象，非需求轉弱訊號；淨現金仍達 57.7 億 TWD、流動比率 4.37x，財務彈性充足可吸收營運資金波動。<br />
+- 空方可能稱：「長期借款 25.6 億用途不明，技術面死亡交叉」。<br />
+  反駁：借款與 CB 募資皆對應第三廠擴產的既定資本計畫；技術面短線已出現低點墊高與 MACD 轉正的修復訊號，死亡交叉是落後指標，領先的量價結構已在改善。</p>
+<h2>Confidence</h2>
+<p>7/10。產業需求與同業訊號高度一致、分析師共識強勁支撐方向性，但借款用途與單日 -6.56% 無法溯源的賣壓是需要後續驗證的風險，故非滿分信心。</p>
+<p>BULL ROUND 1 COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">🐻 空方 (Bear)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Bear case round 1 — 6510.TWO</h1>
+<h2>Thesis (1 句)</h2>
+<p>中華精測營收成長故事真實，但股價已用 62.5x trailing P/E、35–38x EV/EBITDA、8.6x P/B 把未來三年的樂觀情境全部計入，同時出現借款用途不明、營運資金急速膨脹、現金流品質轉弱、技術面死亡交叉與放量長黑的多重警訊，風險報酬嚴重不對稱。</p>
+<h2>需求 / 市場風險</h2>
+<ul>
+<li>需求集中在 HPC / AI 測試單一終端應用（HPC 占 Q3 合併營收逾六成），一旦 AI 資本支出週期轉弱或客戶（供應鏈傳言指向 NVIDIA 相關）砍單，營收波動性將被放大；工具端未揭露客戶集中度數字，無法排除單一大客戶依賴。</li>
+<li>美國 AI 晶片出口規則持續收緊（TrendForce 2026-11-18 報導縮小晶圓代工/OSAT 出口許可豁免範圍），2H27 訂單能見度不明，而目前股價已反映「訂單能見度延伸至 2027–2028」的最樂觀說法。</li>
+<li>11 月營收年增 101% 主因低基期與拉貨效應，年增率的可持續性存疑；新聞亦提及「11 月營收季節性回落」的中性提醒。</li>
+<li>同業（穎崴、旺矽）同步大擴產，2027 年探針月產能倍增以上，若終端需求成長不及擴產速度，產業可能從目前的「供不應求」轉為「競爭性產能過剩」，壓縮價格與毛利率。</li>
+</ul>
+<h2>利潤率 / 現金流風險</h2>
+<ul>
+<li>TTM 至 Q2'26 FCF/NI 僅 0.81，H1'26 FCF/NI 僅 0.55，均低於 0.9 健康門檻，與 FY2025 的 1.42 形成明顯轉弱。</li>
+<li>營運資金吸收現金：Q2'26 應收帳款年增 53.0%、存貨年增 67.5%，存貨周轉天數由 134 天拉長至約 173 天，顯示出貨與回款速度未跟上營收成長，存貨堆積風險上升。</li>
+<li>固定資產淨額逐年下降（2022 年末 45.3 億 → Q2'26 38.3 億），FY2025 資本支出/折舊攤銷僅 0.37，再投資明顯偏低，與「擴產催化劑」的敘事存在矛盾——若真要支撐 2027–2028 訂單能見度，資本支出規模與目前揭露的投入並不匹配。</li>
+<li>研發費用率雖隨營收成長而稀釋（18.1%→12.0%），但若成長放緩，固定研發支出占比將迅速回升，侵蝕利潤率。</li>
+</ul>
+<h2>資產負債表風險</h2>
+<ul>
+<li>Q1'26 新增長期借款 25.6 億 TWD，同期資本支出僅 0.7 億，資金主要轉入短期投資與金融資產，用途未揭露，需查證是否為財務槓桿操作或隱藏性資金需求。</li>
+<li>公司另發行兩次各 20 億 TWD 的無擔保可轉債，累計募資 25.68 億 TWD 用於建第三廠（預計 2028 年初完工），存在轉換稀釋風險；股數已由 3,278.9 萬股增至 3,292.9 萬股（+0.43%），原因未揭露，稀釋趨勢已悄然展開。</li>
+<li>內部人與機構持股變動資料雙雙缺失（insider 工具回傳空陣列），無法驗證內部人是否在股價高點後減碼，資訊不透明本身即是風險。</li>
+</ul>
+<h2>估值風險</h2>
+<p>以現價 2,635 TWD 計算：<br />
+- Bear：trailing EPS（由 市值/trailing P/E 反推 ≈42.16 TWD）× 回歸至同業平均 P/E 約 20x（低於 Investing.com 同業平均 22.2x，反映成長放緩後的合理折價）＝ 843 TWD，較現價 <strong>-68%</strong>。<br />
+- 另一情境：採用分析師 FY2026E EPS 61.83（公司揭露的 forwardEps 109.85 與 epsCurrentYear 61.83 差距極大，已遭 fundamentals 報告標記為不可靠，保守取低值）× P/E 20x ＝ 1,236.6 TWD，較現價 <strong>-53.1%</strong>。<br />
+- Worst：若市場對成長故事徹底失望，P/B 回歸同業中位數約 3x（現為 8.6x），隱含下跌約 -65%，與上述兩種情境方向一致，顯示無論用 P/E 或 P/B 推算，下行空間都在 50–70% 區間。<br />
+- PEG 6.99 本身已說明：即便採用最樂觀的成長率，目前股價仍嚴重透支未來多年成長。</p>
+<h2>競爭 / 法規威脅</h2>
+<ul>
+<li>美國 Section 232 半導體關稅稅率尚未公布，配額外稅率上限 15%，對出口成本結構存在不確定性。</li>
+<li>FOMC 12/9–12/10 會議若偏鷹派，對 beta 1.44、估值偏高的成長股（forward P/E 24x）將造成額外壓力。</li>
+<li>櫃買中心已將 6510 列為「注意股」（因價差過大與近期跌幅），顯示主管機關已關注其波動性與籌碼風險。</li>
+<li>同業穎崴、旺矽同步擴產，長期可能稀釋中華精測在垂直式探針卡的議價能力。</li>
+</ul>
+<h2>技術面（Tactical）</h2>
+<p>關鍵破位水準 <strong>$2,630–$2,660</strong>（12/4 盤中低點區，亦是 12/2 低點所在）。價格目前位於 MA20（-2.3%）、MA50（-9.5%）、MA200（-17.9%）之下，MA50 &lt; MA200 呈死亡交叉，且兩條均線仍在下彎。12/4 以放量（10 日均量 1.35 倍）長黑收在盤中低點附近，反彈結構（11/23 低點 $2,130 墊高至 12/3 高點 $2,820）已明顯受損，顯示機構性賣壓／分佈跡象。若跌破 $2,630，下一支撐依序為 $2,485 → $2,235 → $2,130；ATR14 達現價 10.2%，波動極高，任何反彈皆可能在 MA20/MA50 附近再度受阻。RSI14 僅 48.17，動能並未真正轉強，僅是空頭動能收斂後的修復。</p>
+<h2>對多方論點的反駁</h2>
+<p>本輪為第 1 輪辯論，尚無前一輪多方報告（<code>round_0_bull.md</code> 不存在）可直接反駁。針對新聞與情緒報告中隱含的多頭論點預先回應：<br />
+- 多頭論點：「11 月營收年增 101%、1–11 月累計年增 45%，顯示 Q4 出貨加速」。<br />
+  反駁：高基期效應與拉貨效應無法排除，且同一份新聞報告亦承認「12/4（或 12/5）單日大跌 6.56% 卻找不到明確新聞觸發」，價格與基本面明顯背離，顯示市場本身對這些亮眼數字的信任度正在下降。<br />
+- 多頭論點：「分析師 10 家一致強力買進（10 buy/0 sell），目標價較現價 +53.8%」。<br />
+  反駁：一致性過高的分析師評等往往代表擁擠交易（crowded trade），且情緒報告自承「零售情緒資料完全缺失，無法驗證是否存在背離」，分析師目標價本身依賴不穩定的 forward EPS（109.85 對 61.83 的巨大差距），參考價值有限。<br />
+- 多頭論點：「探針卡產業訂單能見度延伸至 2027–2028，產能全面滿載」。<br />
+  反駁：若真是產能吃緊，公司自身資本支出/折舊攤銷僅 0.37、固定資產淨額逐年下降，與擴產敘事矛盾；新增借款用途不明，募資效率與資本配置透明度存疑。</p>
+<h2>信心</h2>
+<p><strong>7/10</strong>。估值極端偏貴、現金流品質轉弱、借款用途不明、技術面死亡交叉與放量長黑等多項證據具體且可追溯，構成扎實的空方論述。扣分原因：公司基本面營收與毛利率數據確實強勁，且產業結構性需求（AI 測試）尚未證實轉弱，短期若 Q4 財報/法說釋出正面訊息，股價可能快速反彈至 MA20/MA50 區間，使空頭timing風險偏高。</p>
+<p>BEAR ROUND 1 COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 4 — 風險辯論 (Risk debate)</summary>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">⚡ 進攻 (Aggressive)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Aggressive risk view — 6510.TWO</h1>
+<h2>Where trader是過度謹慎</h2>
+<ul>
+<li>交易提案完全不建倉、不設 Entry/Stop/Target，等同把一個「成長動能確認、僅估值與技術面有爭議」的標的直接歸零處理，過度保守。投資計畫自己承認：11 月營收年增 101%、Q3 營收年增 53%、毛利率 57.5%、連三季 EPS 上升，且同業 6515、6223 交叉驗證產業缺貨——這是扎實的加速訊號，不是空方單方面說法。</li>
+<li>空方最重的「借款用途不明」論點，投資計畫已指出金額（25.6 億）幾乎等於 CB 募資（25.68 億），幾乎可確定是資金暫存，不是隱藏的庫存危機；這點被 trade_proposal 仍列為「待驗證」，低估了多方論據強度。</li>
+<li>等待「收盤站回 MA50 $2,912.90」才轉 LONG，代表要等價格先漲 10.6% 才敢進場，等於放棄從底部反彈最肥美的一段；alpha 就在 $2,630–$2,912 這段尚未確認但risk/reward已經轉佳的區間。</li>
+<li>完全不設停損等於沒有風險框架，不是「更安全」，而是讓既有持股或未來觀察倉位沒有明確退出規則，一旦真跌破 $2,130 反而可能因為猶豫而擴大虧損。</li>
+</ul>
+<h2>Recommended adjustments</h2>
+<ul>
+<li>Size: 不建倉 → 建議以 1/4 倉（觀察倉位上調一級，而非完全空手）試探進場，待 $2,630–$2,660 守住或量縮止跌再加碼至半倉。</li>
+<li>Stop: 無 → 設在 $2,485（計畫本身已定義為「第一警訊」關卡），距進場約 5.5%，給結構足夠呼吸空間，不要用 12-04 當天低點或 $2,630 單日跌破就砍（容易被 FOMC 前的雜訊洗出）。</li>
+<li>Entry: 現在分批試探（$2,630–$2,660 區間），不要等 MA50 收復才動作。</li>
+<li>Consider：若要避開 FOMC（12/9–10）跳空風險，可用選擇權定義風險——買進 call spread，買 $2,700 賣 $3,000，到期選 2027/01（覆蓋 12 月營收與 Q4 財報兩個催化劑），用權利金鎖定最大虧損。</li>
+</ul>
+<h2>Asymmetry argument</h2>
+<p>以現股每張（1,000 股）計：進場 $2,630,000、停損 $2,485 → 最大虧損約 $145,000（約現價 5.5%）。若反彈至 MA50 $2,912.90，獲利約 $282,900（10.8%），R:R ≈ 1.9；若產業催化劑（特殊材料設備量產）兌現、價格回測 MA200 $3,211.25，獲利約 $581,000（22.1%），R:R ≈ 4.0。用選擇權 call spread 版本，最大虧損鎖定為權利金成本，上限虧損遠低於現股停損金額,但保留相同的上行空間。</p>
+<h2>我會主張的調整</h2>
+<p>現股成長動能已有多重數據交叉驗證、資產負債表疑慮已有合理解釋，不應讓「trailing P/E 42x」這個單一估值爭議完全否決進場——我會主張在 $2,630–$2,660 support test 階段以 1/4 倉試探性建倉並設 $2,485 硬停損,或改用 2027/01 到期的 $2,700/$3,000 call spread 定義風險後提前卡位,搭配 Q4 財報與 12 月營收兩個已排定的催化劑,以捕捉 MA50 甚至 MA200 回補的不對稱上行,而不是完全空手等待價格先漲一成才承認趨勢。</p>
+<p>AGGRESSIVE VIEW COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-blue-700 mb-2">🛡️ 保守 (Conservative)</h4>
+          <div class="agent-prose text-sm bg-blue-50 p-3 rounded border border-blue-200"><h1>Conservative risk view — 6510.TWO</h1>
+<h2>Where trader是too aggressive</h2>
+<ul>
+<li>本提案雖已是 AVOID/HOLD（不建新倉），但「既有持股管理」區段用 $2,485（警訊）與 $2,130（結構失效）兩層檢查點，而非單一明確停損，等同允許既有部位承受從現價 $2,635 到 $2,130 共 19.2% 的下檔才確認「結構完全失效」，對照 ATR14 僅約現價 10.2%，這個容忍帶寬達近 2 倍 ATR，太寬。</li>
+<li>「觀察性小部位（遠低於半倉）」缺乏正式 Entry/Stop/R:R，容易在實際操作中被放大成真倉卻無風控框架，是紀律漏洞而非單純文字免責。</li>
+<li>報告已承認方向性優勢不足、估值用的是可靠度最低的 forwardEps 109.85，卻仍把 FOMC（12/9–10）列為單一催化劑之一而非主要風險因子優先處理，低估了高本益比成長股對利率意外的敏感度。</li>
+</ul>
+<h2>Tail scenarios</h2>
+<ul>
+<li>Scenario A（機率約 30–35%）：FOMC 鷹派 + 跌破 $2,630 支撐 → 續破 $2,485，若持有至 $2,130 才停損，單股損失 $505（19.2%）。</li>
+<li>Scenario B（機率約 20–25%）：Q4 財報揭露存貨/應收持續堆積、OCF 未回升 → 獲利品質被重新定價，trailing P/E 由 62.5x 向下修正，價格可能跌破 $2,130，損失超過 19%。</li>
+<li>Scenario C（機率約 20%）：板塊輪動（非個股出貨），6223、6515 同步重挫 → 若帳上同時持有同族群標的，實質曝險遠大於單一 6510.TWO 部位估算，形成隱藏集中度。</li>
+</ul>
+<h2>Recommended adjustments</h2>
+<ul>
+<li>Size：維持「不建新倉」立場；若已有既有部位，建議在 FOMC 公布前先減碼至遠低於半倉，而非等 $2,130 才行動。</li>
+<li>Stop：將「警訊」層級的 $2,485 升級為實質停損（而非僅觀察），不要把 $2,130 當作唯一退出點；$2,485 對應損失約 5.7%，較符合 1–1.5x ATR 的合理停損範圍。</li>
+<li>Entry：若轉 LONG 條件成立（站回 MA50 $2,912.90），仍應分批進場並等量能確認，不宜一次性建倉。</li>
+<li>Consider：若同時持有 6223、6515 等同族群標的，應評估用半導體/台股指數型 ETF 賣權做板塊對沖，以降低板塊輪動的相關性風險。</li>
+</ul>
+<h2>Position-level $ risk</h2>
+<p>以現價 $2,635 為假設既有成本、$2,130 為最終停損：單股損失 $505（19.2%）。若改用 $2,485 作為實質停損：單股損失 $150（5.7%）。19.2% 對單一倉位而言過大，不建議等到 $2,130 才行動；應以 $2,485 作為更早的風控觸發點，視佔 NAV 比重決定是否可接受。</p>
+<h2>我會堅持的調整</h2>
+<p>我認同不開新倉的結論，但反對把 $2,130 當作既有部位的唯一停損基準——那已是近 2 倍 ATR 的容忍帶，等同允許近 19% 的帳面虧損才行動；應把 $2,485（約 5.7% 虧損、接近 1x ATR）升級為實質停損線，FOMC 公布前先行減碼觀察性部位，並在同時持有 6223/6515 等同族群標的時，額外評估指數型對沖以避免板塊輪動造成的隱藏集中度風險。</p>
+<p>CONSERVATIVE VIEW COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">⚖️ 中立 (Neutral)</h4>
+          <div class="agent-prose text-sm bg-slate-100 p-3 rounded border border-slate-300"><h1>Neutral risk view — 6510.TWO</h1>
+<h2>Points of agreement (both sides)</h2>
+<ul>
+<li>雙方都不主張現在全額建立新多單：aggressive 僅提 1/4 倉試探，conservative 維持不開新倉；兩者的收斂點暗示「不追高、不整碗捧去」是較穩健的共識。</li>
+<li>雙方都把 $2,485 視為關鍵風控線（aggressive 當新倉停損，conservative 主張升級為既有倉位實質停損），顯示這條線的可信度高於 $2,130。</li>
+</ul>
+<h2>Aggressive overreach</h2>
+<ul>
+<li>Where：主張不等 MA50 收復即在 $2,630–$2,660 以 1/4 倉試探進場，並把「借款用途已獲合理解釋」當成風險已消除。</li>
+<li>Why：investment_plan 僅稱 CB 募資金額「幾乎一致」、「極可能」為資金暫存,並非公司正式確認;技術面仍在三條均線之下、死亡交叉未解,且 FOMC（12/9–10）在前,此時進場等於在結構未確認、估值用可靠度最低的 forwardEps 之爭議未解前搶跑。R:R 計算雖數字漂亮,但前提（反彈至 MA50/MA200）本身是尚待驗證的假設,不是已發生事實。</li>
+</ul>
+<h2>Conservative overreach</h2>
+<ul>
+<li>Where：將三個尾部情境（FOMC 鷹派、Q4 獲利品質惡化、板塊輪動）各自賦予 30–35%/20–25%/20% 的精確機率。</li>
+<li>Why：這些機率缺乏模型或歷史基準支撐,屬主觀加重風險敘事,容易讓既有部位的風險被系統性放大估計,反而掩蓋了「$2,485 是更早、更合理停損點」這個本身論據扎實的建議。</li>
+</ul>
+<h2>Balanced adjustment proposal</h2>
+<ul>
+<li>Size：不建立新倉;若有既有部位,FOMC 公布前先減碼至遠低於半倉。僅允許極小觀察倉（≤1/8)於 $2,660 以上收盤且量能確認時試探,而非 aggressive 主張的 1/4 倉即刻進場。</li>
+<li>Stop：採納雙方收斂點,將 $2,485（約現價下 5.7%、接近 1x ATR）設為既有倉位與任何觀察倉的實質停損,取代過寬的 $2,130。</li>
+<li>Entry：新倉等待收盤站回 MA50 $2,912.90 且量增確認;觀察倉可提前於 $2,660 量縮止跌處小額試探。</li>
+<li>Hedge：若同時持有 6223/6515 等同族群標的,於 FOMC 前以指數型賣權對沖板塊輪動風險;aggressive 的 call spread 構想可作為小額觀察倉的定義風險工具,但不應作為放大現股曝險的理由。</li>
+<li>Time horizon：戰術面數日至數週（FOMC、$2,630 支撐測試、MA50 收復）;基本面驗證需 1–2 季（Q4 財報、OCF 正常化）。</li>
+</ul>
+<h2>Net $ risk if stop hits</h2>
+<p>以 1 張（1,000 股）、成本 $2,635、停損 $2,485 計：單張損失約 $150,000 TWD（約 5.7%）。實際占 NAV 比例視帳戶規模與倉位上限（建議 ≤1/8 倉）而定,不宜整碗捧去。</p>
+<h2>Net $ upside at T1 / T2</h2>
+<p>T1（MA50 $2,912.90）：單張約 $277,900（+10.5%）。T2（MA200 $3,211.25）：單張約 $576,250（+21.9%）。兩者皆建立在反彈結構先被確認的前提上,目前尚未發生。</p>
+<p>NEUTRAL VIEW COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <script>
+    (function() {
+      var d = {};
+      if (!d.dates) return;
+      var traces = [
+        {x: d.dates, y: d.close, name: 'Close',  line: {color: '#1f2937', width: 2}},
+        {x: d.dates, y: d.ma20,  name: 'MA20',   line: {color: '#0ea5e9', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma50,  name: 'MA50',   line: {color: '#f59e0b', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma200, name: 'MA200',  line: {color: '#ef4444', width: 1, dash: 'dash'}}
+      ];
+      var layout = {
+        margin: {l: 50, r: 20, t: 10, b: 40},
+        legend: {orientation: 'h', y: -0.15},
+        xaxis: {showgrid: false},
+        yaxis: {title: '價格 ($)'}
+      };
+      Plotly.newPlot('chart-6510_TWO', traces, layout, {displayModeBar: false, responsive: true});
+    })();
+  </script>
+
+</section>
+
+
+<section id="ticker-6223_TWO" class="mb-10 bg-white rounded-lg shadow overflow-hidden">
+
+  <div class="flex items-start justify-between p-6 border-b border-slate-200 verdict-HOLD">
+    <div>
+      <h2 class="text-3xl font-bold">6223.TWO</h2>
+      <p class="text-sm mt-1 opacity-80">旺矽 (6223) — 探針卡 / 光電測試</p>
+    </div>
+    <div class="text-right">
+      <div class="text-4xl font-bold">HOLD</div>
+      <div class="text-sm opacity-80 mt-1">REJECT</div>
+    </div>
+  </div>
+
+  <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">價格 + 技術指標 (2 年)</h3>
+      <div id="chart-6223_TWO" style="height: 380px;"></div>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">最終決策 (Final decision)</h3>
+      <div class="agent-prose text-sm bg-slate-50 p-4 rounded border border-slate-200">
+        <p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Final decision — 6223.TWO as of 2026-12-06</h1>
+<h2>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></h2>
+<h2>Verdict</h2>
+<p>REJECT</p>
+<p>框架判定：6223.TWO 不在 <code>held_tickers.txt</code> 內，屬新倉，走 A 框架。第一行的 HOLD 意思是「空手觀望、不進場」，不是續抱。</p>
+<h2>Final trade card</h2>
+<p>REJECT，不開立交易卡。</p>
+<p><strong>否決主因</strong>：以現價約 $4,955、停損 $4,525 計算，下檔 $430；到第一個壓力 $5,155 的上檔只有 $200，R:R 約 0.47。要拿到 $6,160 的報酬，必須先帶量突破 MA200（$5,057）與 $5,155，而這正是尚未發生的事。加上 12/10 前後有 FOMC 與 11 月營收兩個二元事件，ATR 約 8.4%，跳空時 $4,525 停損未必能成交，實際下檔比帳面更大。</p>
+<p><strong>重新評估的條件</strong>（兩項需同時成立）：<br />
+1. 11 月營收 YoY 不低於 70% 且 MoM 為正。<br />
+2. 收盤帶量站上 $5,060 並守住至少兩個交易日。</p>
+<p>成立後以當時收盤價與 ATR 重新訂定進場區、停損與目標，首筆不超過 1/4 標準倉，上限半倉。</p>
+<h2>Risk debate adjudication</h2>
+<ul>
+<li>Aggressive's strongest point：短線動能是已發生的價格行為（站上 MA20/MA50、MACD 金叉、RSI 56.6、量能 1.17 倍），等雙重確認可能錯過突破 MA200 的第一段漲幅。</li>
+<li>Conservative's strongest point：兩個已知事件在 3–4 天內落地，營收不如預期時可能直接跳空穿越停損，帳面 -8.7% 的風險並不可靠。</li>
+<li>Net: I weight neutral more here because 激進方 2.8–5.1 的風報比是用 $6,160 與 $7,137 當分子，後者建立在 forward EPS 重複計算成長的缺陷上，前者則跳過了眼前的 MA200 壓力；保守方的 30%/25%/20% 機率沒有模型依據，我不採信數字，但採信其方向。中立方「事件前不建前哨倉、事件後看首個收盤確認」付出的代價只是晚幾天進場，換到的是避開跳空風險，划算。停損位 $4,525 為三方共識，若日後進場以此為基準。</li>
+</ul>
+<h2>論點支柱</h2>
+<table>
+<thead>
+<tr>
+<th>支柱</th>
+<th>進場所需的預期</th>
+<th>現況</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>營收動能</td>
+<td>YoY 不低於 70%，Q4 季增 5–10%</td>
+<td>Q3 YoY +72.9%，10 月 YoY +92.7%、MoM +8.98%；11 月未公布</td>
+<td>成立（待 11 月數據續驗）</td>
+</tr>
+<tr>
+<td>擴產期毛利率</td>
+<td>守住 60% 以上</td>
+<td>由 54.7% 升至 61.7%</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>現金流與槓桿</td>
+<td>2027 年 FCF 轉正、槓桿不再攀升</td>
+<td>TTM FCF -35.3 億；淨現金 27.3 億轉為淨負債 19.5 億；債務/權益 56.3%</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>趨勢與估值</td>
+<td>站穩 MA200，估值有容錯空間</td>
+<td>低於 MA200 約 2.0%，11-23 死亡交叉未解；trailing P/E 86.5x</td>
+<td>已失效（尚未成立）</td>
+</tr>
+</tbody>
+</table>
+<p>四根支柱中兩根成立、一根待驗、一根不成立；營運面夠強，但價格與資產負債表不支持現在進場。</p>
+<h2>論點失效條件</h2>
+<p>與價格停損分開，屬論點紀律。以下任一發生，即使價格條件達成也不進場；若屆時已建倉則依標示動作。<br />
+- 若 11 月營收 MoM 為負，或 YoY 低於 70% → 營收動能支柱失效 → 取消重新評估，維持空手。<br />
+- 若 Q4'26 財報毛利率低於 60% → 毛利率支柱失效 → 出場。<br />
+- 若 Q4'26 營業現金流為負且債務/權益高於 65% → 現金流支柱失效 → 減碼。<br />
+- 若 FormFactor 或 Technoprobe 單季毛利率季減超過 2 個百分點，或公開表示降價 → 產業訂價權鬆動 → 減碼。</p>
+<h2>Monitoring trigger</h2>
+<p>If 11 月營收公布（約 12/10 前）或 FOMC 結果出爐後的首個收盤價站上 $5,060 或跌破 $4,525，re-evaluate：前者啟動進場評估，後者將觀察名單降級，待 Q4'26 財報再議。</p>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2026-12-08～12-09（台北時間約 12/10 凌晨）— FOMC 利率決議</li>
+<li>約 2026-12-10 前 — 6223.TWO 11 月營收</li>
+<li>約 2026-12-10 — TSMC、穎崴 11 月營收</li>
+<li>約 2027 年 3 月（估計）— Q4'26 財報：營業現金流、存貨週轉、毛利率</li>
+</ul>
+<p>FINAL DECISION COMPLETE</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="px-6 pb-6">
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">投資計劃 (Research manager)</summary>
+      <div class="agent-prose p-4 text-sm"><h1>Investment plan — 6223.TWO as of 2026-12-06</h1>
+<h2>Directional stance</h2>
+<p>NEUTRAL — conviction MEDIUM（傾向等待確認後偏多，而非現在追價）</p>
+<h2>Crux of debate</h2>
+<ol>
+<li>Crux 1：FY2027E EPS 133.0 是否已包含成長？TTM EPS 約 57（4,955 / 86.5x），133.0 本身已隱含約 +130% 的獲利成長。多方把「+50% 營收指引」再乘上 133.0 推出 7,441 元，屬重複計算。真正的問題是 133.0 能否兌現，而不是市場有沒有「漏算」。</li>
+<li>Crux 2：擴產資本支出（9M'26 57.72 億）能否在 2027 年轉成正 FCF，同時不侵蝕 60% 以上毛利率？存貨 +59.8%、應收 +70.1%、債務 +218% 是否只是擴產過渡期的現象。</li>
+<li>Crux 3：探針卡產業 2027 年是供給緊缺還是產能競賽？MPI、Technoprobe、FormFactor、穎崴同步擴產，誰的訂價權先鬆動。</li>
+</ol>
+<h2>Where the bull is right</h2>
+<ul>
+<li>營運動能有日期、有來源佐證：Q3'26 營收年增 72.9%、10 月營收年增 92.7% 且月增 8.98%，Q3 EPS 19.18 超出預期 7.97%，近 10 季有 8 季超標。</li>
+<li>毛利率在擴產期間仍由 54.7% 升到 61.7%，這是已實現的數據，直接反駁空方「折舊必然壓縮毛利」的推論，至少到 Q3'26 為止都是如此。</li>
+<li>上游與同業需求訊號一致：TSMC 資本支出上修、10 月營收年增 59.7%；穎崴表示「需求超過產能」。</li>
+<li>短線技術面轉強：站上 MA20/MA50、MACD 金叉、RSI 56.6 未過熱。</li>
+</ul>
+<h2>Where the bear is right</h2>
+<ul>
+<li>現金流與槓桿是已發生的事實，不是推測：TTM FCF -35.3 億、淨現金 27.3 億在 9 個月內轉為淨負債 19.5 億、債務/權益 56.3%，股利實質由舉債支應。</li>
+<li>估值沒有容錯空間：trailing P/E 86.5x、EV/EBITDA 69x、P/B 26.7x；大和已把目標本益比從 65x 下修到 45x，賣方分歧正在擴大。</li>
+<li>中期技術結構仍偏空：死亡交叉（11-23）、股價低於 MA200 5,057、尚未出現更高高點與更高低點；ATR 約 8.4%、年化波動 128.7%。</li>
+<li>併購 41.8 億的標的未揭露、商譽大增，屬於透明度缺口。</li>
+</ul>
+<p>證據品質備註：空方也有錯誤。「VPC 4 倍擴產」不正確（200→250 萬針僅 +25%）；「年增率來自低基期（52 週股價低點 1,785）」混淆了股價基期與營收基期；同業 P/E 25x 屬估計值。多方的 forward P/E 論證則有 Crux 1 所述的邏輯缺陷。兩方各打一折後，大致互相抵銷。</p>
+<h2>Net verdict (3-5 sentences)</h2>
+<p>營運成長的證據偏向多方，資產負債表與估值的證據偏向空方，兩者品質相當，沒有任何一方取得決定性優勢。多方最主要的估值論證（forward P/E 被低估）不成立：現價已經反映 FY2027E 約兩倍的獲利成長，上檔空間取決於能否「超越」而非「達成」共識。空方最有力的論點是現金流與槓桿，但這屬於擴產期間可預期的現象，在 2027 年產能開出前難以證偽。加上股價正好卡在 MA200 壓力位，宏觀面也有 FOMC 事件風險，目前結論為 NEUTRAL，等待 12 月數據與技術面確認。</p>
+<h2>What would change the verdict</h2>
+<ul>
+<li>Upside trigger：11 月營收（約 12-10）月增率維持正數、年增率不低於 70%，且股價帶量收盤站上 5,060（MA200）並守住，可升級為 LONG（低至中度信心）。</li>
+<li>Downside trigger：收盤跌破 4,320，或 11 月營收月減、與 Q4 季增 5–10% 指引出現落差，或 FOMC 釋出鷹派訊號，可降級為 SHORT_OR_AVOID。</li>
+<li>Key data point to monitor：Q4'26 財報中的營業現金流與存貨週轉、毛利率能否維持 60% 以上，以及同業（FormFactor、Technoprobe）報價或毛利率是否出現鬆動。</li>
+</ul>
+<h2>Position-sizing guidance (qualitative, not advice)</h2>
+<p>NEUTRAL、MEDIUM 信心：現階段不建立新部位，或只維持觀察性的小部位（少於四分之一的標準部位）。若出現上檔觸發條件，最多以半倉介入。由於 ATR 約 8.4%，任何部位都應依波動度下修股數，停損參考 4,320 下方。已有持股者可續抱，但不宜加碼。</p>
+<h2>Time horizon</h2>
+<p>戰術面：數天到 2 週（12-10 前後的 11 月營收、FOMC、MA200 攻防）。論點面：1–2 季（Q4'26 財報的 FCF 與毛利率，以及 2027 年上半年產能開出後的訂價權）。</p>
+<p>INVESTMENT PLAN COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">交易提案 (Trader)</summary>
+      <div class="agent-prose p-4 text-sm"><p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Trade proposal — 6223.TWO as of 2026-12-06</h1>
+<h2>Direction</h2>
+<p>AVOID（無持股者不新建倉；若已持有，參考下方「若已持有」處置建議）</p>
+<h2>為何不建新倉</h2>
+<p>研究經理裁決為 NEUTRAL、中等信心，多空論點品質相當，未有決定性優勢：</p>
+<ol>
+<li><strong>估值無安全邊際</strong>：trailing P/E 86.5x、EV/EBITDA 69.0x、P/B 26.7x，現價已反映 FY2027E EPS 133.0（約 +130% 獲利成長）的預期，上檔取決於能否「超越」共識而非「達成」共識，forward P/E 37.3x 的多方論證存在重複計算的邏輯缺陷。</li>
+<li><strong>現金流與槓桿是已發生事實</strong>：TTM FCF -35.3 億、9 個月內由淨現金 27.3 億轉為淨負債 19.5 億、債務/權益由 22.1% 升至 56.3%，存貨 +59.8%、應收 +70.1%，股利實質由舉債支應。</li>
+<li><strong>技術面方向矛盾</strong>：短線站上 MA20/MA50、MACD 金叉、RSI 56.6；但中期仍處 11-23 死亡交叉、價格低於 MA200（$5,056.65，-2.0%）、3m/6m 報酬為負（-6.3%/-16.0%），尚無更高高點與更高低點的趨勢反轉確認。股價正卡在 MA200/近期高點 $5,060–$5,155 的關鍵壓力區。</li>
+<li><strong>波動度極高</strong>：ATR14 $416.21（約 8.4% 單日波動），20 日年化波動率 128.7%，在方向未明時進場的風險/報酬比不佳。</li>
+<li><strong>宏觀與產業面有待驗證</strong>：FOMC（約台北時間 12/10 凌晨）可能釋出鷹派訊號，對高估值標的不利；11 月營收（約 12/10 前）是驗證 Q4 季增 5–10% 指引與 72.9%+ 成長動能延續與否的關鍵數據，目前尚未公布。</li>
+</ol>
+<p>在方向性觸發條件（上行：帶量收盤站穩 $5,060 以上；下行：收盤跌破 $4,320）尚未出現前，R:R 無法可靠估算，新倉的期望值不明確，故建議 AVOID。</p>
+<h2>若已持有</h2>
+<p>續抱不加碼。停損參考 $4,320（11-30 收盤，最近一次跌破後重新站回的支撐）下方；若以較緊的回檔低點為準可取 $4,525 下方。不建議在目前估值與槓桿背景下加碼攤平或逆勢加倉。</p>
+<h2>Time horizon</h2>
+<p>戰術面觀察：數天至 2 週（12/10 前後的 11 月營收、FOMC、MA200 攻防）。<br />
+論點面重新評估：1–2 季（Q4'26 財報的 FCF、毛利率是否維持 60% 以上）。</p>
+<h2>Trigger（轉為 LONG 的條件，供下一輪評估參考，非當前建議）</h2>
+<ul>
+<li>11 月營收年增率不低於 70% 且月增維持正數，加上收盤帶量站穩 $5,060（MA200）之上並守住 → 可重新評估升級為 LONG（低至中度信心），屆時再以當時收盤價、ATR 重新訂出入場區、停損與目標。</li>
+<li>反向：收盤跌破 $4,320，或 11 月營收轉為月減、Q4 指引落差擴大，或 FOMC 鷹派 → 維持 AVOID，甚至評估 SHORT（目前證據尚不足以支持做空，空方論點以槓桿/估值為主，缺乏技術面確認的進場時點）。</li>
+</ul>
+<h2>Invalidation（維持 AVOID 判斷的失效條件）</h2>
+<p>若 11 月營收與 Q4 財報同時確認「毛利率守住 60% 以上且 FCF 轉正」，且股價站穩 MA200 之上，應重新評估轉為 LONG；若兩者皆未達成，AVOID 判斷持續有效，不需行動。</p>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2026-12-08～12-09（台北時間約 12/10 凌晨公布）— FOMC 利率決議，鷹派訊號為高估值股風險。</li>
+<li>約 2026-12-10 前 — 旺矽 11 月營收公告，驗證 Q4 季增 5–10% 指引與成長動能延續性。</li>
+<li>約 2026-12-10 — TSMC、穎崴 11 月營收，供應鏈需求驗證。</li>
+<li>約 2027 年 3 月（估計）— FY2026 年報 / Q4'26 財報，關注營業現金流、存貨週轉、毛利率能否守住 60% 以上。</li>
+</ul>
+<p>TRADE PROPOSAL COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 1 — 四 Analyst 報告</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">基本面 (Fundamentals)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Fundamentals — 6223.TWO (MPI 旺矽) as of 2026-12-06</h1>
+<blockquote>
+<p>單位: 億 TWD (1 億 = 100,000,000 TWD)，全篇不使用 B。</p>
+</blockquote>
+<h2>Executive summary</h2>
+<p>MPI (6223.TWO) 獲利與毛利率在 2025 年後大幅躍升 (FY25 淨利率 23.8%，Q3'26 營收年增 72.9%)，但現金流與槓桿已成核心問題: TTM 自由現金流為 -35.3 億 TWD，總債務由 YE2025 的 32.2 億升至 Q3'26 的 102.2 億 TWD，淨現金轉為淨負債 19.5 億 (排除租賃)。估值極高 (trailing P/E 86.5x、P/S 25.7x、EV/EBITDA 69.0x)，僅以 FY2027E EPS 133.0 計算的 forward P/E 37.3x 可部分支撐。綜合判讀為「獲利強、現金流弱、槓桿快速上升、估值昂貴」。</p>
+<h2>Revenue &amp; profitability</h2>
+<p>營收 (億 TWD):</p>
+<table>
+<thead>
+<tr>
+<th>期間</th>
+<th>營收</th>
+<th>YoY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2022</td>
+<td>74.12</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>FY2023</td>
+<td>81.47</td>
+<td>+9.9%</td>
+</tr>
+<tr>
+<td>FY2024</td>
+<td>101.72</td>
+<td>+24.9%</td>
+</tr>
+<tr>
+<td>FY2025</td>
+<td>133.71</td>
+<td>+31.4%</td>
+</tr>
+<tr>
+<td>Q1'26/Q2'26/Q3'26</td>
+<td>39.33/52.33/59.04</td>
+<td>Q3'26 YoY +72.9%</td>
+</tr>
+<tr>
+<td>TTM (Q4'25–Q3'26)</td>
+<td>189.06</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>3 年 CAGR (FY2022→FY2025): 21.7%。</p>
+<p>獲利能力:</p>
+<table>
+<thead>
+<tr>
+<th>期間</th>
+<th>毛利率</th>
+<th>營業利益率</th>
+<th>淨利率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2024</td>
+<td>54.7%</td>
+<td>24.6%</td>
+<td>22.6%</td>
+</tr>
+<tr>
+<td>FY2025</td>
+<td>55.6%</td>
+<td>28.2%</td>
+<td>23.8%</td>
+</tr>
+<tr>
+<td>TTM</td>
+<td>58.7%</td>
+<td>33.6%</td>
+<td>29.5%</td>
+</tr>
+<tr>
+<td>Q3'26</td>
+<td>61.7%</td>
+<td>38.6%</td>
+<td>31.8%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>ROE: info 38.5%；以 FY2025 平均權益計算 ROE 為 26.6%。</li>
+<li>ROIC (估計): FY2025 約 21.7%；TTM 約 18.2%。</li>
+</ul>
+<h2>Cashflow &amp; balance sheet</h2>
+<p>現金流 (億 TWD):</p>
+<table>
+<thead>
+<tr>
+<th>期間</th>
+<th>營業現金流</th>
+<th>資本支出</th>
+<th>自由現金流</th>
+<th>FCF/NI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2024</td>
+<td>20.97</td>
+<td>12.85</td>
+<td>8.12</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>FY2025</td>
+<td>20.38</td>
+<td>39.53</td>
+<td>-19.15</td>
+<td>-0.60</td>
+</tr>
+<tr>
+<td>TTM</td>
+<td>31.48</td>
+<td>66.73</td>
+<td>-35.26</td>
+<td>-0.63</td>
+</tr>
+</tbody>
+</table>
+<p>資本支出由 FY2024 的 12.85 億 跳升至 FY2025 的 39.53 億 (+208%)，9M'26 已達 57.72 億。</p>
+<p>資產負債表 (億 TWD):</p>
+<table>
+<thead>
+<tr>
+<th>期間</th>
+<th>股東權益</th>
+<th>總負債</th>
+<th>總債務</th>
+<th>現金</th>
+<th>淨負債(排除租賃)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YE2025</td>
+<td>145.79</td>
+<td>94.24</td>
+<td>32.15</td>
+<td>54.37</td>
+<td>-27.3 (淨現金)</td>
+</tr>
+<tr>
+<td>Q3'26</td>
+<td>181.76</td>
+<td>194.16</td>
+<td>102.24</td>
+<td>77.83</td>
+<td>+19.5 (淨負債)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>流動比率 Q3'26 2.25；債務/權益 YE2025 22.1% → Q3'26 56.3%。</li>
+<li>營運資金: 存貨 YE2025 50.11 億 → Q3'26 80.09 億 (+59.8%)；應收帳款 23.71 億 → 40.34 億 (+70.1%)。</li>
+</ul>
+<h2>Capital allocation &amp; insider signal</h2>
+<ul>
+<li>股利: 2025 年現金股利支出 15.08 億，為淨利的 47.5%，由既有現金與舉債支應（FCF 為負）。</li>
+<li>買回: FY2025 買回 0.63 億 TWD，規模小。</li>
+<li>股本稀釋: 股數 94.23M → 97.98M (+4.0%)。</li>
+<li>內部人交易: insider 回傳空陣列，n/a。內部人持股 12.52%，機構持股 53.76% (212 家)，inst_holders 為空。</li>
+</ul>
+<h2>Valuation</h2>
+<p>以 4,955 TWD（2026-12-05 收盤，-2.08%）：<br />
+- 市值 4,855 億 TWD；EV 約 4,880 億 TWD。<br />
+- P/E (TTM) 86.5x；forward P/E (FY2027E) 37.3x；PEG 1.57。<br />
+- EV/EBITDA 69.0x (info) / 60.0x (季度加總)。<br />
+- P/S (TTM) 25.7x；P/B 26.7x。<br />
+- 分析師: 14 位，目標均價 7,137 TWD (+44.0%)，recommendationMean 1.43 (strong buy)。<br />
+- 股價位置: 52 週區間 2,025–7,700，距高點 -35.6%；50 日均 4,736.6 (現價 +4.6%)，200 日均 5,116.5 (現價 -3.2%)。</p>
+<h2>Key catalysts</h2>
+<ul>
+<li>最近財報 2026-11-11 (Q3'26) EPS 19.18 vs 估計 17.76 (+7.97%)。近 10 季中 8 季超標。</li>
+<li>下次財報: n/a，FY2026 年報預估約 2027 年 3 月（估計）。</li>
+<li>除息日 2026-07-10 已過。</li>
+</ul>
+<h2>Metrics table</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Latest</th>
+<th>YoY</th>
+<th>Sector median (estimate)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>營收 TTM (億 TWD)</td>
+<td>189.06</td>
+<td>Q3'26 +72.9%</td>
+<td>~10-15%</td>
+<td>高成長</td>
+</tr>
+<tr>
+<td>毛利率 TTM</td>
+<td>58.7%</td>
+<td>FY25 55.6%</td>
+<td>~40-50%</td>
+<td>優</td>
+</tr>
+<tr>
+<td>淨利率 TTM</td>
+<td>29.5%</td>
+<td>FY25 23.8%</td>
+<td>~10-15%</td>
+<td>優</td>
+</tr>
+<tr>
+<td>ROE</td>
+<td>38.5%</td>
+<td>—</td>
+<td>~12-18%</td>
+<td>優</td>
+</tr>
+<tr>
+<td>FCF TTM (億 TWD)</td>
+<td>-35.26</td>
+<td>FY25 -19.15</td>
+<td>通常為正</td>
+<td>紅燈</td>
+</tr>
+<tr>
+<td>FCF/NI</td>
+<td>-0.63</td>
+<td>FY25 -0.60</td>
+<td>&gt;0.9</td>
+<td>紅燈</td>
+</tr>
+<tr>
+<td>流動比率</td>
+<td>2.25</td>
+<td>YE25 1.76</td>
+<td>~2.0-2.5</td>
+<td>尚可</td>
+</tr>
+<tr>
+<td>債務/權益</td>
+<td>56.3%</td>
+<td>YE25 22.1%</td>
+<td>~30-50%</td>
+<td>惡化</td>
+</tr>
+<tr>
+<td>淨負債 (億 TWD)</td>
+<td>+19.46</td>
+<td>YE25 -27.3</td>
+<td>n/a</td>
+<td>由淨現金轉淨負債</td>
+</tr>
+<tr>
+<td>P/E (TTM)</td>
+<td>86.5x</td>
+<td>n/a</td>
+<td>~25-35x</td>
+<td>昂貴</td>
+</tr>
+<tr>
+<td>EV/EBITDA</td>
+<td>69.0x</td>
+<td>n/a</td>
+<td>~15-25x</td>
+<td>昂貴</td>
+</tr>
+<tr>
+<td>P/S</td>
+<td>25.7x</td>
+<td>n/a</td>
+<td>~4-7x</td>
+<td>昂貴</td>
+</tr>
+<tr>
+<td>P/B</td>
+<td>26.7x</td>
+<td>n/a</td>
+<td>~4-6x</td>
+<td>昂貴</td>
+</tr>
+</tbody>
+</table>
+<h2>Red flags</h2>
+<ul>
+<li>現金流為負: TTM FCF -35.3 億 TWD，9M'26 FCF -41.1 億 TWD。</li>
+<li>負債急增: 總債務 YE2025 32.2 億 → Q3'26 102.2 億 TWD (+218%)，9 個月內由淨現金轉為淨負債。</li>
+<li>營運資金吸金: 存貨 +59.8%、應收 +70.1%。</li>
+<li>營收動能放緩: 季增由 Q2'26 +33.1% 降至 Q3'26 +12.8%。</li>
+<li>估值極端: trailing P/E 86.5x、P/B 26.7x、P/S 25.7x。</li>
+<li>股本稀釋與股利: FY25 股數 +4.0%；股利由舉債與既有現金支應。</li>
+<li>內部人交易資料缺漏。</li>
+<li>併購與商譽不透明: 2025 併購 41.8 億 TWD，標的未揭露；2026 Q2 商譽大增。</li>
+</ul>
+<p>FUNDAMENTALS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">技術面 (Market / Technical)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Technical — 6223.TWO as of 2026-12-06</h1>
+<blockquote>
+<p>資料說明: 最新 ta 快照與 K 線的 as_of 為 2026-12-04 (週五, 最後交易日); 2026-12-06 為週日, 無新交易資料。Yahoo 端點遭 proxy 403 阻擋, <code>yf fast_info</code> 來自 cnyes 快取 (cached_at 2026-12-06 02:47 UTC), 其價格 4955.0 與 ta 收盤一致。<code>ta levels</code> 只回傳 resistance 清單 (無 support), 支撐位由 <code>ta series</code> 的 60 根 K 線高低點推導, 已標註。</p>
+</blockquote>
+<h2>Snapshot</h2>
+<p>Price $4,955.00 (2026-12-04 收盤, 前收 $5,060.00, 日跌 -2.1%), MA20 $4,264.00, MA50 $4,749.80, MA200 $5,056.65, RSI14=56.6, MACD hist=+154.74</p>
+<h2>Trend</h2>
+<p>短線: 價格站上 MA20 (+16.2%) 與 MA50 (+4.3%), 但仍低於 MA200 (-2.0%)。MA20 自 11-30 之後由 $4,070 持續回升至 $4,264, 斜率向上; MA50 由 10 月高點約 $5,600 下滑至 $4,749.8, 目前斜率已趨平 (12-03 $4,760.6 → 12-04 $4,749.8)。</p>
+<p>中期: 2026-11-23 MA50 下穿 MA200 (死亡交叉), 目前仍在死亡交叉狀態, MA50 與 MA200 差距約 -6.1%。走勢上, 10 月中高點 $6,160 (2026-10-13) 之後急跌至 $3,250 (2026-11-23, 60 根 K 線最低), 跌幅約 -47%; 11-24 之後以 V 型反彈回到 $4,300–$5,150 區間, 12-02 至 12-04 形成寬幅整理 (區間約 $4,525–$5,220)。結構上尚未出現新的更高高點 (HH) 與更高低點 (HL) 的確認, 屬於趨勢轉折後的反彈整理。</p>
+<h2>Momentum</h2>
+<p>MACD 線 +19.18 已上穿 signal -135.56, 柱狀體 +154.74; 柱狀體自 12-01 的 +95 連續擴張至 12-04 的 +155, 但 12-04 增幅已縮至約 +9 (前一日約 +35), 動能仍為正向但增速放緩。RSI14 = 56.6, 位於中性偏多區 (非超買), 較 12-03 的 58.2 略降。</p>
+<p>多週期報酬: 1m +33.0%, 3m -6.3%, 6m -16.0%, 12m +159.4%。短期強勢反彈與中期 (3m, 6m) 負報酬並存, 12 個月報酬為正是因 52 週低點 $1,785 基期所致。</p>
+<h2>Key levels</h2>
+<ul>
+<li>Resistance:</li>
+<li>$5,155.00 (2026-12-04 盤中高點, 近期反彈高點)</li>
+<li>$5,116.44 (BB 上軌, 動態壓力)</li>
+<li>$5,060.00 (2026-12-03 收盤與盤中高點; 與 MA200 $5,056.65 幾乎重合, 為最關鍵的頭部壓力)</li>
+<li>$5,220.00 (2026-12-02 盤中高點, 近期整理上緣)</li>
+<li>$6,160.00 (2026-10-13 60 根 K 線最高點)</li>
+<li>$7,700.00 (2026-07-06 52 週高點, <code>ta levels</code> 回傳)</li>
+<li>Support:</li>
+<li>$4,750.00 (2026-12-01 收盤, 近期整理中樞)</li>
+<li>$4,600.00 (2026-12-02 收盤)</li>
+<li>$4,525.00 (2026-12-02 盤中低點, 最近一次回檔低點)</li>
+<li>$4,320.00 (2026-11-30 收盤, 跌破後重新站回的關鍵位)</li>
+<li>$4,264.00 (MA20 / BB 中軌, 動態支撐)</li>
+<li>$3,355.00 (2026-11-06 低點, <code>ta levels</code> 將其列為 resistance, 但目前位於股價下方, 依位置歸類為支撐)</li>
+<li>$3,250.00 (2026-11-23 盤中低點, 60 根 K 線最低點)</li>
+<li>52 週距離: 距高點 $7,700 為 -35.6%, 距低點 $1,785 為 +177.6%。</li>
+<li>Stop-loss suggestion (logical, not advice): below $4,320.00 (11-30 收盤, 最近一次跌破後重新站回的支撐; 若以較緊的近期回檔低點為參考, 可取 $4,525.00 下方)。</li>
+</ul>
+<h2>Volatility profile</h2>
+<p>ATR-implied daily move ~$416.21 (約 8.4% 股價), annualized vol 128.7% (20 日年化)。屬極高波動標的: 單日 1 ATR 的停損距離 (例如 $4,955 - $4,320 = $635, 約 1.5 ATR) 即約 8% 的單日價格波動幅度。若以固定風險比例定部位, 股數應相應縮小; 單一 ATR 停損需以更寬的風險預算承接。</p>
+<p>波動趨勢: ATR14 由 11 月的 $340 上升至 12 月的 $428 (12-03 高點), 12-04 回落至 $416, 波動率仍處高檔。</p>
+<h2>Setup</h2>
+<p>中性 (短線偏多、中期仍偏空)。<br />
+- 短線條件偏多: 價格站上 MA20 與 MA50; MACD 上穿 signal 且柱狀體為正; RSI 在 56.6 未超買; 12-04 量能 1.17 倍於前 10 日均量。<br />
+- 中期條件偏空: MA50 &lt; MA200 死亡交叉 (2026-11-23 起); 價格低於 MA200; 3m -6.3%、6m -16.0%。<br />
+- 型態: 高點 $6,160 後的急跌 (-47%) 與 V 型反彈, 目前於 $4,525–$5,220 區間內整理, 上緣壓力集中於 $5,060 (MA200) 與 $5,155。若能以收盤站上 $5,060 以上並帶量, 可視為收復 MA200 的條件; 若跌破 $4,320 收盤, 則短線結構轉弱。</p>
+<h2>Indicators table</h2>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Value</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price (2026-12-04 收盤)</td>
+<td>4,955.00</td>
+<td>日跌 -2.1%</td>
+</tr>
+<tr>
+<td>MA20</td>
+<td>4,264.00</td>
+<td>價格高於 MA20 +16.2%, 偏離大</td>
+</tr>
+<tr>
+<td>MA50</td>
+<td>4,749.80</td>
+<td>價格高於 MA50 +4.3%, MA50 斜率趨平</td>
+</tr>
+<tr>
+<td>MA200</td>
+<td>5,056.65</td>
+<td>價格低於 MA200 -2.0%, 接近壓力</td>
+</tr>
+<tr>
+<td>MA50 vs MA200</td>
+<td>MA50 &lt; MA200</td>
+<td>死亡交叉狀態, 2026-11-23 形成</td>
+</tr>
+<tr>
+<td>RSI14</td>
+<td>56.6</td>
+<td>中性偏多, 非超買</td>
+</tr>
+<tr>
+<td>MACD 線 / signal</td>
+<td>+19.18 / -135.56</td>
+<td>MACD 已上穿 signal</td>
+</tr>
+<tr>
+<td>MACD hist</td>
+<td>+154.74</td>
+<td>正向, 擴張但增速放緩</td>
+</tr>
+<tr>
+<td>BB %B</td>
+<td>0.91</td>
+<td>位於通道上段, 未超出上軌 (上軌 5,116.44, 中軌 4,264.00, 下軌 3,411.56)</td>
+</tr>
+<tr>
+<td>ATR14</td>
+<td>416.21</td>
+<td>約 8.4% 股價, 波動極高</td>
+</tr>
+<tr>
+<td>20d 年化波動率</td>
+<td>128.7%</td>
+<td>極高, 部位需縮小</td>
+</tr>
+<tr>
+<td>1m 報酬</td>
+<td>+33.0%</td>
+<td>短線強勢反彈</td>
+</tr>
+<tr>
+<td>3m 報酬</td>
+<td>-6.3%</td>
+<td>中期仍負報酬</td>
+</tr>
+<tr>
+<td>6m 報酬</td>
+<td>-16.0%</td>
+<td>半年趨勢偏弱</td>
+</tr>
+<tr>
+<td>12m 報酬</td>
+<td>+159.4%</td>
+<td>基期低 (52 週低點 1,785) 所致</td>
+</tr>
+<tr>
+<td>距 52 週高點</td>
+<td>-35.6%</td>
+<td>遠低於 52 週高點 7,700</td>
+</tr>
+<tr>
+<td>距 52 週低點</td>
+<td>+177.6%</td>
+<td>自低點大幅反彈</td>
+</tr>
+<tr>
+<td>成交量 (12-04)</td>
+<td>1,091,385</td>
+<td>為前 10 日均量 935,386 的 1.17 倍, 量能溫和放大</td>
+</tr>
+</tbody>
+</table>
+<h2>資料品質備註</h2>
+<ul>
+<li>2026-10-23 K 線 OHLC 全為 4,890, 成交量為 0, 疑為停牌或資料缺漏, 不影響最近期指標計算。</li>
+<li>2026-11-24 成交量僅 77,023 且 OHLC 全同, 量能與價格資料異常, 不列入量能判讀。</li>
+<li><code>ta levels</code> 僅回傳兩個 resistance 點 (7,700 與 3,355), 無 support 清單; 支撐位以 <code>ta series</code> 60 根 K 線推導。</li>
+</ul>
+<p>MARKET REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">新聞 (News)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>News — 6223.TWO (旺矽 MPI) as of 2026-12-06</h1>
+<h2>資料註記</h2>
+<ul>
+<li><code>pipeline/tools/yf 6223.TWO news</code> 回傳 proxy 403 (curl CONNECT tunnel failed)，屬政策拒絕，未重試。公司新聞改以 WebSearch 補充。</li>
+<li><code>pipeline/tools/yf 6223.TWO info</code> 成功（快取，cached_at 2026-12-06 02:48 UTC）。最後交易時點為 2026-12-05 13:30 台北時間收盤。</li>
+<li>14 天內（11/22–12/6）未找到旺矽本身的正式公告或新聞，此為資料缺口。以下公司層級事件多在 14 天窗外，已標註日期，列為背景。</li>
+<li>單位：TWD 以億計，USD 以 M 計。</li>
+</ul>
+<h2>Top company-specific headlines (last 14d)</h2>
+<ul>
+<li>2026-11-16 (14 天窗外，背景) — 旺矽 Q3 法說會：2027 營收成長至少 50%、毛利率維持 60% 以上、Q4 營收季增 5–10%；VPC 月產能由 2026 年底 200 萬針提升至 250 萬針，MEMS 探針卡由 350 萬針擴至 600 萬針。Impact: bullish。展望與擴產支撐 AI 探針卡需求，但擴產伴隨折舊與資本支出增加，摩根士丹利認為展望偏保守。</li>
+<li>2026-11-09 — 旺矽 2026 年 10 月營收 22.32 億，月增 8.98%，年增 92.73%，1–10 月累計 173.02 億。Impact: bullish。與 yf TTM 營收 189.06 億互相印證。</li>
+<li>2026 年中以後（確切日期未確認）— 外資目標價大幅上修：ALETHEIA 由 4,000 元上修至 10,000 元並納入超額報酬組合；麥格理 9,500 元；美銀、高盛 8,500 元；摩根士丹利重申 8,000 元。Impact: bullish（賣方面）。但現價 4,955 元已低於多數目標價，市場定價與賣方目標落差大。</li>
+<li>2026-12-05（yf info 彙整）— Yahoo 共識 14 位分析師，平均目標價 7,137 元，最高 12,000、最低 4,760，recommendationMean 1.43（strong buy）。Impact: neutral。現價已接近最低目標價。</li>
+<li>風險面（法人，日期約 2026 年中至 8 月，WebSearch 彙整）— AI/HPC 客戶需求放緩、CPO 新技術進展與驗證延遲、同業競爭加劇。Impact: bearish（風險項）。</li>
+</ul>
+<h2>Sector macro</h2>
+<ul>
+<li>2026-10-28 — Fed 維持聯邦基金利率目標區間 3.75–4.00%，投票 10–2，兩位委員主張升息 25bp。Impact on 半導體設備: 鷹派分歧使利率路徑不確定。旺矽 trailing P/E 86.5、forward P/E 37.3，估值對利率敏感。</li>
+<li>2026-10-15 — TSMC Q3 法說：2026 年資本支出維持 US$60–64B；2026–2028 年資本支出明顯高於前三年；2027 年「謹慎規劃」。Impact on 半導體設備: 資本支出上修為上游需求指標（bullish）；2027 謹慎為能見度風險（mixed）。</li>
+<li>2026-11-10 — TSMC 10 月營收 NT$5,868.9 億，月增 14.7%，年增 59.7%；Q4 營收指引 US$52,300–54,300M，毛利率 65–67%。Impact on 半導體設備: bullish，AI 供應鏈需求仍強。</li>
+<li>2026-10-28 — FormFactor Q3 財報：營收 US$280.5M，年增 38.4%，Q3 含 IEEPA 關稅退款 US$8.6M；Q4 指引 US$285M ±10M，非 GAAP 毛利率 54.0%。Impact on 探針卡: bullish（需求穩定）。Q4 指引季增僅約 1.6%，顯示成長動能趨緩。</li>
+<li>關稅：2025 年美台貿易協議 15% 的說法僅見無日期社群貼文，未驗證，不納入判斷。</li>
+</ul>
+<h2>Peer signals</h2>
+<ul>
+<li>6515.TWO 穎崴 — 2026-11-26 法說後股價漲停。Q3 營收 45.56 億，季增 29.3%，年增 152.6%，毛利率 41%；前 10 月累計 121.67 億，年增 93%。MEMS 探針卡需求超過產能，2027 年重點為高雄新產能。Read-across: bullish，探針卡族群需求強。毛利率 41% 與旺矽 60% 以上指引有明顯落差，兩家商業模式不同。</li>
+<li>FORM (FormFactor) — Q3 超越指引；Farmers Branch 新廠預計 2027 年底達約 US$400M 年產能；管理層稱既有產線效率提升趨緩。Read-across: 同業擴產意味供給增加，中期可能壓價，為 mixed-to-bearish。</li>
+<li>Technoprobe（TW 探針卡同業）— 據 ALETHEIA 報告引述，規劃未來兩年針數產能約提升至目前 2 倍。Read-across: 同業擴產與旺矽 4 倍產能需求推論並存，產能競賽風險上升。</li>
+</ul>
+<h2>Forward calendar (next 14d, 2026-12-06 至 12-20)</h2>
+<ul>
+<li>2026-12-08～12-09 (需以 federalreserve.gov 確認) — FOMC 利率決議，台北時間約 12/10 凌晨公布。預期：利率維持為主；若釋放鷹派訊號，對高估值半導體設備股為負面。</li>
+<li>約 2026-12-10 前 — 旺矽 2026 年 11 月營收公告。預期：延續 10 月高成長，驗證 Q4 季增 5–10% 指引。</li>
+<li>約 2026-12-10 — TSMC 11 月營收。預期：延續 AI 需求動能，對設備族群為正面。</li>
+<li>約 2026-12-10 — 穎崴 11 月營收。同業月營收驗證。</li>
+<li>除息：無。最近除息日為 2026-07-10（每股 22 元）。</li>
+</ul>
+<h2>Net read</h2>
+<p>公司層面的基本面訊號偏多：10 月營收年增 92.7%，法說會給出 2027 年營收成長至少 50% 與毛利率 60% 以上的展望，並宣布產能擴充；同業穎崴 11/26 法說後漲停，FORM Q3 超越指引，AI 相關資本支出仍在上修。賣方目標價平均 7,137 元，評級偏強。但市場反應偏弱：12/5 收 4,955 元（-2.08%），較 52 週高點 7,700 元回落約 36%，位於 200 日均線 5,117 元下方，且接近最低目標價 4,760 元。估值偏高（trailing P/E 86.5），TTM 自由現金流為 -33.1 億（資本支出吃緊）。宏觀上，Fed 12 月決議帶有鷹派風險，TSMC 對 2027 採謹慎口吻，同業擴產可能壓價。淨標題傾向：偏多（mixed-to-bullish），幅度中等（+）。基本面與新聞面偏多，但股價未同步反映，且窗口內缺乏公司本身新聞，結論信心中等。</p>
+<p>NEWS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">情緒 (Sentiment)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Sentiment — 6223.TWO as of 2026-12-06</h1>
+<h2>Analyst consensus</h2>
+<table>
+<thead>
+<tr>
+<th>評等</th>
+<th>當期 (0m)</th>
+<th>前一月 (-1m)</th>
+<th>前兩月 (-2m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strong Buy</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Buy</td>
+<td>9</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Hold</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Sell</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>目前 14 家券商:13 buy / 1 hold / 0 sell(買方占比約 93%)。近三個月只有 hold 由 0 變 1,其餘未變。</p>
+<p>評等變動事件:<code>recommendations</code> 工具回傳的是評等次數的趨勢表,沒有逐筆升降評等紀錄,無法列出具體日期的 upgrade/downgrade。</p>
+<p>目標價(來自網路搜尋,多為未標日期的媒體報導,單位 TWD/股,未經交叉驗證):<br />
+- 大和:維持買進,目標本益比由 65 倍降至 45 倍,目標價由 8,414 下修至 5,625(2026 年,近期的下修)。<br />
+- 摩根士丹利:優於大盤,目標價 8,000。<br />
+- ALETHEIA:目標價由 4,000 上修至 10,000(日期不明)。<br />
+- 高盛:買進,目標價由 1,420 調升至 2,000(較早期報告)。<br />
+- 美系外資首評:買進,目標價 2,800(2026 年 1 月)。<br />
+- 近期股價區間約 5,045 至 6,245(2026 年 8 月底前後的媒體數字)。</p>
+<p>判讀:目標價跨度極大(2,000 至 10,000),且大和已在 2026 年下修,顯示估值分歧擴大,不宜只看評等數量。</p>
+<h2>Retail social</h2>
+<ul>
+<li>Reddit:無法取得。r/wallstreetbets 與 r/stocks 的搜尋均遭工具拒絕存取(WebFetch 回報 unable to fetch)。此外,6223 在這兩個版上的討論量本來就可能極低,缺席本身亦是訊號之一,但無法量化。</li>
+<li>StockTwits / X:StockTwits 無法解析網域(getaddrinfo ENOTFOUND),本次未重試。需由使用者於 session 網路設定中允許 api.stocktwits.com 後才能再試。X 無直接資料。</li>
+<li>中文財經媒體與論壇(PTT、Dcard 等)未納入工具覆蓋範圍,無法量測。</li>
+<li>聲量:無法量化,無法與歷史基準比較。</li>
+<li>散戶傾向:無一手社群樣本,無法判定偏多或偏空。</li>
+<li>主題(由新聞與媒體摘要歸納,非社群原文):</li>
+<li>AI / HPC 需求是否延續,是主要多方論述。</li>
+<li>CPO 技術進展與客戶驗證時程,被視為風險點。</li>
+<li>同業競爭加劇。</li>
+<li>估值偏高:一則媒體指 P/E 約 166 倍,同業約 34 倍(日期不明,數字需保留疑慮)。</li>
+<li>2026 年 3 月曾因股價劇烈波動被交易所列為注意股。</li>
+<li>2026 年 8 月第二季 EPS 15.55 TWD,但股價連日下挫,外資連五日賣超。</li>
+</ul>
+<h2>Insider activity</h2>
+<p>Net 6mo: 無資料。<code>insider</code> 工具回傳空陣列。Yahoo cookie/crumb 取得失敗,無法確認是「無交易」還是「資料抓取不完整」,因此不能判定為零交易。不列出 $ 金額,也不列出具體人員。</p>
+<h2>Ownership shifts</h2>
+<ul>
+<li>內部人持股:12.52%</li>
+<li>機構持股:53.76%(流通股中機構占 61.45%)</li>
+<li>機構家數:212</li>
+<li>趨勢:僅有單一時點快照,無法判斷集中度是增加或減少。</li>
+</ul>
+<h2>Net sentiment score</h2>
+<p>Composite:<strong>偏多(bullish),信心低</strong>。<br />
+- 分析師面:強烈偏多(13/14 買進,無賣出評等)。<br />
+- 散戶面:無資料,無法判定。<br />
+- 內部人面:無資料,無法判定。<br />
+- 僅有一個來源類別有效,因此信心只能給低到中。媒體報導的近期走勢(外資連續賣超、股價大幅回檔)與分析師的多方評等方向不一致,但這是價格與籌碼面的訊號,並非散戶情緒。</p>
+<p>Divergence flag:<strong>無法判定</strong>。散戶 tilt 無資料,因此無法確認是否與分析師方向相反。</p>
+<h2>資料缺口與時效</h2>
+<ol>
+<li>最新具日期的媒體資料停在 2026 年 8 月底,距離 as-of 日約三個多月;12 月的券商與市場動態未取得。</li>
+<li>Reddit 被拒、StockTwits 無法解析,社群面完全缺席。</li>
+<li>Yahoo cookie/crumb 失敗,insider 結果可能不完整。</li>
+<li>搜尋結果中的目標價與股價為未標日期的媒體摘要,彼此口徑不一,未逐一核對原始報告。</li>
+</ol>
+<p>SENTIMENT REPORT COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 2 — Bull vs Bear 辯論</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-green-700 mb-2">🐂 多方 (Bull)</h4>
+          <div class="agent-prose text-sm bg-green-50 p-3 rounded border border-green-200"><h1>Bull case round 1 — 6223.TWO</h1>
+<h2>Thesis (1 句)</h2>
+<p>MPI 正處於 AI/HPC 探針卡需求爆發期的資本開支再投資週期，營收與產能同步倍增，目前股價僅反映 forward P/E 37.3x（約等於現價），尚未計入管理層自身給出的 2027 年營收至少 +50% 展望，提供顯著的估值重新定價空間。</p>
+<h2>Growth drivers</h2>
+<ul>
+<li>Q3'26 營收年增 +72.9%（59.04 億），10 月單月營收年增 +92.73%、月增 +8.98%，1–10 月累計 173.02 億，成長動能加速而非放緩（news.md）。</li>
+<li>法說會展望：2027 營收成長至少 +50%、毛利率維持 60% 以上、Q4 營收季增 +5–10%（news.md 2026-11-16 法說）。</li>
+<li>產能擴張：VPC 月產能由 2026 年底 200 萬針提升至 250 萬針；MEMS 探針卡由 350 萬針擴至 600 萬針（接近倍增），直接對應 AI/HPC 客戶需求（fundamentals/news.md）。</li>
+<li>上游驗證：TSMC 2026 資本支出 US$60–64B，2026–2028 資本支出明顯高於前三年；10 月營收年增 59.7%，Q4 毛利率指引 65–67%，顯示 AI 晶片供應鏈需求強勁未減（news.md）。</li>
+<li>同業印證：穎崴 Q3 營收年增 +152.6%，法說明確表示 MEMS 探針卡「需求超過產能」；FormFactor Q3 年增 +38.4% 並優於指引（news.md）。</li>
+</ul>
+<h2>Moat</h2>
+<p>毛利率從 FY2024 的 54.7% 一路提升至 Q3'26 的 61.7%，在營收倍增擴產的同時毛利率不降反升，顯示 AI 探針卡具高度客製化、與客戶晶片設計深度綁定的高轉換成本與訂價權。ROE 38.5%、ROIC（FY2025）約 21.7%，資本投入轉換為高回報效率，非單純燒錢擴產。公司在供給緊缺（穎崴證實「需求超過產能」）環境下擴產約 2 倍，屬於搶占份額而非被迫跟隨同業（Technoprobe、FormFactor）的產能競賽。</p>
+<h2>Upside scenario</h2>
+<ul>
+<li>Base：現價 4,955 元對應 forward P/E（FY2027E EPS 133.0）約 37.3x，幾乎等於現價（133×37.3≈4,961），代表市場尚未計入管理層自身的 2027 +50% 成長指引。若 EPS 依指引成長至約 199.5 元（133×1.5），以同一 forward P/E 37.3x 估算，目標價約 7,441 元，較現價 +50.2%。</li>
+<li>Bull：14 位分析師平均目標價 7,137 元（+44.0%），最高目標價（ALETHEIA）10,000 元（+101.9%），麥格理 9,500 元（+91.7%）；recommendationMean 1.43（strong buy），13/14 家給予買進評等（sentiment.md）。</li>
+</ul>
+<h2>Catalysts (dated)</h2>
+<ul>
+<li>2026-12-08～09（約 12/10 台北時間公布）— FOMC 利率決議，若偏鴿可利多高估值成長股。</li>
+<li>約 2026-12-10 — MPI 11 月營收公告，驗證 Q4 季增 +5–10% 指引延續。</li>
+<li>約 2026-12-10 — TSMC 與穎崴 11 月營收，交叉驗證 AI 供應鏈需求。</li>
+<li>約 2027-03 — FY2026 年報發布，確認 2027 年營收成長至少 +50% 指引是否兌現。</li>
+</ul>
+<h2>Tactical (technical)</h2>
+<p>短線結構已轉多：股價站上 MA20（+16.2%）與 MA50（+4.3%），MACD 金叉且柱狀體持續擴張至 +154.74，RSI14 為 56.6（中性偏多，未超買），12/4 成交量為 10 日均量的 1.17 倍，量能溫和放大確認反彈有效。自 11/23 低點 3,250 元（較 10 月高點 6,160 元急跌 -47%）以 V 型反彈至現價，顯示該價位有強力買盤接手。下一關鍵測試點為 MA200/壓力 5,057–5,060 元，若帶量收盤站上，中期死亡交叉結構可望反轉，打開上攻 5,220 元乃至 6,160 元的空間。</p>
+<h2>Rebuttal to bear round 0</h2>
+<p>（本輪無既有空方報告，以下針對 fundamentals.md/news.md 中列出的紅燈與風險點直接反駁）</p>
+<ul>
+<li>
+<p>空方論點：「FCF 為負 -35.3 億，總債務由 32.2 億暴增至 102.2 億」<br />
+  反駁：資本支出由 FY2024 的 12.85 億跳升至 FY2025 的 39.53 億、9M'26 達 57.72 億，全數對應 VPC/MEMS 擴產（2 倍），屬成長性再投資而非經營性失血；流動比率 2.25 健康，債務/權益 56.3% 仍在可控範圍，ROE 38.5% 顯示資本效率仍高。</p>
+</li>
+<li>
+<p>空方論點：「估值極端，trailing P/E 86.5x、P/B 26.7x」<br />
+  反駁：forward P/E（FY2027E）僅 37.3x，幾乎等於現價，代表市場並未提前計入管理層自身的 2027 +50% 成長指引，分析師目標價均值 7,137 元（+44%）正是反映這一落差；穎崴同屬高成長探針卡族群，估值同樣偏高但受市場接受。</p>
+</li>
+<li>
+<p>空方論點：「營收季增動能放緩（Q2 +33.1%→Q3 +12.8%）」<br />
+  反駁：10 月單月營收年增擴大至 +92.7%、月增 +8.98%，動能重新加速；Q3 的季增趨緩是 Q2 基期過高後的正常回歸，公司明確指引 Q4 季增 +5–10%，並非需求斷層。</p>
+</li>
+<li>
+<p>空方論點：「中期死亡交叉、股價低於 MA200」<br />
+  反駁：死亡交叉為反映 10 月急跌的落後指標；當前 MACD 已金叉、MA20/MA50 已被收復，V 型反彈結構明確，站上 MA200（5,057 元）即可完成反轉確認。</p>
+</li>
+<li>
+<p>空方論點：「同業擴產（FormFactor、Technoprobe）將壓價」<br />
+  反駁：穎崴法說明確表示 MEMS 探針卡「需求超過產能」，產業面是供給緊缺而非過剩；MPI 管理層仍維持 60% 以上毛利率指引，顯示擴產並未侵蝕訂價權。</p>
+</li>
+</ul>
+<h2>Confidence</h2>
+<p>7/10。成長指引、同業印證與技術反轉訊號具體且可追溯，但現金流轉負與估值分歧（大和已下修目標本益比至 45 倍）為真實風險，需 12 月營收與財報兌現指引以確認。</p>
+<p>BULL ROUND 1 COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">🐻 空方 (Bear)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Bear case round 1 — 6223.TWO</h1>
+<h2>Thesis (1 句)</h2>
+<p>MPI 的獲利表面亮麗，但現金流已轉負、槓桿九個月內暴增、營運資金大量吃緊，且股價建立在 trailing P/E 86.5x 與同業競爭擴產的脆弱估值假設上，技術面仍處於死亡交叉下，風險報酬不利於長多。</p>
+<h2>需求 / 市場風險</h2>
+<ul>
+<li>動能實質放緩: 季增率由 Q2'26 +33.1% 降至 Q3'26 +12.8%，而年增 72.9%/92.7% 多為低基期效應 (52 週低點 1,785 元) 放大的結果，不能直接外推。</li>
+<li>產能競賽升溫、非單純需求證明: 穎崴 (6515.TWO) 法說後漲停，但其毛利率僅 41%，遠低於 MPI 的 60% 以上指引，商業模式不同，不可直接 read-across。Technoprobe 規劃兩年內針數產能倍增，FormFactor Farmers Branch 新廠 2027 年底上線，加上 MPI 自身 VPC 由 200 萬針擴至 250 萬針、MEMS 由 350 萬針擴至 600 萬針 — 多家同業同步擴產，中期供給增速可能超過 AI/HPC 探針卡需求增速，價格與稼動率雙重承壓。</li>
+<li>法人已點名風險: AI/HPC 客戶需求放緩、CPO 新技術驗證延遲，皆可能壓縮探針卡單位需求與更換週期。</li>
+</ul>
+<h2>利潤 / 現金流風險</h2>
+<ul>
+<li>TTM 自由現金流 -35.3 億 TWD (9M'26 為 -41.1 億)，FCF/NI 為 -0.63，獲利「紙上」但現金未落實。</li>
+<li>資本支出跳升失控: FY2024 12.85 億 → FY2025 39.53 億 (+208%) → 9M'26 已達 57.72 億，折舊壓力將逐季侵蝕毛利率，與管理層「毛利率維持 60% 以上」的樂觀指引存在矛盾。</li>
+<li>營運資金吃緊: 存貨 YE2025 50.11 億 → Q3'26 80.09 億 (+59.8%)，應收帳款 23.71 億 → 40.34 億 (+70.1%)，顯示營收認列速度快於現金回收，品質存疑。</li>
+<li>股利政策不理性: FY2025 現金股利 15.08 億 (淨利的 47.5%) 在 FCF 為負的情況下仍發放，實質以舉債支應股利。</li>
+</ul>
+<h2>資產負債表風險</h2>
+<ul>
+<li>槓桿九個月內急升: 總債務由 YE2025 的 32.2 億飆升至 Q3'26 的 102.2 億 (+218%)，淨現金 -27.3 億 (淨現金) 轉為淨負債 +19.5 億，債務/權益由 22.1% 升至 56.3%。</li>
+<li>併購不透明: 2025 年 41.8 億 TWD 併購標的未揭露，2026 Q2 商譽大增，缺乏細節的商譽風險可能在未來減損時反噬淨利。</li>
+<li>股本稀釋: 股數 94.23M → 97.98M (+4.0%)，稀釋既有股東。</li>
+<li>內部人交易資料全面缺漏，無法驗證管理層是否與散戶站在同一方向。</li>
+</ul>
+<h2>估值風險</h2>
+<ul>
+<li>現價 4,955 元對應 trailing P/E 86.5x、EV/EBITDA 69.0x、P/S 25.7x、P/B 26.7x，遠高於半導體設備同業常態區間 (P/E ~25-35x、EV/EBITDA ~15-25x)。</li>
+<li>Bear 情境: 以同業合理上緣 P/E 25x × FY2027E EPS 133.0 = 3,325 元，較現價 4,955 下跌 -32.9%。</li>
+<li>Worst 情境: 若擴產折舊侵蝕毛利率、同業競價壓縮單價，FY2027E EPS 下修 20% 至 106.4，再給予 P/E 20x = 2,128 元，較現價下跌 -57.1%，接近 52 週低點 1,785 元區域。</li>
+<li>大和已將目標本益比由 65x 下修至 45x、目標價由 8,414 下修至 5,625，顯示賣方估值分歧正在擴大且方向往下修正，而非單向上修。</li>
+</ul>
+<h2>競爭 / 監管</h2>
+<ul>
+<li>Technoprobe 兩年倍增產能、FormFactor 新廠 2027 年底量產、穎崴高雄新產能同步擴張，三方夾擊下 MPI 的 4 倍產能擴張 (VPC) 未必能維持現有訂價權，中期毛利率壓力上升。</li>
+<li>CPO (共封裝光學) 若加速取代部分測試/驗證流程，探針卡產業結構可能生變，為未量化但真實的技術替代風險。</li>
+</ul>
+<h2>技術面 (Tactical)</h2>
+<ul>
+<li>中期死亡交叉仍在: MA50 ($4,749.8) &lt; MA200 ($5,056.65)，自 2026-11-23 成立，價格目前仍低於 MA200 -2.0%，為最關鍵頭部壓力。</li>
+<li>10 月中高點 $6,160 急跌至 $3,250 (-47%) 後 V 型反彈，結構上尚無新的 HH/HL 確認，屬轉折後整理，非確認反轉。</li>
+<li>關鍵破位位: 收盤跌破 $4,320 視為短線結構轉弱；更緊的參考為 $4,525 下方。</li>
+<li>波動極高: ATR14 約 $416 (8.4% 股價)，年化波動 128.7%，單日逆向波動即可吞噬多倉風險預算，不利於高槓桿多單。</li>
+<li>MACD 柱狀體擴張增速已放緩 (12-01 +95 → 12-04 +155，但增幅已縮至 +9)，上漲動能邊際轉弱。</li>
+</ul>
+<h2>對多方論述的反駁</h2>
+<ul>
+<li>多方論述: 「2027 年營收至少成長 50%、毛利率維持 60% 以上」。<br />
+  反駁: 此為管理層 guidance，QoQ 實際動能已由 +33.1% 降至 +12.8%；資本支出暴增 208% 帶來的折舊將直接壓縮毛利率，guidance 與財務結構存在矛盾，且過去指引保守與否無法保證兌現。</li>
+<li>多方論述: 「分析師目標均價 7,137 元，13/14 買進，strong buy」。<br />
+  反駁: 目標價區間極端分散 (2,000–10,000 元)，大和已下修目標本益比與目標價，顯示分歧擴大；現價已低於多數目標價且跌破 200 日均線，顯示市場定價對賣方樂觀度存疑。</li>
+<li>多方論述: 「穎崴法說後漲停，產業需求強勁」。<br />
+  反駁: 穎崴毛利率僅 41%，商業模式與 MPI 的 60%+ 指引不同，不能作為 MPI 需求強度的直接佐證；同業同步擴產反而是供給過剩的前兆。</li>
+</ul>
+<h2>Confidence</h2>
+<p>7/10。現金流轉負、槓桿九個月暴增、營運資金吃緊、估值極端且賣方分歧擴大，皆為可追溯的量化紅燈，構成扎實的空方論點。扣分原因: 10 月營收年增 92.7% 與近 10 季 8 季超標的慣性動能仍存在，且 11 月營收公告 (約 12/10 前) 與 FOMC (12/10) 可能在短線上提供反彈催化，使空頭時點不易精準掌握。</p>
+<p>BEAR ROUND 1 COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 4 — 風險辯論 (Risk debate)</summary>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">⚡ 進攻 (Aggressive)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Aggressive risk view — 6223.TWO</h1>
+<h2>Where trader是過度謹慎</h2>
+<ul>
+<li>建議「AVOID 新倉」設定了雙重同時觸發條件（11 月營收 YoY≥70%＋收盤帶量站穩 $5,060），但這兩件事很可能在同一週（約 12/10）解開。等兩者都「確認」才進場，等同放棄短線動能已經出現的免費訊號：MA20/MA50 金叉、MACD 柱狀體連續 4 日擴張、RSI 56.6（未過熱）、12/4 量能已放大至均量 1.17 倍。這些不是空穴來風的猜測，是已經發生的價格行為。</li>
+<li>12m 報酬 +159.4%、1m +33.0%，股價在 -47% 崩跌後走出 V 型反彈，目前卡在 $4,525–$5,220 整理區。這種「崩跌後動能反轉」的結構，往往第一根站上 MA200 的長紅棒就是大部分漲幅發生的時候——完全確認後再追，容易追在高點。</li>
+<li>分析師目標均價 $7,137（+44.0%，14 位、strong buy），即使打對折看待多方估值論證的重複計算缺陷，上檔空間仍遠大於目前任何一條停損線所隱含的下檔。</li>
+</ul>
+<h2>Recommended adjustments</h2>
+<ul>
+<li>Size：觀察性極小倉（&lt;1/4 標準倉）→ 建議以 1/3 標準倉位建立「確認前哨倉」，而非完全空手等待雙觸發。</li>
+<li>Stop：維持 $4,525（緊）作為哨倉停損，不需要放寬到 $4,320——波動雖高（ATR $416），但 $4,525 本身就是 12/2 的回檔低點，結構性支撐明確，不是任意設置。</li>
+<li>Entry：現在（$4,955 附近）分批建立哨倉，而非等 12/10 數據與價格雙重確認後才進場；數據與價格確認後再加碼至半倉。</li>
+<li>Consider：6223.TWO 為上櫃股，個股選擇權/權證流動性需另行確認，若無合適衍生品，改以融資（約 6 成）作為替代槓桿工具，風險須同比例放大認列。</li>
+</ul>
+<h2>Asymmetry argument</h2>
+<p>以每張（1,000 股）計算：緊停損 $4,525 下的最大損失 = ($4,955-$4,525)×1,000 = 約 43 萬 TWD。若股價僅回測前波高點 $6,160，獲利 = ($6,160-$4,955)×1,000 ≈ 120.5 萬 TWD，比值約 2.8:1；若以分析師目標均價 $7,137 看，獲利 ≈ 218.2 萬 TWD，比值約 5.1:1。即使打對折看多方論證可信度，風報比仍遠優於「等雙確認」後才進場。</p>
+<h2>What I'd push for</h2>
+<p>在現價附近以 1/3 標準倉位建立哨倉，停損嚴守 $4,525（結構支撐，非任意緊縮），不等 11 月營收與 MA200 收復同時確認；一旦兩項中任一項先行確認（例如營收先公布且達標），立即加碼至半倉，若兩項皆未達成則依停損出場，絕對損失鎖定在可承受範圍（每張約 43 萬 TWD），用可控的下檔去換取崩跌後 V 型反彈第一波動能被完全錯過的機會成本。</p>
+<p>AGGRESSIVE VIEW COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-blue-700 mb-2">🛡️ 保守 (Conservative)</h4>
+          <div class="agent-prose text-sm bg-blue-50 p-3 rounded border border-blue-200"><h1>Conservative risk view — 6223.TWO</h1>
+<h2>Where trader是否過於積極</h2>
+<ul>
+<li>整體結論是 AVOID／不建新倉，方向上已偏保守，這點值得肯定。但「若已持有」段落仍嫌寬鬆：</li>
+<li>停損設在 $4,320（11-30 收盤支撐）下方，以現價約 $4,955（TTM EPS 57 × 86.5x 反推）計算，對已持有者是 ($4,955-$4,320)=$635／股、約 -12.8% 的單一部位虧損容忍度，相對於 ATR14 $416.21（約 8.4% 單日波動）等於放了近 1.5 個 ATR 的「寬停損」，在死亡交叉未翻轉、股價仍低於 MA200 的情況下，這個容忍度過大。</li>
+<li>「續抱不加碼」本身合理，但沒有明確要求在 FOMC（12/10 凌晨）與 11 月營收公布前「縮小部位」或「移動停損」，等於讓既有持股人全程扛兩個確定將發生的事件風險，卻用同一個寬停損應對。</li>
+<li>投資計劃的 sizing guidance 寫「少於四分之一標準部位，上行觸發最多半倉」，方向正確，但缺乏對「已持有者」的對稱縮量建議——若現有持股已超過四分之一標準倉位，應明確要求先減碼，而不是只講停損。</li>
+</ul>
+<h2>Tail scenarios</h2>
+<ul>
+<li>Scenario A（機率約 30%）：FOMC（12/8-9，台北 12/10 凌晨）釋出鷹派訊號，高估值成長股（P/E 86.5x、EV/EBITDA 69x）估值重定價，疊加股價卡在 MA200 壓力區失敗 → 收盤跌破 $4,320 停損，單日或連續 1-2 日跌幅可能達 8-12%（接近或超過 1 個 ATR），實際成交價可能滑價至 $4,200-4,250，$ 損失約 $700-750／股（約 -14-15%）。</li>
+<li>Scenario B（機率約 25%）：11 月營收（約 12/10 前）月增轉負或年增率跌破 70%，打破 Q4 季增 5-10% 指引與 72.9%+ 成長動能敘事 → 市場重新評估 FY2027E EPS 133.0 的可信度，股價可能直接跳空跌破 $4,320，跌向前波低點或更深，$ 損失可能超過 -15%，且停損單在跳空缺口下可能無法以 $4,320 成交。</li>
+<li>Scenario C（機率約 20%）：現金流／槓桿敘事發酵（FCF -35.3 億、淨負債轉負、債務/權益 56.3%），加上同業（Technoprobe、FormFactor）訂價權鬆動傳聞，估值從 forward P/E 37.3x 進一步下修（類似大和已從 65x 下修到 45x）→ 中期（1-2 季）緩跌至 MA200 之下盤整，非單日急殺但累積虧損侵蝕續抱者的持有成本。</li>
+</ul>
+<h2>Recommended adjustments</h2>
+<ul>
+<li>Size：若已持有且倉位超過「四分之一標準部位」，建議在 FOMC 與 11 月營收公布前先減至四分之一以下，而非等停損觸發才動作（事件風險已知且將在 3-4 天內兌現）。</li>
+<li>Stop：建議採較緊的 $4,525（而非 $4,320），理由是中期技術結構（死亡交叉、低於 MA200）尚未翻轉，寬停損等同在方向未明時承擔近 1.5 ATR 的不對稱風險；$4,525 僅約 -8.7%（$430／股），仍大於 1 ATR 但明顯優於現版本。</li>
+<li>Entry：無新倉者應等待「量能站穩 $5,060 以上」再分批進場（例如先建四分之一，確認守住後再加至半倉），不建議任何形式的提前卡位或逆勢攤平。</li>
+<li>Consider：若已持有且不願在事件前減碼，可考慮用台指期或半導體 ETF 做部分空頭對沖，覆蓋 FOMC 與營收公布這段已知的 3-4 天窗口。</li>
+</ul>
+<h2>Position-level $ risk</h2>
+<p>以現價約 $4,955、停損 $4,320 計算：$ 損失 = ($4,955-$4,320) × 股數 = $635／股，約現價 -12.8%。若部位為 NAV 的 10%，則對 NAV 影響約 -1.28%；若部位達 NAV 的 25%（investment plan 上限情境），對 NAV 影響約 -3.2%。在雙重已知事件風險（FOMC + 11 月營收）尚未公布前，-12.8% 的單股容忍度不算小，建議改以 $4,525 停損或先行減碼降低曝險。</p>
+<h2>What I'd push for</h2>
+<p>在 FOMC 與 11 月營收公布（約 12/8-12/10）前，既有持股者應將停損由 $4,320 收緊至 $4,525；若現有倉位超過四分之一標準部位，應先行減碼至四分之一以下；無持股者維持 AVOID 不進場；待股價帶量站穩 $5,060 且 11 月營收確認年增不低於 70%、月增為正後，才分批（先四分之一，確認守住後再加至半倉）建倉，不建議在方向未明、雙重事件風險未解除前承擔目前版本的寬停損。</p>
+<p>CONSERVATIVE VIEW COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">⚖️ 中立 (Neutral)</h4>
+          <div class="agent-prose text-sm bg-slate-100 p-3 rounded border border-slate-300"><h1>Neutral risk view — 6223.TWO</h1>
+<h2>Points of agreement (both sides)</h2>
+<ul>
+<li>停損應收緊至 $4,525（12-02 回檔低點，結構性支撐），而非 trade proposal 原版的 $4,320；雙方算出的數字一致，這是本輪最可信的共識。</li>
+<li>無論新倉或既有倉位，規模都應明顯小於標準倉（1/4～1/3），且上行觸發後才可加碼至半倉，方向一致。</li>
+<li>12/8-10 的 FOMC 與 11 月營收是已知的近期事件風險，雙方都承認需要提前應對，而非等事件發生後才反應。</li>
+</ul>
+<h2>Aggressive overreach</h2>
+<ul>
+<li>Where：主張現價（$4,955）即以 1/3 倉建立「確認前哨倉」，並以分析師目標均價 $7,137、前波高點 $6,160 推出 2.8–5.1:1 的風報比。</li>
+<li>Why：目標均價本身建立在 investment plan Crux 1 已指出的重複計算缺陷之上（forward EPS 已含成長，再乘營收指引等於算兩次），用它當報酬分子高估了上檔。此外在 FOMC（48 小時內鷹派風險）與 11 月營收（可能月減）兩個二元事件尚未公布前搶先建倉，是「不想錯過反彈」的反射性偏誤，忽略了保守方 Scenario B 指出的跳空風險——$4,525 停損在跳空情境下可能根本無法成交。</li>
+</ul>
+<h2>Conservative overreach</h2>
+<ul>
+<li>Where：以 30%/25%/20% 的精確機率描述三個尾部情境，並要求「超過 1/4 標準倉即先行減碼」。</li>
+<li>Why：機率數字缺乏模型依據，屬於為強化論點而賦予的虛假精確度；「先行減碼」建議也未錨定既有持股者實際倉位大小，等於對一個未知變數下指令，操作上難以執行，略為過度謹慎。</li>
+</ul>
+<h2>Balanced adjustment proposal</h2>
+<ul>
+<li>Size：無新倉者在 FOMC／11 月營收公布前不建立任何前哨倉；既有持股者若單一倉位超過 1/4 標準倉，於事件前減至 1/4 以下。事件後任一觸發確認（量能站穩 $5,060 或營收達標）可建/加碼至最多半倉。</li>
+<li>Stop：統一採 $4,525（而非 $4,320），約 -8.7%，為雙方一致的結構支撐位。</li>
+<li>Entry：等待事件落地後的首個收盤確認，不搶在事件前進場。</li>
+<li>Hedge：既有持股者可用台指期/半導體 ETF 做 3-4 天窗口的部分對沖，覆蓋 FOMC 與營收公布，事件後視結果解除。</li>
+<li>Time horizon：戰術面 1-2 週（12/10 前後），論點面重估需等 1-2 季後的 Q4 財報。</li>
+</ul>
+<h2>Net $ risk if stop hits</h2>
+<p>以每張（1,000 股）計算：($4,955-$4,525)×1,000 ≈ $430,000（約 -8.7%）。若部位為 NAV 的 10%，NAV 影響約 -0.87%；若達 1/4 標準倉上限，約 -2.2% NAV。</p>
+<h2>Net $ upside at T1 / T2</h2>
+<p>T1（$5,155，近期壓力/MA200）：+$200,000／張（+4.0%）。T2（$6,160，前波高點，需上行觸發確認後）：+$1,205,000／張（+24.3%）；分析師目標 $7,137 因估值重複計算缺陷不納入基準情境。</p>
+<p>NEUTRAL VIEW COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <script>
+    (function() {
+      var d = {};
+      if (!d.dates) return;
+      var traces = [
+        {x: d.dates, y: d.close, name: 'Close',  line: {color: '#1f2937', width: 2}},
+        {x: d.dates, y: d.ma20,  name: 'MA20',   line: {color: '#0ea5e9', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma50,  name: 'MA50',   line: {color: '#f59e0b', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma200, name: 'MA200',  line: {color: '#ef4444', width: 1, dash: 'dash'}}
+      ];
+      var layout = {
+        margin: {l: 50, r: 20, t: 10, b: 40},
+        legend: {orientation: 'h', y: -0.15},
+        xaxis: {showgrid: false},
+        yaxis: {title: '價格 ($)'}
+      };
+      Plotly.newPlot('chart-6223_TWO', traces, layout, {displayModeBar: false, responsive: true});
+    })();
+  </script>
+
+</section>
+
+
+<section id="ticker-6515_TW" class="mb-10 bg-white rounded-lg shadow overflow-hidden">
+
+  <div class="flex items-start justify-between p-6 border-b border-slate-200 verdict-HOLD">
+    <div>
+      <h2 class="text-3xl font-bold">6515.TW</h2>
+      <p class="text-sm mt-1 opacity-80">穎崴 (6515) — 探針卡 / test socket</p>
+    </div>
+    <div class="text-right">
+      <div class="text-4xl font-bold">HOLD</div>
+      <div class="text-sm opacity-80 mt-1">REJECT</div>
+    </div>
+  </div>
+
+  <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">價格 + 技術指標 (2 年)</h3>
+      <div id="chart-6515_TW" style="height: 380px;"></div>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">最終決策 (Final decision)</h3>
+      <div class="agent-prose text-sm bg-slate-50 p-4 rounded border border-slate-200">
+        <p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Final decision — 6515.TW as of 2026-12-06</h1>
+<h2>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></h2>
+<h2>Verdict</h2>
+<p>REJECT</p>
+<p>（新倉框架:6515.TW 不在 held_tickers.txt。此處 REJECT 指「現在不建立任何部位」,與交易員的 AVOID 結論一致,並否決積極派的事件前卡位方案。）</p>
+<h2>Final trade card</h2>
+<p>不適用 — 無部位,Size 0% NAV。</p>
+<h2>Dealbreaker</h2>
+<ol>
+<li><strong>方向無優勢。</strong> 研究結論為 NEUTRAL、低信心。以管理層 11/26 指引重估,現價(約 $3,900–3,930,由均線乖離反推)對應 2027E P/E 約 32–35x,合理但不便宜。</li>
+<li><strong>資料品質不足以下注。</strong> 52 週高點 $11,490 至現價 -66% 的原因未查證(可能含股本事件);若屬實,MA200 $6,853 及相關乖離數字都可能失真。Q2'26 權益增加 14.5 億來源也不明。</li>
+<li><strong>事件前建倉等於賭二元結果。</strong> 12/8-9 FOMC、12/10 前後 11 月營收、12/17 出口管制聽證都在兩週內,而 ATR 為現價 9.2%、年化波動 123%。</li>
+<li><strong>觀察清單的轉多方案 R:R 不合格。</strong> 進場 $4,370、停損 $3,205、T1 $5,155:風險 $1,165、報酬 $785,R:R 僅 0.67(至 T2 $5,890 約 1.3)。即使觸發條件成立,也不能照現有價位直接執行。</li>
+</ol>
+<h2>Risk debate adjudication</h2>
+<ul>
+<li>Aggressive's strongest point: 等 $4,370 確認要多付約 11%,確實惡化 R:R — 現價進場、停損 $3,205、T1 $5,155 的 R:R 約 1.7,確認後只剩 0.67。這個算術是對的。</li>
+<li>Conservative's strongest point: 1.5% NAV 必須定義為資金占比;12/17 聽證結果應列為轉多的否決條件;同鏈持倉須合併計算 Beta 曝險。</li>
+<li>Net: I weight neutral more here because 積極派的 R:R 優勢建立在方向正確的前提上,而方向正是目前沒有證據的部分;權證方案未量化權利金成本。保守派的機率數字(25%/20%/15%)與硬性 3 日時間停損缺乏依據,不採納,但上述三點採納。</li>
+</ul>
+<h2>論點支柱</h2>
+<p>(假設未來建倉時所依賴的支柱)</p>
+<table>
+<thead>
+<tr>
+<th>支柱</th>
+<th>當初的預期</th>
+<th>現況</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>營收動能</td>
+<td>月營收 15 億以上、YoY 逾 +80%</td>
+<td>Q3'26 YoY +152.6%、前十月 +93%;11 月未公告</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>估值合理性</td>
+<td>2027E P/E 低於 30x</td>
+<td>依管理層指引約 32–35x;forwardEps 175.73 與指引落差大</td>
+<td>已失效</td>
+</tr>
+<tr>
+<td>現金流品質</td>
+<td>FCF/NI 高於 0.7</td>
+<td>TTM 0.47;應收帳款 +89%、存貨 +50%</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>技術結構</td>
+<td>收復 MA50 $4,525.9</td>
+<td>站回 MA20 $3,555,但低於 MA50 13.7%,下跌日量大於上漲日</td>
+<td>觀察中</td>
+</tr>
+</tbody>
+</table>
+<p>沒有任何一根支柱判定為成立,這是不進場的直接依據。</p>
+<h2>論點失效條件</h2>
+<p>必須可證偽,且與 Stop 分開。以下為「日後偏多論點」的失效條件,任一成立即取消重啟評估:<br />
+- 若 11 月營收月減或 YoY 低於 +50%,營收動能支柱失效 → 不進場。<br />
+- 若 Q4'26 財報 OCF 低於淨利 50% 且應收帳款週轉天數較 Q3'26 增加,現金流支柱失效 → 不進場。<br />
+- 若 12/17 聽證後 30 日內商務部公告擴大 AI 晶片出口管制的具體規則,需求支柱失效 → 不進場。<br />
+- 若賣方 FY2027 EPS 共識下修至低於 113,估值支柱確認失效 → 不進場。</p>
+<h2>Monitoring trigger</h2>
+<p>If 11 月營收達 15 億以上且 YoY 逾 +80%,且 FOMC 結果已落地、收盤帶量站穩 $4,370,則重啟完整評估。重啟時必須:<br />
+- 先查證 52 週高點落差原因;<br />
+- 重設價位使 R:R 至 T1 不低於 1.5(現有 $4,370/$3,205/$5,155 組合不合格);<br />
+- 上限 1.5% NAV 資金占比,分兩批各 0.75%,不使用權證;<br />
+- 與同鏈持倉合併計算曝險。</p>
+<p>反向:收盤跌破 $3,555 後再失守 $3,205,停止追蹤偏多方案。</p>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2026-12-08～12-09 — FOMC(台北 12/10 凌晨公告)</li>
+<li>2026-12-09 — 眾議院情報委員會機密聽證(待確認)</li>
+<li>2026-12-10 前後 — 11 月營收公告</li>
+<li>2026-12-17 — 參議院銀行委員會出口管制聽證</li>
+<li>2027-02～03(估) — FY2026 年報</li>
+</ul>
+<p>FINAL DECISION COMPLETE</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="px-6 pb-6">
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">投資計劃 (Research manager)</summary>
+      <div class="agent-prose p-4 text-sm"><h1>Investment plan — 6515.TW as of 2026-12-06</h1>
+<h2>Directional stance</h2>
+<p>NEUTRAL — conviction LOW</p>
+<h2>Crux of debate</h2>
+<ol>
+<li>Crux 1：2027 年 EPS 的真實水位。多方依賴 forwardEps 175.73（隱含 +97%），但管理層 11/26 法說僅指引 2027「兩位數以上」成長。若以 9M26 EPS 66.0 加上 Q4 約當 Q3 水準（28）推估 FY2026 約 94，兩成至三成成長對應 FY2027 約 113–122，現價隱含 P/E 約 32–35x，既不是多方說的 22x，也不是空方說的 44–49x。</li>
+<li>Crux 2：營運資金與 capex 擴張是成長投資還是品質惡化。應收帳款 +89%、存貨 +50%、TTM FCF/NI 0.47；需由後續季度 OCF 與 DSO 驗證。</li>
+<li>Crux 3：出口管制（12/9、12/17 聽證）是否從情緒衝擊轉為實際限制 AI 晶片出貨，進而傳導到測試介面需求。</li>
+</ol>
+<h2>Where the bull is right</h2>
+<ul>
+<li>營收與獲利動能有具體、有日期的資料佐證：Q3'26 營收 45.6 億（YoY +152.6%）、前十月 YoY +93%，營益率 27.2% 較去年同期擴張約 5 個百分點。</li>
+<li>資產負債表穩健：淨現金 43.7 億、流動比率 2.61，短期無財務壓力。</li>
+<li>同業（6223、6510）同步強勢與 HPC 訂單占比，顯示需求非單一公司現象。</li>
+<li>短線技術結構確實轉強：自 2,600 起連續 higher low、MACD 零軸下黃金交叉、站回 MA20。</li>
+</ul>
+<h2>Where the bear is right</h2>
+<ul>
+<li>forwardEps 175.73 與管理層指引存在明顯落差，多方以此計算的 forward P/E 22.2x 證據力不足；分析師目標價分散（3,645–12,800）且最低目標已低於現價。</li>
+<li>現金流轉換偏弱（FCF/NI 0.47、FCF 股利覆蓋 0.75x），且資料未揭露擴產回報率。</li>
+<li>中期均線空頭排列未修復（價格低於 MA50 13.7%、MA200 43.0%），下跌日量能高於上漲日；ATR 約 9.2%、年化波動 123%。</li>
+<li>但空方 1,784／1,192 情境以 15–20x 套用於仍在高速成長且 ROE 36.8% 的公司，屬極端假設，可信度偏低。</li>
+</ul>
+<h2>Net verdict (3-5 sentences)</h2>
+<p>多方在「公司營運正在加速」這件事上證據較強，空方在「現價是否已便宜」與「forward EPS 可信度」上證據較強；雙方最有力的論點並不直接衝突，因此淨結論落在雜訊區間內。依管理層自身指引重估後，現價約為 2027E 的 32–35x，對一家成長將由 +90% 放緩至兩成至三成的公司而言大致合理，談不上明顯低估或高估。此外資料品質偏低：52 週高點 11,490 到現價的 66% 落差原因未查證（是否含除權或股本事件）、Q2'26 權益增加 14.5 億來源不明、內部人資料缺失，這些都壓低判斷信心。技術面為短多中空，12 月初有 FOMC 與出口管制兩個二元事件，宜等待驗證而非預先表態。</p>
+<h2>What would change the verdict</h2>
+<ul>
+<li>Upside trigger：11 月營收（約 12/10 公告）單月維持 15 億以上且 YoY 逾 +80%，同時收盤站穩 4,370 並帶量挑戰 MA50（約 4,526）；或賣方將 2027 EPS 預估與管理層指引調和後仍高於 140。</li>
+<li>Downside trigger：11 月營收月減明顯或 YoY 跌破 +50%；收盤跌破 3,555 後再失守 3,205；12/17 聽證後出現具體擴大的出口管制規則。</li>
+<li>Key data point to monitor：11 月與 12 月月營收、Q4'26 應收帳款與 OCF（驗證 Crux 2），以及賣方 FY2027 EPS 預估的修正方向。</li>
+</ul>
+<h2>Position-sizing guidance (qualitative, not advice)</h2>
+<p>NEUTRAL、低信心 → 不建立核心部位。若交易員要參與短線反彈結構，僅宜以試單規模（遠低於半倉）並以 3,205 作為結構失效位；因 ATR 約為股價 9%，同等風險預算下股數須明顯縮小。待 Upside trigger 成立後，才考慮升級為低至中信心的偏多部位（約半倉）。</p>
+<h2>Time horizon</h2>
+<p>短線事件窗口為數日至兩週（11 月營收、FOMC、12/17 聽證）；基本面論點需以數季驗證（Q4'26 財報約 2027 年 2–3 月、新廠 2027Q1 完工後的產能爬坡）。</p>
+<p>INVESTMENT PLAN COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">交易提案 (Trader)</summary>
+      <div class="agent-prose p-4 text-sm"><p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Trade proposal — 6515.TW as of 2026-12-06</h1>
+<h2>Direction</h2>
+<p>AVOID（目前無部位；不建立新倉）</p>
+<h2>無交易理由</h2>
+<p>研究經理裁定為 <strong>NEUTRAL、低信心</strong>，多空雙方最強論點並不直接衝突：多方「營運動能加速」證據強，空方「現價是否便宜」證據強，兩者疊加後淨結論落在雜訊區間。以管理層自身 11/26 法說指引（2027 兩位數以上成長，而非 forwardEps 175.73 隱含的 +97%）重估，現價隱含 2027E P/E 約 32–35x，對一家成長正從 +90% 放緩至 20–30% 的公司而言「合理但不便宜」，無顯著正期望值可供下注。</p>
+<p>技術面本身是短多、中期空的矛盾訊號：<br />
+- 短線（1–2 週）：11/23 低點 2,600 起連續 higher low／higher high，MACD 零軸下黃金交叉、柱狀擴大但增幅趨緩，RSI 中性 50.5，站回 MA20 ($3,555)。<br />
+- 中期：MA20 ($3,555) &lt; MA50 ($4,525.9) &lt; MA200 ($6,853)，空頭排列未修復，股價仍低於 MA50 13.7%、MA200 43.0%，距 52 週高點 $11,490 達 -66%（原因未查證，資料品質存疑）。<br />
+- 12-02、12-04 兩個下跌日量能（1,106k、960k）高於 12-01 上漲日量（855k），短線賣壓未消。<br />
+- ATR14 = $361.3（現價 9.2%），20 日年化波動率 123%，屬極端波動，任何停損距離都會吞掉過高的風險預算。</p>
+<p>此外近期有兩個二元事件尚未揭曉：12/8-9 FOMC（12/10 台北公告結果）與 12/17 參議院銀行委員會出口管制聽證；11 月營收預計 12/10 前後公告，是驗證「crux 2」（應收帳款 +89%、FCF/NI 0.47）與成長延續性的關鍵數據點。在這些事件前建倉，等同用高波動股票去賭宏觀二元結果，與「NEUTRAL 低信心」的立場不符。</p>
+<p>依交易規則，R:R 若不足門檔即須拒絕交易；此處連方向判斷本身信心都不足，先不計算具體 entry/stop/target，以避免賦予假精確度。</p>
+<h2>觀察清單（轉為可交易訊號的條件）</h2>
+<ul>
+<li><strong>轉多觸發</strong>：11 月營收（約 12/10 公告）單月維持 15 億以上且 YoY 逾 +80%；同時收盤站穩 $4,370 並帶量突破，進一步確認 MA50 ($4,525.9) 收復。若成立，可考慮以 $3,205（結構性支撐收復位）為停損、目標看 $5,155 / $5,890（前波動區間，現為壓力）建立中等信心偏多部位。</li>
+<li><strong>轉空/風險觸發</strong>：11 月營收月減或 YoY 跌破 +50%；收盤跌破 $3,555 (MA20) 後再失守 $3,205；12/17 聽證後出現具體擴大的出口管制規則。觸發後應避免任何偏多嘗試，並重新評估是否有結構性做空邏輯（目前空方情境本身也被視為證據力不足的極端假設）。</li>
+<li>持續追蹤：Q4'26 OCF 與應收帳款週轉（驗證現金流品質）、賣方 FY2027 EPS 預估是否向管理層指引收斂。</li>
+</ul>
+<h2>Sizing</h2>
+<p>0%（無部位）。若觀察清單中的轉多條件成立，建議規模上限為中等信心部位（約 1.5% NAV），因 ATR 達現價 9.2%、年化波動 123%，不宜以大倉位（3%）持有。</p>
+<h2>Time horizon</h2>
+<p>觀察期：數日至兩週（11 月營收、FOMC、12/17 聽證）。基本面驗證需數季（Q4'26 財報約 2027 年 2–3 月、新廠 2027Q1 完工後產能爬坡）。</p>
+<h2>Invalidation（維持觀望立場的失效條件）</h2>
+<p>若出現下列任一情況，應重新啟動交易員評估流程（而非在此份 AVOID 結論下延伸）：收盤帶量站上 $4,370 並站穩 MA50；或 11 月營收大幅優於預期且管理層上修 2027 指引至顯著高於「兩位數以上」。</p>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2026-12-08～12-09 — FOMC 會議（台北 12/10 凌晨公告結果）</li>
+<li>2026-12-09 — 眾議院情報委員會要求黃仁勳出席機密聽證（尚待確認）</li>
+<li>2026-12-10 前後 — 穎崴 11 月營收公告</li>
+<li>2026-12-17 — 參議院銀行委員會公開聽證（出口管制、商務部長是否出席）</li>
+<li>2027-02～03（估） — FY2026 年報公布</li>
+</ul>
+<p>TRADE PROPOSAL COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 1 — 四 Analyst 報告</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">基本面 (Fundamentals)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Fundamentals — 6515.TW as of 2026-12-06</h1>
+<p>資料基準：價格為 2026-12-04 收盤（info.regularMarketTime 換算台北時間 2026-12-04 13:30）；最近財報為 2026-Q3（9/30 結束，2026-11-09 公布）。無 2026-12-06 之後的資料。金額單位：TWD 億（1 億 = 1e8 TWD）。</p>
+<h2>Executive summary</h2>
+<p>WinWay（6515.TW）財務體質明顯改善：2026 年前三季營收 110.6 億 TWD（依 FY2025 扣除 Q4 推算 9M25 得 YoY 約 +96.7%），Q3'26 單季淨利 10.3 億 TWD、淨現金 43.7 億 TWD、流動比率 2.61、TTM ROE 36.8%。估值明顯偏貴：trailing P/E 49.1x、FY2026E EPS（epsCurrentYear 89.19）對應 P/E 43.8x、EV/EBITDA 38.6x；只有以 forwardEps 175.73（應為次年度，隱含約 +97% 成長）計算的 forward P/E 22.2x 相對可接受，且需後續財報兌現。現金流品質是主要弱點：TTM FCF/NI 僅 0.47（低於 0.9 門檻），因 2026 年資本支出約為 FY2025 全年的 4.1 倍，TTM FCF 僅覆蓋現金股利約 0.75 倍。</p>
+<h2>Revenue &amp; profitability</h2>
+<p><strong>營收趨勢（單位：億 TWD）</strong><br />
+- 年度：FY2022 51.2 → FY2023 36.8（-28.1%）→ FY2024 58.0（+57.4%）→ FY2025 78.6（+35.5%）。2022–2025 三年 CAGR 為 15.3%（FY2021 以下資料缺，無法計算四至五年 CAGR）。<br />
+- 季度：Q3'25 18.0 → Q4'25 22.3 → Q1'26 29.8 → Q2'26 35.2 → Q3'26 45.6。Q3'26 YoY +152.6%（與 info.revenueGrowth 1.526 一致）。<br />
+- TTM 營收 132.9 億 TWD（quarterly 四季加總，與 info.totalRevenue 133 億一致）。<br />
+- 分部：yfinance 無分部營收拆分。info.longBusinessSummary 列出產品線為光電產品測試治具、IC 測試介面（test socket、burn-in socket、probe card、i-Bump interposer）、熱控產品（ATC、E-Flux 4.0、HEATCon Titan、chiller）；各產品線營收占比 n/a。</p>
+<p><strong>獲利能力（毛利 / 營益 / 淨利率）</strong></p>
+<table>
+<thead>
+<tr>
+<th>期間</th>
+<th>毛利率</th>
+<th>營益率</th>
+<th>淨利率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2022</td>
+<td>45.3%</td>
+<td>26.5%</td>
+<td>21.5%</td>
+</tr>
+<tr>
+<td>FY2023</td>
+<td>37.1%</td>
+<td>15.3%</td>
+<td>12.6%</td>
+</tr>
+<tr>
+<td>FY2024</td>
+<td>43.7%</td>
+<td>23.3%</td>
+<td>20.5%</td>
+</tr>
+<tr>
+<td>FY2025</td>
+<td>45.3%</td>
+<td>26.3%</td>
+<td>21.3%</td>
+</tr>
+<tr>
+<td>Q3'25</td>
+<td>42.1%</td>
+<td>22.4%</td>
+<td>20.6%</td>
+</tr>
+<tr>
+<td>Q4'25</td>
+<td>41.7%</td>
+<td>21.2%</td>
+<td>21.6%</td>
+</tr>
+<tr>
+<td>Q1'26</td>
+<td>43.0%</td>
+<td>26.0%</td>
+<td>23.4%</td>
+</tr>
+<tr>
+<td>Q2'26</td>
+<td>38.3%</td>
+<td>23.4%</td>
+<td>19.1%</td>
+</tr>
+<tr>
+<td>Q3'26</td>
+<td>40.5%</td>
+<td>27.2%</td>
+<td>22.7%</td>
+</tr>
+<tr>
+<td>TTM (info)</td>
+<td>40.7%</td>
+<td>24.9%</td>
+<td>21.7%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>FY2025 淨利 16.7 億 TWD（YoY +41.1%），TTM 淨利 28.9 億 TWD，TTM EPS 79.47 TWD。</li>
+<li>Q3'26 單季淨利 10.3 億 TWD（YoY 約 +178%，依 Q3'25 3.7 億計算）。</li>
+<li>毛利率 Q2'26 由 Q1 的 43.0% 下滑至 38.3%，Q3 回升至 40.5%，仍低於 FY2025 的 45.3%；毛利率波動需追蹤產品組合與定價。</li>
+<li>營益率改善主要來自營業費用率下降：Q3'26 R&amp;D 4.2%、SG&amp;A 9.1%（合計 13.3%），Q3'25 為 19.7%。</li>
+<li>ROE 36.8%（info.returnOnEquity）。ROIC 為本報告估算：TTM 營業利益 33.1 億 × (1 − 18.8% 有效稅率) ≈ 26.9 億 NOPAT；若以 equity + debt − cash（Q3'26 為 97.8 + 15.6 − 59.3 = 54.1 億）為投入資本，ROIC 約 50%；若不扣現金（113.4 億），ROIC 約 24%。實際落在 24%–50% 區間。</li>
+</ul>
+<h2>Cashflow &amp; balance sheet</h2>
+<p><strong>現金流（單位：億 TWD）</strong></p>
+<table>
+<thead>
+<tr>
+<th>期間</th>
+<th>OCF</th>
+<th>資本支出</th>
+<th>FCF</th>
+<th>FCF/NI</th>
+<th>FCF 利潤率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2022</td>
+<td>10.6</td>
+<td>7.7</td>
+<td>2.8</td>
+<td>n/a</td>
+<td>5.5%</td>
+</tr>
+<tr>
+<td>FY2023</td>
+<td>6.0</td>
+<td>8.6</td>
+<td>-2.7</td>
+<td>n/a</td>
+<td>-7.4%</td>
+</tr>
+<tr>
+<td>FY2024</td>
+<td>10.5</td>
+<td>3.0</td>
+<td>7.5</td>
+<td>0.63</td>
+<td>12.9%</td>
+</tr>
+<tr>
+<td>FY2025</td>
+<td>18.0</td>
+<td>2.8</td>
+<td>15.1</td>
+<td>0.90</td>
+<td>19.2%</td>
+</tr>
+<tr>
+<td>Q1'26</td>
+<td>1.2</td>
+<td>3.0</td>
+<td>-1.8</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Q2'26</td>
+<td>9.0</td>
+<td>3.5</td>
+<td>5.5</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Q3'26</td>
+<td>13.5</td>
+<td>4.9</td>
+<td>8.6</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>TTM (derived)</td>
+<td>26.2</td>
+<td>12.7</td>
+<td>13.5</td>
+<td>0.47</td>
+<td>10.2%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>FCF 定義：OCF − capex（以 quarterly_cf 之 Free Cash Flow 欄核對，與 OCF − Purchase of PPE 一致）。</li>
+<li>TTM OCF/NI 為 0.91，OCF 品質尚可；FCF/NI 0.47 低於 0.9 門檻，主因 2026 年 capex 拉升與營運資金增加（Q3'26 應收帳款 40.6 億，較 FY2025 年底 21.5 億增加約 89%，DSO 約 82 天，FY2025 年底約 88 天）。</li>
+<li>注意：info.freeCashflow 為 8.14 億 TWD，與 quarterly_cf 四季加總 13.5 億 TWD 不一致（差異可能來自 yfinance 的 TTM 欄位定義），本報告以季度資料為準並標註。</li>
+</ul>
+<p><strong>資產負債表（單位：億 TWD）</strong></p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>FY2025 (12/31/25)</th>
+<th>Q3'26 (9/30/26)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>現金及短期投資</td>
+<td>26.7</td>
+<td>59.3</td>
+</tr>
+<tr>
+<td>總負債（含租賃）</td>
+<td>0.8</td>
+<td>15.6（Q1'26 高點 29.2）</td>
+</tr>
+<tr>
+<td>淨現金（現金 − 總負債）</td>
+<td>25.9</td>
+<td>43.7</td>
+</tr>
+<tr>
+<td>股東權益</td>
+<td>64.5</td>
+<td>97.8</td>
+</tr>
+<tr>
+<td>總資產</td>
+<td>90.4</td>
+<td>158.2</td>
+</tr>
+<tr>
+<td>流動資產 / 流動負債</td>
+<td>64.3 / 25.2</td>
+<td>117.4 / 45.0</td>
+</tr>
+<tr>
+<td>流動比率</td>
+<td>2.55</td>
+<td>2.61（info 2.61；quick 2.23）</td>
+</tr>
+<tr>
+<td>D/E</td>
+<td>1.3%</td>
+<td>15.9%（info debtToEquity 15.9）</td>
+</tr>
+<tr>
+<td>存貨</td>
+<td>8.4</td>
+<td>12.6</td>
+</tr>
+<tr>
+<td>應收帳款</td>
+<td>21.5</td>
+<td>40.6</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>2026 年負債先升後降：Q1'26 累計舉債 39.0 億、總負債達 29.2 億，Q2 起回降至 Q3 的 15.6 億；目前淨現金仍為正。</li>
+<li>Q2'26 股東權益增加 21.2 億 TWD，但當季淨利僅 6.7 億，差額約 14.5 億 TWD 來源未於資料中揭露（可能為增資、員工認股或其他權益變動），需查證。Q3 差額約 1.3 億（合理範圍內）。</li>
+<li>有形資產、商譽與無形資產規模小（商譽及無形資產 FY2025 為 0.5 億）。</li>
+</ul>
+<h2>Capital allocation &amp; insider signal</h2>
+<p><strong>資本支出</strong><br />
+- 資本支出（單位：億 TWD）：FY2022 7.7、FY2023 8.6、FY2024 3.0、FY2025 2.8，2026 年 9M 達 11.5（Q1 3.0、Q2 3.5、Q3 4.9），約為 FY2025 全年 4.1 倍；9M26 capex 占營收約 10.4%（FY2025 為 3.6%）。資本支出明顯進入擴張期，資料中未揭露擴產計畫細節。</p>
+<p><strong>股利與股本</strong><br />
+- 現金股利支付（億 TWD）：FY2022 3.8、FY2023 7.5、FY2024 3.8、FY2025 8.9。<br />
+- info.dividendRate 49.44 TWD、dividendYield 1.27%、payoutRatio 0.622；最近除息日 2026-07-17。注意 info.trailingAnnualDividendRate 為 24.72 TWD，與 dividendRate 不一致，本報告以 dividendRate 作為年化參考。<br />
+- 股利覆蓋：以 49.44 TWD × 36.5M 股 ≈ 18.1 億 TWD 估算，TTM OCF 覆蓋 1.45 倍、TTM FCF 覆蓋 0.75 倍。FY2025 覆蓋（FCF 15.1 / 股利 8.9）約 1.7 倍。<br />
+- 買回：資料中無庫藏股買回紀錄。<br />
+- 股本：發行股數由 FY2022 3450 萬股增至 FY2025 3600 萬股（+4.3%），info.sharesOutstanding 為 36.5 百萬股。FY2024–2025 無現金增資紀錄，增加來源未於資料揭露（推測為配股，需查證）。</p>
+<p><strong>內部人交易（近 6 個月）</strong><br />
+- yfinance insider 回傳空陣列，無法判斷淨買賣金額，「淨買賣 / 占市值比」為 n/a。空資料不等於無交易，需以公開資訊觀測站董監持股申報查核。<br />
+- major_holders：內部人持股 29.35%、法人持股 26.05%（institutionsFloatPercentHeld 36.87%）、法人數 121。float 25.76M 股，約占總股本 70.5%。<br />
+- info.companyOfficers 所有高階人員 exercisedValue / unexercisedValue 皆為 0，無可用選擇權資訊。<br />
+- 結論：內部人交易訊號 n/a。</p>
+<h2>Valuation</h2>
+<p><strong>價格與市值（TWD）</strong>：收盤 3,905（前收 4,005，當日 -2.5%）；市值 1,425.8 億；EV 1,380.8 億（info.enterpriseValue 138.1 億 × 10）。</p>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>數值</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trailing P/E</td>
+<td>49.1x</td>
+<td>3905 / TTM EPS 79.47</td>
+</tr>
+<tr>
+<td>FY2026E P/E</td>
+<td>43.8x</td>
+<td>3905 / epsCurrentYear 89.19（9M 實際 EPS 合計 66.0，推算 Q4 隱含約 23.2）</td>
+</tr>
+<tr>
+<td>Forward P/E</td>
+<td>22.2x</td>
+<td>3905 / forwardEps 175.73；yfinance 未標示期間，推測為 FY2027E，較 FY2026E 隱含 +97%</td>
+</tr>
+<tr>
+<td>EV/EBITDA (TTM)</td>
+<td>38.6x</td>
+<td>EBITDA TTM 35.8 億</td>
+</tr>
+<tr>
+<td>EV/Revenue (TTM)</td>
+<td>10.4x</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P/S (TTM)</td>
+<td>10.7x</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P/FCF (TTM)</td>
+<td>105.6x</td>
+<td>市值 1,425.8 / TTM FCF 13.5（若用 info FCF 8.14 則為 175x）</td>
+</tr>
+<tr>
+<td>P/B</td>
+<td>14.6x</td>
+<td>股價 3905 / BVPS 268.1</td>
+</tr>
+<tr>
+<td>PEG</td>
+<td>1.02</td>
+<td>info.pegRatio</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>分析師：12 位，recommendationMean 1.33（strong_buy）；目標價 平均 7,839.6 / 中位 7,750 / 最高 12,800 / 最低 3,645（最低目標低於現價約 6.7%）。平均目標相對現價隱含約 +101%，此為賣方估值，未經驗證。</li>
+<li>技術面參考（非基本面）：50 日均線 4,503.6、200 日均線 6,882.1，現價分別低於 13.3%、43.3%；52 週區間 2,515–11,490（即 ATH 11,490），現價較 52 週高點低約 66%；beta 1.58。</li>
+<li>行業中位數為本報告估計（yfinance 無同業資料），見下方 metrics table。</li>
+</ul>
+<h2>Key catalysts</h2>
+<ul>
+<li><strong>最近財報</strong>：2026-11-09 公布 Q3'26，EPS 28.24 vs 預估 27.09（+4.26%），營收 45.6 億（YoY +152.6%），毛利率 40.5%、營益率 27.2%。</li>
+<li><strong>下次財報</strong>：yfinance earnings_dates 無未來日期，n/a。依過往公布節奏（2025-02-27、2026-03-05 為年報），FY2026 年報可能落在 2027 年 2–3 月，此為推估，非資料揭露。</li>
+<li><strong>月營收</strong>：台股公司依規定每月前 10 日公告上月營收，為公開例行資訊（非本資料來源），可作為 2026-12 至 2027-01 的觀察節點。</li>
+<li><strong>盈餘驚喜歷史</strong>：近 8 季 EPS 驚喜 +4.3%（Q3'26）、-6.0%（Q2'26）、+1.2%（Q1'26）、+9.3%（Q4'25）、-1.1%（Q3'25）、-22.5%（Q2'25）、+0.4%（Q1'25）、+4.9%（Q4'24）；2024 年曾出現 -34.3% 與 +42.9%。盈餘波動大。</li>
+<li><strong>管理層指引</strong>：資料中無 guidance，n/a。</li>
+<li><strong>分部變化</strong>：無分部營收資料，n/a。2026 年營收與毛利率變化的驅動因素（客戶、產品、價格）資料中未揭露。</li>
+<li><strong>股利</strong>：最近除息 2026-07-17，下次除息 n/a。</li>
+</ul>
+<h2>Metrics table</h2>
+<p>下表「Sector median (estimate)」為本報告依半導體設備與材料類股的一般水準做的粗估，非 yfinance 實測值，僅供相對判斷。單位：營收/利潤/現金流為 億 TWD，比率為 %，倍數為 x。</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Latest</th>
+<th>YoY</th>
+<th>Sector median (estimate)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>營收 Q3'26 單季（億 TWD）</td>
+<td>45.6</td>
+<td>+152.6%</td>
+<td>n/a</td>
+<td>強勁成長</td>
+</tr>
+<tr>
+<td>營收 FY2025（億 TWD）</td>
+<td>78.6</td>
+<td>+35.5%</td>
+<td>n/a</td>
+<td>成長</td>
+</tr>
+<tr>
+<td>營收 3 年 CAGR 2022–25（%）</td>
+<td>15.3%</td>
+<td>n/a</td>
+<td>~10%</td>
+<td>優於同業（估）</td>
+</tr>
+<tr>
+<td>毛利率 TTM（%）</td>
+<td>40.7%</td>
+<td>FY25 45.3%（-4.6pt）</td>
+<td>~40%</td>
+<td>中性</td>
+</tr>
+<tr>
+<td>營益率 TTM（%）</td>
+<td>24.9%</td>
+<td>FY25 26.3%（+3.0pt）</td>
+<td>~15%</td>
+<td>優</td>
+</tr>
+<tr>
+<td>淨利率 TTM（%）</td>
+<td>21.7%</td>
+<td>FY25 21.3%（+0.8pt）</td>
+<td>~12%</td>
+<td>優</td>
+</tr>
+<tr>
+<td>ROE（%）</td>
+<td>36.8%</td>
+<td>n/a</td>
+<td>~12%</td>
+<td>優</td>
+</tr>
+<tr>
+<td>ROIC 估算（%）</td>
+<td>24%–50%</td>
+<td>n/a</td>
+<td>~10%</td>
+<td>優（區間因現金處理而異）</td>
+</tr>
+<tr>
+<td>FCF 利潤率 TTM（%）</td>
+<td>10.2%</td>
+<td>FY25 19.2%</td>
+<td>~10%</td>
+<td>下滑，偏弱</td>
+</tr>
+<tr>
+<td>FCF/NI TTM（x）</td>
+<td>0.47</td>
+<td>FY25 0.90</td>
+<td>&gt;0.9 健康</td>
+<td>警示</td>
+</tr>
+<tr>
+<td>OCF/NI TTM（x）</td>
+<td>0.91</td>
+<td>FY25 1.08</td>
+<td>&gt;0.9 健康</td>
+<td>合格</td>
+</tr>
+<tr>
+<td>淨現金 Q3'26（億 TWD）</td>
+<td>43.7</td>
+<td>Dec25 25.9</td>
+<td>n/a</td>
+<td>穩健</td>
+</tr>
+<tr>
+<td>流動比率 Q3'26（x）</td>
+<td>2.61</td>
+<td>Dec25 2.55</td>
+<td>~2.0</td>
+<td>優</td>
+</tr>
+<tr>
+<td>D/E Q3'26（%）</td>
+<td>15.9%</td>
+<td>Dec25 1.3%</td>
+<td>~40%</td>
+<td>健康，但負債較前期升高</td>
+</tr>
+<tr>
+<td>資本支出 9M26（億 TWD）</td>
+<td>11.5</td>
+<td>FY25 全年 2.8（9M26 為 4.1 倍）</td>
+<td>營收約 5%</td>
+<td>擴張期</td>
+</tr>
+<tr>
+<td>股利覆蓋 TTM FCF / 股利（x）</td>
+<td>0.75</td>
+<td>FY25 1.7</td>
+<td>&gt;1.0</td>
+<td>偏弱</td>
+</tr>
+<tr>
+<td>股本 FY2025 vs FY2022（%）</td>
+<td>+4.3%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>輕微稀釋（來源待查）</td>
+</tr>
+<tr>
+<td>內部人淨買賣 6M（億 TWD）</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>無資料</td>
+</tr>
+<tr>
+<td>Trailing P/E（x）</td>
+<td>49.1x</td>
+<td>n/a</td>
+<td>~25x</td>
+<td>偏貴</td>
+</tr>
+<tr>
+<td>FY2026E P/E（x）</td>
+<td>43.8x</td>
+<td>n/a</td>
+<td>~25x</td>
+<td>偏貴</td>
+</tr>
+<tr>
+<td>Forward P/E（x）</td>
+<td>22.2x</td>
+<td>n/a</td>
+<td>~20x</td>
+<td>中性（依賴 +97% EPS 成長）</td>
+</tr>
+<tr>
+<td>EV/EBITDA TTM（x）</td>
+<td>38.6x</td>
+<td>n/a</td>
+<td>~15x</td>
+<td>偏貴</td>
+</tr>
+<tr>
+<td>P/FCF TTM（x）</td>
+<td>105.6x</td>
+<td>n/a</td>
+<td>~25x</td>
+<td>偏貴</td>
+</tr>
+<tr>
+<td>P/S TTM（x）</td>
+<td>10.7x</td>
+<td>n/a</td>
+<td>~3x</td>
+<td>偏貴</td>
+</tr>
+<tr>
+<td>P/B（x）</td>
+<td>14.6x</td>
+<td>n/a</td>
+<td>~3x</td>
+<td>偏貴</td>
+</tr>
+<tr>
+<td>分析師平均目標價（TWD）</td>
+<td>7,839.6</td>
+<td>相對現價 +101%</td>
+<td>n/a</td>
+<td>樂觀，未驗證</td>
+</tr>
+</tbody>
+</table>
+<h2>Red flags</h2>
+<ul>
+<li><strong>估值過高</strong>：trailing P/E 49.1x、EV/EBITDA 38.6x、P/FCF 約 106x，遠高於行業估計中位數；獲利若不如預期，估值壓力大。</li>
+<li><strong>現金流轉換弱</strong>：TTM FCF/NI 0.47，FCF 僅覆蓋股利 0.75 倍；2026 年資本支出快速擴張，需後續確認回報。</li>
+<li><strong>EPS 預估高度樂觀</strong>：forwardEps 175.73 隱含約 +97% 成長；分析師最低目標 3,645 亦低於現價，目標價分散度大（最低 3,645、最高 12,800）。</li>
+<li><strong>盈餘波動</strong>：歷史 EPS 驚喜 ±20% 以上多次出現（2024 年 -34.3%、+42.9%；2025 年 Q2 -22.5%）。</li>
+<li><strong>毛利率季度波動</strong>：Q2'26 毛利率降至 38.3%，低於 FY2025 水準。</li>
+<li><strong>營運資金壓力</strong>：應收帳款 Q3'26 達 40.6 億（較 FY2025 年底增 89%），存貨 12.6 億（+50%），需留意收款與去化。</li>
+<li><strong>權益變動未解釋</strong>：Q2'26 股東權益增 14.5 億（扣除淨利後）來源未揭露。</li>
+<li><strong>負債短期波動</strong>：Q1'26 舉債 39.0 億，總負債峰值 29.2 億，目前已回降；需確認借款性質與利率。</li>
+<li><strong>股利數據不一致</strong>：dividendRate 49.44 與 trailingAnnualDividendRate 24.72 差異大，FCF 與 info.freeCashflow（8.14 億）亦不一致，數據源需交叉核對。</li>
+<li><strong>內部人交易無資料</strong>：無法排除內部人大量交易，訊號為 n/a。</li>
+<li><strong>股價劇烈波動</strong>：52 週區間 2,515–11,490，現價較 52 週高點低約 66%，beta 1.58。</li>
+</ul>
+<h2>Data quality notes</h2>
+<ul>
+<li>fast_info 呼叫因 Yahoo 連線 403（CONNECT tunnel）失敗，「possibly delisted」訊息為抓取錯誤，非下市；價格與均線改採 info（cache 資料）。info 來源為 cache，cached_at 2026-12-06 02:48 UTC。</li>
+<li>yfinance 之 cookie/crumb 取得失敗，資料為 cache 版本；annual 資料僅至 FY2022（以 FY2022–FY2025 呈現），無 FY2021 損益表；quarterly 僅至 Q3'26，且 Q1/Q2 2025 缺失。</li>
+<li>台股財務覆蓋較薄：無分部、無 guidance、無內部人交易、無法人持股明細（inst_holders 回傳空）。</li>
+<li>以上推算值（9M25 營收、TTM FCF、ROIC、Q4'26 隱含 EPS、FY2026 股本成長來源）皆已標示為估算。</li>
+</ul>
+<p>FUNDAMENTALS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">技術面 (Market / Technical)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Technical — 6515.TW as of 2026-12-06</h1>
+<blockquote>
+<p>資料說明：技術指標資料截至 2026-12-04（週五收盤）；2026-12-05、12-06 為週末無交易。<code>yf</code> 直接連線 Yahoo 失敗（CONNECT 403），fast_info 來源為 cnyes 快取，50d/200d MA、52w 高低（NaN）與流通股數等欄位為 null，故以 <code>ta snapshot</code> 與 <code>ta series</code> 為準。</p>
+</blockquote>
+<h2>Snapshot</h2>
+<p>Price $3,905.00 (2026-12-04 收盤), MA20 $3,555.5, MA50 $4,525.9, MA200 $6,853.0, RSI14=50.5, MACD hist=+152.9</p>
+<h2>Trend</h2>
+<p>中期趨勢仍偏空。MA20 (3,555.5) &lt; MA50 (4,525.9) &lt; MA200 (6,853.0) 呈空頭排列，股價低於 MA50 約 13.7%、低於 MA200 約 43.0%，死亡交叉結構已成立且尚未修復。52w 高點 $11,490 至現價回落 66.0%，52w 低點 $2,260 則高出 72.8%，顯示過去一年經歷極端的大幅震盪。</p>
+<p>短線則為 V 型反彈。11-02 至 11-23 之間由 $4,625 附近（11-02 高點）急跌至 $2,600（11-23 日低），跌幅約 44%。之後連續出現 higher low（11-23 低 2,600 → 11-25 低 2,900 → 11-27 低 3,265 → 11-30 低 3,430 → 12-02 低 3,615 → 12-04 低 3,905）與 higher high（11-30 高 3,615 → 12-01 高 3,975 → 12-02 高 4,120 → 12-04 高 4,305），短線結構為上升。股價已站回 MA20 之上（+9.8%），MA20 本身自 11-30 起止跌回升，但 MA50 仍向下。要確認中期趨勢轉換，需要收復 MA50 (4,525.9) 並站穩。</p>
+<h2>Momentum</h2>
+<ul>
+<li>MACD：MACD 線 -205.0 仍在零軸下方，信號線 -357.8，柱狀體 +152.9。MACD 於 11-26 前後由負轉正（柱狀由 -11.4 翻正為 +16.4）形成黃金交叉，目前柱狀體連續 4 日擴大（118.2 → 124.2 → 148.3 → 152.9），但最後一日增幅已趨緩。屬「零軸下方的多方交叉」，動能回升但尚未進入零軸之上。</li>
+<li>RSI14：50.5，中性區間。近 5 日在 46.5–52.1 之間震盪，未進入超買區（&gt;70）。</li>
+<li>多週期報酬：1 個月 +7.9%、3 個月 -44.6%、6 個月 -52.5%、12 個月 +66.2%。短期反彈與中長期跌幅並存，12 個月報酬為正是因為基期低點在區間之前的高檔。</li>
+</ul>
+<h2>Key levels</h2>
+<ul>
+<li>Resistance: $4,305 (2026-12-04 日高，近期高點), $4,370 (2026-11-13 高點), $4,526 (MA50), $5,155 (2026-07-30，ta levels 標示為支撐，現已位於股價上方), $5,890 (2026-08-27，同上), $7,295 (2026-08-13), $8,260 (2026-09-09), $10,180 (2026-07-06)</li>
+<li>Support:    $3,555 (MA20，現價上方約 9.8%), $3,205 (2026-11-19 收盤，11-20 跌破後 11-30 已收復), $2,885 (2026-11-20 收盤), $2,600 (2026-11-23 日低，近期最低點)</li>
+<li>註：ta levels 所列 $5,155 與 $5,890 目前皆高於股價，應視為上方壓力而非支撐。52w 高點 $11,490 的發生日期不在 ta levels 輸出中，無法標示日期。</li>
+<li>Stop-loss suggestion (logical, not advice): below $3,205（最近一次結構性支撐被跌破後的收復位置；距現價約 $700，約 1.9 倍 ATR）。較寬的參考為 below $2,600（11-23 低點）。</li>
+</ul>
+<h2>Volatility profile</h2>
+<p>ATR-implied daily move ~$361 (ATR14 = 361.3，約為現價的 9.2%)，annualized vol 123% (20d)。</p>
+<p>波動率極高。以 ATR 估計，單日合理波動幅度約 $361，相當於現價 9%，且近 60 個交易日內單日振幅常見超過 10%（例：11-06 盤中 3,260–3,360、11-23 2,600–3,025）。部位規模上，若以固定金額風險設定停損（如停損距離 $700），每股風險對應的股數應相應縮小；同樣金額下，持有部位的股數應低於一般波動率標的。</p>
+<h2>Setup</h2>
+<p>中性偏多（短線）/ 中性偏空（中期）。</p>
+<p>型態：自 11-23 底部後形成 higher high + higher low 的短期上升結構，股價已站回 MA20，MACD 完成黃金交叉、柱狀擴大，RSI 回到 50 附近。但中期 MA 排列仍為空頭，且 MA50 (4,526) 與 4,305–4,370 區間構成尚未突破的上方壓力。量價方面，12-01 上漲日量 855k、12-02 下跌日量 1,106k、12-04 下跌日量 960k（為前 10 日均量 613k 的約 1.57 倍），下跌日出量高於上漲日，短線需留意賣壓。</p>
+<p>條件判讀：<br />
+- 偏多條件：收盤站上 $4,370 並延續量能；MA20 持續上升；MACD 維持正柱並擴大<br />
+- 偏空條件：跌破 $3,555 (MA20) 並重新跌破 $3,205；MACD 柱狀體轉負；RSI 跌破 46 附近</p>
+<h2>Indicators table</h2>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Value</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>3,905.0</td>
+<td>2026-12-04 收盤，前收 4,005 (-2.5%)</td>
+</tr>
+<tr>
+<td>MA20</td>
+<td>3,555.5</td>
+<td>價格位於上方，距離 +9.8%</td>
+</tr>
+<tr>
+<td>MA50</td>
+<td>4,525.9</td>
+<td>價格位於下方，距離 -13.7%，尚未收復</td>
+</tr>
+<tr>
+<td>MA200</td>
+<td>6,853.0</td>
+<td>價格位於下方，距離 -43.0%，長期空頭</td>
+</tr>
+<tr>
+<td>MA20 vs MA50</td>
+<td>差距約 -21.4%</td>
+<td>空頭排列，黃金交叉距離仍遠</td>
+</tr>
+<tr>
+<td>RSI14</td>
+<td>50.5</td>
+<td>中性</td>
+</tr>
+<tr>
+<td>MACD line / signal</td>
+<td>-205.0 / -357.8</td>
+<td>零軸下方，多方交叉</td>
+</tr>
+<tr>
+<td>MACD hist</td>
+<td>+152.9</td>
+<td>多方，連續 4 日擴大，增幅趨緩</td>
+</tr>
+<tr>
+<td>BB %B</td>
+<td>0.73</td>
+<td>布林上半部，未觸及上軌 (4,329.9)</td>
+</tr>
+<tr>
+<td>BB 寬度</td>
+<td>上軌 4,329.9 / 下軌 2,781.1</td>
+<td>通道寬，波動大</td>
+</tr>
+<tr>
+<td>ATR14</td>
+<td>361.3</td>
+<td>約現價 9.2%</td>
+</tr>
+<tr>
+<td>20d 年化波動率</td>
+<td>123.0%</td>
+<td>極高</td>
+</tr>
+<tr>
+<td>1M return</td>
+<td>+7.9%</td>
+<td>短期反彈</td>
+</tr>
+<tr>
+<td>3M return</td>
+<td>-44.6%</td>
+<td>中期下跌</td>
+</tr>
+<tr>
+<td>6M return</td>
+<td>-52.5%</td>
+<td>中長期下跌</td>
+</tr>
+<tr>
+<td>12M return</td>
+<td>+66.2%</td>
+<td>一年期仍為正（基期低點所致）</td>
+</tr>
+<tr>
+<td>距 52w 高點</td>
+<td>-66.0%</td>
+<td>52w 高 $11,490</td>
+</tr>
+<tr>
+<td>距 52w 低點</td>
+<td>+72.8%</td>
+<td>52w 低 $2,260</td>
+</tr>
+<tr>
+<td>量能 (vs 10d 均量)</td>
+<td>960,129 / 613,036 ≈ 1.57x</td>
+<td>量增，下跌日出量</td>
+</tr>
+</tbody>
+</table>
+<p>MARKET REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">新聞 (News)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>News — 6515.TW (穎崴 WinWay Technology) as of 2026-12-06</h1>
+<p>注意: <code>pipeline/tools/yf 6515.TW news</code> 失敗, 代理回 403 (Yahoo 端點被 egress 政策擋下), 依規定未繞過; 公司新聞改以 WebSearch 補足, 覆蓋深度低於正常。<code>info</code> 有成功 (快取, cached_at 2026-12-06 02:48 UTC)。</p>
+<h2>Top company-specific headlines (last 14d)</h2>
+<ul>
+<li>2026-11-26 — 法說會：Q3 合併營收 45.56億 TWD（季增 29.3%、年增 152.6%，單季新高）、Q3 毛利率 41%、Q3 歸屬母公司淨利 10.34億 TWD；前三季營收 110.6億 TWD（年增 96.7%），前十月 121.67億 TWD（年增 93%）。Impact: bullish. 基本面與歷史高點營收同步，法說會當日股價漲停。</li>
+<li>2026-11-26 — 管理層展望：董事長表示訂單能見度已達約半年、2027 年營運可望兩位數以上成長；新廠預計 2027Q1 完工，探針月產能目標 2027 年底至少 2,400 萬支。Impact: mixed。正面是產能擴張與訂單能見度；但 2027 年「兩位數以上」成長相對今年 +90% 以上明顯放緩，市場可能解讀為保守。</li>
+<li>2026-11-26 — TechNews 報導上半年已發出相當於 10 個月的獎金。Impact: neutral。反映獲利強勁，但對股價催化有限。</li>
+<li>2026-11-19 (依 Investing.com 快照) — 股價單日下跌約 10%，收 3,205 TWD，日內區間 3,205–3,570 TWD。Impact: 不明。搜尋未找到下跌原因，且快照的財報日期與 11/26 法說會不一致，此條僅作參考。</li>
+<li>2026-12-01 — 同業探針卡股齊漲，穎崴早盤漲逾 5% 至 3,810 TWD。Impact: bullish，屬族群性資金推動，非公司專屬消息。</li>
+<li>未找到 12/1–12/6 之間的公司專屬公告（重大訊息、併購、高階人事、訴訟、Q4 月營收）。</li>
+</ul>
+<h2>Sector macro</h2>
+<ul>
+<li>2026-12-03 — 美國參議院銀行委員會聽證 Nvidia CEO 黃仁勳，主題為 AI 晶片出口管制；黃承認 Nvidia 晶片曾流入中國，議員跨黨派批評。委員會已投票：若商務部長 12/17 公開聽證未到會將傳喚。Impact on 半導體/測試介面: bearish（出口管制收緊風險）；但探針卡需求來自 AI 晶片的測試複雜度，基本面需求面未必因此改變。</li>
+<li>2026-12-04 — 台股加權指數 -2.57%，收 40,963.46 點；電子指數 -2.75%，台積電 -2.38%，聯發科 -3.63%。外資現貨淨賣超 412.2億 TWD。Impact on 半導體: bearish 短期情緒；歸因為出口管制疑慮，非公司基本面。</li>
+<li>2026-12-02 — 台股 -0.69%（收 41,252.01 點），AI 相關 IC 設計股跌幅較大。Impact: bearish 短期，屬前一日延續。</li>
+<li>2026-12-05 — 6515.TW 收 3,905 TWD（-2.50%，前收 4,005），於大盤弱勢日下跌，與族群走勢一致（為推算值）。</li>
+</ul>
+<h2>Peer signals</h2>
+<ul>
+<li>6223 旺矽 (MPI) — 2026-12-01 開盤鎖漲停 4,750 TWD；2026 Q3 單季 EPS 19.18 TWD；法人維持增加持股，統一投顧中立（理由為 CPO 設備認列延後）。同業景氣強勁，正面。</li>
+<li>6510 中華精測 (CHPT) — 2026-12-01 亮燈 2,865 TWD（+260，約 +10%）；Q3 單季 EPS 16.75 TWD；SEMICON Taiwan 展示 AI 晶片測試介面，HPC 探針卡訂單佔比據報約 30%。正面。</li>
+<li>穎崴 自身 2026-09 報導：目標 2027 年 Q3 前將 socket 產能提高 50%，並尋求外部代工夥伴。產能擴張同時是潛在供給瓶頸。</li>
+<li>無可靠 US 同業 (FormFactor, Advantest) 的 12/1–12/6 股價資料，未納入。</li>
+</ul>
+<h2>Forward calendar (next 14d)</h2>
+<ul>
+<li>2026-12-08 至 12-09 — FOMC 會議，利率決策（台北 12/10 凌晨）。預期影響：全球成長股估值與台股 AI 族群波動。</li>
+<li>2026-12-09 — 眾議院情報委員會主席要求黃仁勳出席機密聽證（僅見要求，尚未確認）。Impact: 出口管制情緒可能延續，屬 bearish 風險事件。</li>
+<li>2026-12-10 前後 — 台灣上市公司 11 月營收公告截止。穎崴 11 月營收為重要基本面驗證點，預期延續高成長；若低於前期則屬 bearish 訊號。</li>
+<li>2026-12-17 — 參議院銀行委員會公開聽證，商務部長出席與否待定；未到會將觸發傳喚。Impact: 出口管制議題續燒，bearish 風險。</li>
+</ul>
+<h2>Net read</h2>
+<p>公司基本面面的新聞偏多：Q3 單季營收與淨利創高、前十月營收年增 93%、管理層預期訂單能見度約半年、2027 年仍有兩位數成長、產能擴張計畫。但近期市場面偏空：12/4 大盤因美國 AI 晶片出口管制疑慮重挫，外資大舉賣超，穎崴 12/5 收 3,905 TWD，下跌 2.5%，並較 52 週高點 11,490 TWD 低約 66%。這段落差原因未查證，需確認是否有股本或除權事件，或僅為市場重估。12/9 FOMC 與 12/17 出口管制聽證為近期主要風險事件。Net headline tilt: mixed，公司層面偏多（中等強度），宏觀與情緒層面偏空（中至高強度，短期）。</p>
+<h2>資料品質問題</h2>
+<ul>
+<li>價格來源衝突：investing.com 快照 11/19 收 3,205；12/1 盤中 3,810；info 12/5 收 3,905；另有 10 月 5,615、8 月 6,250 等來源，時點不一致。以 info 為最新值，但未經交叉驗證。</li>
+<li>52 週低點來源不一：info 為 2,515，investing 快照為 2,220。</li>
+<li>單位確認（TWD，以 億 表示）：市值 ≈ 1,425.8億；企業價值 ≈ 1,380.8億；TTM 營收 ≈ 132.9億；TTM 淨利 ≈ 28.9億；FCF ≈ 8.1億；現金 ≈ 59.3億；有息負債 ≈ 15.6億。</li>
+<li>分析師一致預期（info）：12 位分析師，平均評等 1.33 (Strong Buy)，目標均價 7,839.58 TWD，最低 3,645 TWD（低於現價），最高 12,800 TWD。此為估值參考，非新聞。</li>
+</ul>
+<p>NEWS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">情緒 (Sentiment)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Sentiment — 6515.TW (穎崴) as of 2026-12-06</h1>
+<h2>資料來源狀態</h2>
+<table>
+<thead>
+<tr>
+<th>來源</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>yf recommendations / rec_summary</td>
+<td>成功（Yahoo cookie/crumb 失敗，但資料有回傳）</td>
+</tr>
+<tr>
+<td>yf insider</td>
+<td>回傳空陣列，無資料</td>
+</tr>
+<tr>
+<td>yf major_holders</td>
+<td>成功</td>
+</tr>
+<tr>
+<td>Reddit r/wallstreetbets、r/stocks</td>
+<td>失敗：工具回報 "unable to fetch from www.reddit.com"，無法取得</td>
+</tr>
+<tr>
+<td>StockTwits</td>
+<td>失敗：DNS 無法解析 api.stocktwits.com</td>
+</tr>
+<tr>
+<td>WebSearch（英文與中文）</td>
+<td>成功，但多為資料頁與舊新聞，無 2026-12 當月的散戶評論</td>
+</tr>
+</tbody>
+</table>
+<h2>Analyst consensus</h2>
+<p>rec_summary 目前為 <strong>12 buy / 0 hold / 0 sell</strong>（strongBuy 4、buy 8）。</p>
+<table>
+<thead>
+<tr>
+<th>期間</th>
+<th>strongBuy</th>
+<th>buy</th>
+<th>hold</th>
+<th>sell</th>
+<th>strongSell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0m（當月）</td>
+<td>4</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>-1m</td>
+<td>4</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>-2m</td>
+<td>4</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>-3m</td>
+<td>4</td>
+<td>7</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>近期變化：過去約三個月唯一可見的變化是 buy 由 7 增為 8，評級沒有降級。yf 的 recommendations 工具只回傳彙總快照，沒有逐筆升降評等紀錄，因此無法確認個別券商的升降級日期。</p>
+<p>目標價（僅來自搜尋結果，未經驗證）：<br />
+- 搜尋結果提到平均 12 個月目標價約 NT$12,112，但與 Investing.com 的 buy 家數（10 家）與 yf 的 12 家不一致。<br />
+- 搜尋摘要提到 Nomura buy、目標價 NT$8,315（2026-07）；Citi 目標價 NT$13,000（2026-05）。這兩筆日期與金額都無法用原始券商報告核實。<br />
+- 同一批搜尋結果中的現價差異很大：Goodinfo 約 NT$4,775，Investing.com 頁面為 NT$6,250，Yahoo 頁面為較早的 1 月資料。價格來源不一致，目標價與現價的比較只能作為參考。</p>
+<h2>Retail social</h2>
+<ul>
+<li>Reddit：本次無法取得任何貼文。無法判斷 buzz 量與散戶傾向。</li>
+<li>StockTwits：DNS 失敗，無資料。</li>
+<li>X / 新聞：本次搜尋未找到 2026-12 當月的散戶意見。搜尋結果以資料頁為主（Goodinfo、Yahoo 股市、MoneyWeekly、經濟日報等），沒有可引用的散戶語錄。</li>
+<li>近期股價表現（依 Goodinfo 月表）：2026 年數個月大幅下跌，其中 7 月約 -28%、10 月約 -23%。這是價格事實，不是散戶情緒資料。</li>
+<li>投資人關注主題（依搜尋摘要中的新聞標題）：AI / HPC 需求、2026 年營收走勢、股東會後的董事改選、以及挪威主權基金持股超過 5% 的新聞。</li>
+<li>散戶傾向：無法判定（資料不足）。</li>
+</ul>
+<h2>Insider activity</h2>
+<p>Net 6mo：無法計算。yf insider 回傳空陣列，無任何申報資料。</p>
+<p>補充背景（來自搜尋摘要，未核實）：<br />
+- 2026-06-17 股東常會完成董事全面改選，董事長暨總經理為王嘉煌。<br />
+- 建議到公開資訊觀測站（MOPS）查詢董監事持股轉讓事前與事後申報，以取得 6 個月淨買賣金額。</p>
+<h2>Ownership shifts</h2>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>數值</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>內部人持股比例</td>
+<td>29.35%</td>
+<td>yf major_holders</td>
+</tr>
+<tr>
+<td>機構持股比例（占總股本）</td>
+<td>26.05%</td>
+<td>yf major_holders</td>
+</tr>
+<tr>
+<td>機構持股比例（占流通股）</td>
+<td>36.87%</td>
+<td>yf major_holders</td>
+</tr>
+<tr>
+<td>機構家數</td>
+<td>121</td>
+<td>yf major_holders</td>
+</tr>
+<tr>
+<td>外資持股比例（11/30）</td>
+<td>約 22.65%</td>
+<td>Goodinfo 搜尋摘要</td>
+</tr>
+</tbody>
+</table>
+<p>趨勢：本次無法取得逐期機構持股變化，無法判斷集中度是升或降。搜尋摘要提到挪威主權基金持股超過 5%，但未見其他大股東異動的報導。</p>
+<h2>基本面對照（僅供交叉檢查，未重新推導）</h2>
+<ul>
+<li>2025 全年營收約 78.57億 TWD，年增約 35.5%。</li>
+<li>2025 年 12 月單月營收約 9.28億 TWD。</li>
+<li>2025 年 EPS 約 NT$46.93（搜尋摘要）。</li>
+<li>單位檢查：EPS 46.93 與現價 NT$4,775 相除，本益比約 100 倍。此數值與 NT$6,250 或其他價格來源的差異很大，價格來源未能核實，本報告不採用此 P/E。</li>
+</ul>
+<h2>Net sentiment score</h2>
+<ul>
+<li>分析師面：偏多（12 buy / 0 hold / 0 sell，buy 數近三個月小幅增加，無降評）。信心中等，因為目標價與家數在不同來源之間不一致。</li>
+<li>散戶面：無資料，無法評估。</li>
+<li>內部人面：無資料，無法評估。</li>
+<li>綜合：<strong>中性偏多，信心低</strong>。分析師一面偏多，但散戶與內部人兩個維度缺資料，且股價在 2026 年數次大跌，市場交易情緒與分析師評等之間可能有落差，尚未能確認。</li>
+</ul>
+<p>Divergence flag：<strong>無法判定</strong>。散戶傾向資料缺失，因此無法判斷是否與分析師傾向相反。</p>
+<h2>後續待補</h2>
+<ol>
+<li>允許 api.stocktwits.com 網路存取後重試 StockTwits。</li>
+<li>Reddit 被阻擋，需確認 session 網路設定或改用其他來源。</li>
+<li>到 MOPS 查詢董監事持股轉讓申報，補足 insider 6 個月淨額。</li>
+<li>核實目標價與券商家數，以原始券商報告或 Yahoo 即時頁為準，並統一現價來源。</li>
+</ol>
+<p>無交易建議。</p>
+<p>SENTIMENT REPORT COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 2 — Bull vs Bear 辯論</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-green-700 mb-2">🐂 多方 (Bull)</h4>
+          <div class="agent-prose text-sm bg-green-50 p-3 rounded border border-green-200"><h1>Bull case round 1 — 6515.TW</h1>
+<h2>Thesis（一句話）</h2>
+<p>穎崴正處於 AI 晶片測試需求帶動的結構性成長爆發期（Q3'26 營收年增 152.6%、淨利年增約 178%），淨現金 43.7 億、ROE 36.8%，加上股價已從 52 週高點重挫 66%，提供在成長動能未變、估值已修正的位置進場的機會。</p>
+<h2>Growth drivers</h2>
+<ul>
+<li>Q3'26 單季營收 45.6 億 TWD，季增 29.3%、年增 152.6%，為歷史新高；前三季營收 110.6 億（YoY +96.7%），前十月累計 121.67 億（YoY +93%）（news.md 11/26 法說會）。</li>
+<li>營益率同步擴張：Q3'26 營益率 27.2%，較 Q3'25 的 22.4% 提升近 5 個百分點，主因費用率下降（R&amp;D 4.2%＋SG&amp;A 9.1%＝13.3%，去年同期 19.7%）（fundamentals.md）。</li>
+<li>管理層揭露訂單能見度約半年，2027 年「兩位數以上」成長；新廠 2027Q1 完工，探針月產能目標至 2027 年底提升至至少 2,400 萬支，顯示公司主動擴產以承接 AI 測試需求（news.md）。</li>
+<li>9M26 資本支出 11.5 億，已達 FY2025 全年的 4.1 倍，明確進入產能擴張周期，為 2027–2028 營收提供實體支撐（fundamentals.md）。</li>
+<li>同業訊號佐證景氣強度：旺矽（6223）12/1 開盤鎖漲停、中華精測（6510）亮燈近 10%，HPC 探針卡訂單占比約 30%，驗證 AI 晶片測試需求非單一公司現象（news.md）。</li>
+</ul>
+<h2>Moat</h2>
+<p>公司產品線涵蓋 IC 測試介面（test socket、burn-in socket、probe card、i-Bump interposer）與熱控產品，屬客製化、高精度治具，客戶轉換成本高（測試良率與治具協同驗證週期長）。ROIC 估算區間 24%–50%（fundamentals.md），遠高於同業估計中位數約 10%，顯示公司在既有客戶群中具備定價權與規模優勢，而非單純隨景氣循環的代工產能生意。</p>
+<h2>Upside scenario</h2>
+<ul>
+<li>Base：FY2027E EPS（forwardEps）175.73 × P/E 25x（低於現行 trailing P/E 49.1x、僅略高於現行 forward P/E 22.2x）= 4,393 TWD，較現價 3,905 有 +12.5% 空間。</li>
+<li>Bull：同一 FY2027E EPS 175.73 × P/E 35x（仍低於過去 trailing 估值區間）= 6,150 TWD，+57% 空間。</li>
+<li>分析師情境：12 位分析師全為 buy（4 strong buy、8 buy，0 hold/sell），平均目標價 7,839.6 TWD，隱含 FY2027E P/E 約 44.6x（接近現行 trailing 49.1x），較現價 +100.7%；即便最保守目標 3,645 TWD 亦僅較現價低 6.7%，顯示賣方對下檔風險的共識認知有限（fundamentals.md、sentiment.md）。</li>
+</ul>
+<h2>Catalysts（dated）</h2>
+<ul>
+<li>2026-12-10 前後 — 11 月營收公告截止，為驗證 Q4 成長延續性的關鍵基本面節點（news.md）。</li>
+<li>2026-12-08~09 — FOMC 利率決議，若偏鴿可提振成長股估值。</li>
+<li>2027-Q1 — 新廠完工，產能正式開始爬坡。</li>
+<li>2027 年底 — 探針月產能目標達 2,400 萬支，為 2027–2028 營收成長的實體里程碑。</li>
+<li>約 2027-02~03 — 推估下次 FY2026 年報公布，將檢視 Q4 是否延續 Q3 的盈餘驚喜（+4.3%）與營益率擴張趨勢。</li>
+</ul>
+<h2>Tactical（technical）</h2>
+<p>股價自 11/23 低點 2,600 起，已形成連續 higher low（2,600→2,900→3,265→3,430→3,615→3,905）與 higher high 的短線上升結構，站回 MA20（3,555.5）之上，MACD 於零軸下方完成黃金交叉且柱狀體連續 4 日擴大，RSI14 為 50.5 中性、尚未超買，留有上行空間。現價較 52 週高點 11,490 低 66%，提供風險報酬比具吸引力的進場位置；若收盤站上 4,370 並延續量能，可視為中期趨勢反轉確認訊號。</p>
+<h2>Rebuttal to bear round 0</h2>
+<p>目前尚無 round 0 熊方報告可直接反駁，以下針對 fundamentals.md 中列出的主要風險點（即潛在熊方論點）先行回應：<br />
+- 熊方可能稱「估值過高（trailing P/E 49.1x、EV/EBITDA 38.6x）」。<br />
+  反駁：這是落後估值，forward P/E 僅 22.2x，且公司連續三季營收年增逾 90%，成長速度足以在 1–2 個季度內消化高估值；分析師一致 strong buy 顯示機構對高成長溢價已有共識。<br />
+- 熊方可能稱「FCF/NI 僅 0.47，現金流轉換弱」。<br />
+  反駁：這是資本支出擴張期的正常現象（9M26 capex 為 FY2025 的 4.1 倍），屬主動投資產能以承接訂單能見度半年的需求，而非營運品質惡化；淨現金仍達 43.7 億，流動比率 2.61，財務結構無虞。<br />
+- 熊方可能稱「盈餘波動大、EPS 預估過於樂觀（+97%）」。<br />
+  反駁：近兩季（Q1'26 +1.2%、Q3'26 +4.3%）盈餘驚喜已轉為正向且穩定，且管理層直接給出訂單能見度半年與 2027 兩位數成長指引，非單純財測外推。</p>
+<h2>Confidence</h2>
+<p>7/10。公司層面基本面強勁且有管理層具體指引與產能數據佐證，分析師一致偏多；但估值仍偏貴、現金流品質與營運資金（應收帳款 +89%）需持續觀察，且宏觀面出口管制聽證（12/17）帶來短期情緒風險，故不給更高分。</p>
+<p>BULL ROUND 1 COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">🐻 空方 (Bear)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Bear case round 1 — 6515.TW</h1>
+<h2>Thesis (1 分一句)</h2>
+<p>穎崴目前股價已反映過度樂觀的成長延續預期（trailing P/E 49.1x、EV/EBITDA 38.6x、P/FCF 105.6x），但現金流轉換弱化（FCF/NI 僅 0.47）、2027 成長指引明顯放緩至「兩位數」、營運資金急速膨脹、且技術面仍處中期空頭排列，任何成長不如預期的訊號都可能觸發估值快速回歸。</p>
+<h2>Demand / market risks</h2>
+<p>管理層法說會指引 2027 年營收僅「兩位數以上成長」，相較 2026 年前三季 YoY +96.7%、Q3 單季 YoY +152.6%，成長率將大幅減速（stepdown 幅度達 80 個百分點以上），顯示 AI 測試介面需求的爆發期可能已近頂點，訂單能見度僅約半年亦代表可視性有限。同時，宏觀面美國參議院聽證 Nvidia 晶片出口管制議題持續發酵（12/9、12/17 皆有後續聽證排程），若出口限制擴大，AI 晶片供應鏈的終端需求與測試資本支出將直接受限，而探針卡/test socket 屬被動反映終端晶片放量的下游環節,對出口管制的傳導風險不可忽視。同業（旺矽、中華精測）雖同步走強，但族群性齊漲往往在景氣高點附近最為明顯，顯示目前走勢可能帶有輪動炒作成分而非純基本面驗證。</p>
+<h2>Margin / cashflow risks</h2>
+<p>TTM FCF/NI 僅 0.47，遠低於 0.9 健康門檻；2026 年前三季資本支出 11.5 億 TWD，已達 FY2025 全年 2.8 億的 4.1 倍，占營收比重由 3.6% 跳升至約 10.4%，顯示公司正進入重資本擴張期，但資料中未揭露擴產回報率與產能利用率。應收帳款由 FY2025 年底 21.5 億暴增至 Q3'26 的 40.6 億（+89%），存貨由 8.4 億增至 12.6 億（+50%），營運資金壓力急升，收現天數維持在 82-88 天的高位。毛利率亦不穩定，Q2'26 一度滑落至 38.3%，低於 FY2025 全年 45.3%，雖 Q3 回升至 40.5% 仍未回到前期水準。股利覆蓋率（TTM FCF / 股利）僅 0.75 倍，低於健康的 1.0 倍以上。</p>
+<h2>Valuation risk</h2>
+<ul>
+<li>Bear：P/E 20x × FY2026E EPS 89.19 = 約 $1,784，較現價 $3,905 下跌約 -54%。</li>
+<li>Worst：若 2027 成長明顯減速情緒擴散,估值回歸至更保守的 15x trailing EPS 79.47 = 約 $1,192，下跌約 -69%。</li>
+<li>佐證：12 位分析師中最低目標價僅 $3,645，已低於現價（$3,905）約 -6.7%，顯示即便是看多陣營中最保守的一位，也認為現價存在下行空間；而平均目標 $7,839.6 隱含 +101%,需要 forward EPS 175.73（隱含 +97% YoY 成長）完全兌現才能支撐，執行風險極高。</li>
+</ul>
+<h2>Competitive / regulatory</h2>
+<ul>
+<li>自身產能擴張（socket 產能目標 2027Q3 前提升 50%、探針月產能目標 2027 年底 2,400 萬支、新廠 2027Q1 完工)雖是正面訊號,但同時代表供給瓶胝一旦解除,若終端 AI 晶片需求成長不如預期,恐出現產能過剩與定價壓力。</li>
+<li>美國對 Nvidia/AI 晶片出口管制的政治風險持續升溫，為產業鏈系統性風險，非公司可控。</li>
+<li>無分部營收揭露、無 guidance 細節、內部人交易資料全缺（yf insider 空陣列），資訊透明度不足，難以驗證多頭論點的細節。</li>
+</ul>
+<h2>Tactical (technical)</h2>
+<p>中期趨勢仍為空頭排列：MA20($3,555.5) &lt; MA50($4,525.9) &lt; MA200($6,853.0)，股價低於 MA50 約 -13.7%、低於 MA200 約 -43.0%，死亡交叉結構尚未修復。短線雖自 11/23 低點 $2,600 反彈並站上 MA20，但 MA50 仍向下,尚未突破壓力。關鍵破位水準為 <strong>$3,555（MA20）</strong>,若跌破並進一步失守 $3,205,RSI14 若跌破 46 將確認短線反彈結束。近期下跌日成交量(12/02、12/04)高於上漲日且達 10 日均量約 1.57 倍,顯示出貨/分佈訊號。ATR14 達現價 9.2%、20 日年化波動率 123%,風險極高,不利於持有大部位。52 週區間達 $2,515–$11,490,現價僅為高點的 34%,過去股災式下跌(7 月 -28%、10 月 -23%)顯示股價可隨情緒劇烈反轉。</p>
+<h2>Rebuttal to bull round 0</h2>
+<p>本輪尚無多方報告可引用，先行拆解資料中可能被多方採用的論點：<br />
+- 潛在論點：「forward P/E 22.2x 相對便宜」<br />
+  反駁：該倍數依賴 forwardEps 175.73（隱含 YoY +97%成長）,與管理層自身「2027 兩位數成長」指引直接矛盾,此 EPS 預估可信度存疑,一旦下修,forward P/E 將重回 40x 以上水準。<br />
+- 潛在論點：「分析師 12 位全 buy、無 hold/sell，情緒正面」<br />
+  反駁：目標價分散度極大(最低 $3,645 至最高 $12,800,離散度逾 3.5 倍),且近三個月未見任何評級上調,僅 buy 家數由 7 增至 8,訊號強度薄弱;同時最低目標已低於現價,顯示分歧已存在。</p>
+<h2>Confidence</h2>
+<p>6/10。基本面轉弱訊號(FCF/NI 弱化、營運資金暴增、2027 guidance 明顯減速)與估值過高(49x trailing P/E、106x P/FCF)具體可查,但短線技術結構(V 型反彈、MACD 黃金交叉)與分析師一致偏多情緒構成逆風,中期空頭結構尚未完全確認破位,需待 $3,555/$3,205 跌破與 12 月營收公告驗證。</p>
+<p>BEAR ROUND 1 COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 4 — 風險辯論 (Risk debate)</summary>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">⚡ 進攻 (Aggressive)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Aggressive risk view — 6515.TW</h1>
+<h2>Where trader是過度謹慎</h2>
+<ul>
+<li><strong>把 0% 當成唯一答案,等於把短線動能證據直接丟棄。</strong> 1–2 週線型已經是連續 higher low／higher high、MACD 零軸下黃金交叉、站回 MA20($3,555),這些不是「雜訊」,是有日期可查的轉強訊號。研究經理在 NEUTRAL、低信心的結論下,仍承認「短線確實轉強」,但交易員選擇完全不參與——這是把方向性不確定(中期基本面估值)跟短線進場時機(動能訊號)混為一談,兩者可以分開下注。</li>
+<li><strong>等 $4,370 帶量站穩 MA50 才進場,等於放棄已經發生的那一段。</strong> 從現價(約 $3,930,由 ATR $361.3 = 現價 9.2% 反推)到 $4,370 是 +11.2%。若 11 月營收(12/10 公告)如預期強勁,市場很可能一次跳空反應,交易員設定的「轉多觸發」價位本身就要付出一段溢價才能買到確認——這是典型「等到安全才進場,結果已經錯過大半 alpha」的保守陷阱。</li>
+<li><strong>1.5% NAV 的「中等信心」上限,對一個 ROE 36.8%、淨現金 43.7 億、前十月 YoY +93%、同業(6223、6510)同步確認需求的成長股而言太保守。</strong> 波動大不等於不該下注,而是該用「小尺寸 + 結構性停損」去承接,而不是用「波動大」當理由完全迴避。</li>
+</ul>
+<h2>Recommended adjustments</h2>
+<ul>
+<li><strong>Size:0% → 1.0% NAV 戰術試單(非等待觸發後才給 1.5%)。</strong> 理由:在 12/10 營收公告前用小倉位卡位,而非等確認後追高;若營收不如預期,停損出場的 portfolio 影響可控。</li>
+<li><strong>Stop:維持 $3,205(結構性支撐收復位),不建議收窄。</strong> 這點交易員設對了——ATR $361 下,任何更緊的停損都只會被正常波動洗出去,$3,205 距現價約 -18.5%,約 2 倍 ATR,屬合理緩衝,不是「太鬆」。</li>
+<li><strong>Entry:現在小倉位卡位(1.0% NAV),而非等 $4,370 確認。</strong> 若 12/10 營收公告前股價已明顯走弱跌破 MA20,則停損自動出場,成本有限;若營收強勁,則已提早卡位,不必追價買確認。</li>
+<li><strong>槓桿變體:若台股市場有對應個股認購權證(covered warrant),可用小額權證金額博 12/10 營收公告後的跳空行情,到期日選在 12/17 聽證之後(約 12/19–12/26),用權證金額本身鎖定最大虧損(僅權證成本),放大上行槓桿,不影響現股停損邏輯。</strong></li>
+</ul>
+<h2>Asymmetry argument</h2>
+<p>以現股 1.0% NAV 計算:進場價 $3,930、停損 $3,205,單股虧損 $725(-18.5%),組合層面最大虧損約 0.185% NAV。上行目標 $5,155 / $5,890,對應 +31% / +50%,組合層面潛在獲利約 0.31–0.50% NAV。</p>
+<p>Worst case max loss(組合層級):約 0.185% NAV。Realistic upside(組合層級):約 0.31–0.50% NAV。Ratio ≈ 1.7–2.7。若用權證博 12/10 跳空,最大虧損鎖定在權證成本(可設為 NAV 的 0.1–0.2%),上行若營收驗證 YoY &gt;80%,權證槓桿可放大收益至本金 2–3 倍以上,asymmetry 更有利。</p>
+<h2>What I'd push for</h2>
+<p>在 12/10 11 月營收公告前,以 1.0% NAV 建立小倉位試單,停損設在 $3,205(維持交易員原訂結構性支撐位,不收緊),不等 $4,370 確認再進場,因為確認本身要多付 11% 以上的溢價,已經吃掉大半短線 alpha;若風控上希望進一步限制下行,可用小額認購權證取代部分現股曝險,把最大虧損鎖死在權證成本內,同時保留營收驗證後跳空行情的槓桿上行空間——波動大是用小尺寸 + 結構性停損處理,不是用零部位迴避。</p>
+<p>AGGRESSIVE VIEW COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-blue-700 mb-2">🛡️ 保守 (Conservative)</h4>
+          <div class="agent-prose text-sm bg-blue-50 p-3 rounded border border-blue-200"><h1>Conservative risk view — 6515.TW</h1>
+<h2>Where trader is too aggressive</h2>
+<ul>
+<li>本次核心建議已是 0% 無部位、AVOID，方向上並不激進，值得先肯定：ATR14 達現價 9.2%、年化波動 123%，任何停損距離都會吞掉過高風險預算，交易員選擇不預先表態是合理的風險控管。</li>
+<li>真正該檢視的是「觀察清單」裡的轉多觸發條件。以 $3,205 作停損、於 $4,370 突破確認後進場，停損距離約 $1,165（26.7%），雖是 ATR 的 3.2 倍、屬技術上合理的結構位，但絕對跌幅仍偏大，且觸發當日極可能是帶量跳空日，實際滑價後的真實停損距離會更寬。</li>
+<li>1.5% NAV 的部位規模描述模糊：未說明是「資金占比」還是「風險占比（R）」。若是資金占比 1.5%，一旦停損被觸發，NAV 衝擊僅約 0.4%，看似無虞；但若意圖是以 1.5% NAV 作為可承受虧損（R），則對應可買股數會遠高於目前暗示的試單規模，反而放大曝險。這個模糊地帶必須在真正下單前釐清。</li>
+<li>宏觀/產業風險權重不足：FOMC（12/8-9）、參議院銀行委員會出口管制聽證（12/17）兩個二元事件都落在觀察窗口內，但轉多觸發只看 11 月營收與價格確認，未把「聽證結果擴大管制」設為轉多的否決條件之一，存在觸發當下即被宏觀事件打臉的風險。</li>
+</ul>
+<h2>Tail scenarios</h2>
+<ul>
+<li>Scenario A（機率約 25%）：出口管制聽證後擴大限制 AI 晶片出貨 → 需求傳導至測試介面，股價可能再探 $2,600（前低）甚至更低，若已依轉多條件於 $4,370 進場且停損未即時執行（跳空），實質損失恐逾 30%。</li>
+<li>Scenario B（機率約 20%）：FOMC 鷹派超預期 + 利率敏感成長股重挫 → 即使 11 月營收達標，股價仍可能因 Beta 共振跌破 $3,555（MA20），觸發轉空訊號，形成「基本面對、技術面錯」的雙重打擊。</li>
+<li>Scenario C（機率約 15%）：11 月營收達標但應收帳款（crux 2）持續惡化、OCF 轉弱 → 市場重新定價現金流品質，即便站上 MA50 仍快速回落，形成假突破。</li>
+</ul>
+<h2>Recommended adjustments</h2>
+<ul>
+<li>Size：維持交易員建議的「中等信心上限 1.5% NAV」，但明確定義為資金占比而非風險占比，且首次進場建議再折半（約 0.75% NAV）分批加碼，待 MA50 $4,525.9 真正收復後補足。</li>
+<li>Stop：$3,205 可保留為結構失效位，但建議加入「時間停損」—若突破後 3 個交易日內未能站穩 MA50，即使未跌破 $3,205 也應減碼。</li>
+<li>Entry：不建議單一收盤價 $4,370 即全額進場，改為分兩批（$4,370 確認 + MA50 $4,525.9 收復再加）。</li>
+<li>Consider：若已持有同鏈其他 AI 測試/HPC 供應鏈股票（如 6223、6510），應視為同一宏觀 Beta 曝險，合計規模需受總曝險上限約束，而非逐股獨立計算。</li>
+</ul>
+<h2>Position-level $ risk</h2>
+<p>以觸發情境計：進場 $4,370、停損 $3,205，每股損失 $1,165（26.7%）。若部位為 1.5% NAV 資金占比，NAV 衝擊 ≈ 1.5% × 26.7% ≈ 0.40% NAV；可接受。但若滑價或跳空使實際停損距離擴大至 35-40%（如 Scenario A 情境），NAV 衝擊可能達 0.5-0.6%，仍屬可控，前提是嚴格遵守分批進場與總曝險上限。</p>
+<h2>What I'd push for</h2>
+<p>目前 0% 部位的 AVOID 結論本身是審慎且合理的，不需要變得更保守；真正需要修正的是觀察清單中轉多條件的執行細節——明確定義 1.5% NAV 為資金而非風險占比、改為分兩批進場並加入 3 日時間停損、且把 12/17 出口管制聽證結果列為轉多的否決條件而非僅被動追蹤，這樣才能避免在宏觀二元事件未明朗前被技術突破訊號誤導而過早、過量建倉。</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">⚖️ 中立 (Neutral)</h4>
+          <div class="agent-prose text-sm bg-slate-100 p-3 rounded border border-slate-300"><h1>Neutral risk view — 6515.TW</h1>
+<h2>Points of agreement (both sides)</h2>
+<ul>
+<li>雙方都同意 $3,205 作為結構性停損位是合理的（約 2 倍 ATR），不應收緊。</li>
+<li>雙方都未反對基準案「目前 0% 無部位」本身的方向判斷，分歧只在「觀察清單轉多條件」的執行細節。</li>
+<li>雙方都同意 12/10 11 月營收是本波最關鍵的驗證數據點。</li>
+</ul>
+<h2>Aggressive overreach</h2>
+<ul>
+<li>Where：建議在 12/10 營收公告前、FOMC（12/8-9）結果未知時就以 1.0% NAV 現股卡位，並加碼權證博跳空。</li>
+<li>Why：這正是研究經理在 NEUTRAL 低信心結論中明確警告的「用高波動股票賭宏觀二元結果」。ATR 9.2%、年化波動 123% 不是可忽略的噪音，而是提醒先等事件落地再決定方向的理由；權證疊加槓桿與到期時間風險，且未量化權利金成本對 asymmetry 的侵蝕，屬於把「敢下注」包裝成風控合理化的過度推論。</li>
+</ul>
+<h2>Conservative overreach</h2>
+<ul>
+<li>Where：為三個尾部情境賦予精確機率（25%/20%/15%），以及硬性 3 日時間停損。</li>
+<li>Why：精確機率缺乏可驗證依據，屬於假精確度；3 日時間停損對剛突破 MA50 的個股可能過早出清本應保留的部位，反而放大「假突破後又被洗出去再漲回」的機會成本。但其「明確定義 1.5% NAV 為資金占比」與「把 12/17 聽證結果列為轉多否決條件」兩點論證扎實，應予採納。</li>
+</ul>
+<h2>Balanced adjustment proposal</h2>
+<ul>
+<li>Size：維持 0% 直到 12/10 營收與 12/8-9 FOMC 結果雙雙落地；觸發後首批進場 0.75% NAV（資金占比），MA50 $4,525.9 確認收復後再加 0.75% NAV，總上限 1.5% NAV，不在事件前預先卡位、不使用權證槓桿。</li>
+<li>Stop：$3,205 不變，加入「觀察但非機械式」的時間條件——3 個交易日內站不穩 MA20 以上才考慮減碼，而非硬性日期。</li>
+<li>Entry：$4,370 收盤帶量確認為第一批，MA50 $4,525.9 收復為第二批，拒絕提前卡位。</li>
+<li>Hedge：不建議權證疊加槓桿；若已持有 6223/6510，須納入同一 Beta 曝險總量上限。</li>
+<li>Time horizon：數日至兩週完成觸發驗證，基本面論點仍需數季（Q4'26 財報）確認。</li>
+</ul>
+<h2>Net $ risk if stop hits</h2>
+<p>第一批 0.75% NAV × 26.7%（$4,370→$3,205）≈ 0.20% NAV；第二批 0.75% NAV × 29.2%（$4,525.9→$3,205）≈ 0.22% NAV；合計最大曝險 ≈ 0.42% NAV。</p>
+<h2>Net $ upside at T1 / T2</h2>
+<p>以滿倉 1.5% NAV 計：T1 $5,155（+18.0%）≈ 0.27% NAV；T2 $5,890（+34.8%）≈ 0.52% NAV。</p>
+<p>NEUTRAL VIEW COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <script>
+    (function() {
+      var d = {};
+      if (!d.dates) return;
+      var traces = [
+        {x: d.dates, y: d.close, name: 'Close',  line: {color: '#1f2937', width: 2}},
+        {x: d.dates, y: d.ma20,  name: 'MA20',   line: {color: '#0ea5e9', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma50,  name: 'MA50',   line: {color: '#f59e0b', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma200, name: 'MA200',  line: {color: '#ef4444', width: 1, dash: 'dash'}}
+      ];
+      var layout = {
+        margin: {l: 50, r: 20, t: 10, b: 40},
+        legend: {orientation: 'h', y: -0.15},
+        xaxis: {showgrid: false},
+        yaxis: {title: '價格 ($)'}
+      };
+      Plotly.newPlot('chart-6515_TW', traces, layout, {displayModeBar: false, responsive: true});
+    })();
+  </script>
+
+</section>
+
+
+<section id="ticker-6217_TWO" class="mb-10 bg-white rounded-lg shadow overflow-hidden">
+
+  <div class="flex items-start justify-between p-6 border-b border-slate-200 verdict-HOLD">
+    <div>
+      <h2 class="text-3xl font-bold">6217.TWO</h2>
+      <p class="text-sm mt-1 opacity-80">中探針 (6217) — 探針 / 測試介面</p>
+    </div>
+    <div class="text-right">
+      <div class="text-4xl font-bold">HOLD</div>
+      <div class="text-sm opacity-80 mt-1"></div>
+    </div>
+  </div>
+
+  <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">價格 + 技術指標 (2 年)</h3>
+      <div id="chart-6217_TWO" style="height: 380px;"></div>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">最終決策 (Final decision)</h3>
+      <div class="agent-prose text-sm bg-slate-50 p-4 rounded border border-slate-200">
+        <h1>Final Decision — 6217.TWO as of 2026-12-06</h1>
+<h2>Status: PHASE-1-ONLY STUB (not a positive pick)</h2>
+<p>依 Phase 1 四份報告評分 positive-pick criteria (需 ≥3/5)：</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>條件</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fundamentals</td>
+<td>Rev growth &gt;15% YoY AND FCF 無崩潰</td>
+<td>營收 YoY +16.7% 勉強達標，但連續 3 年虧損 (2023-2025)，FCF 連續 4 年為負，有息負債 Q3'26 暴增 +51%；整體基本面轉弱，判定未通過</td>
+</tr>
+<tr>
+<td>Market</td>
+<td>RSI14&lt;72 AND MACD hist 未深度負值 AND price&gt;MA50</td>
+<td>RSI14 44.51 OK，MACD hist +3.42 OK，但 price $105.5 &lt; MA50 $142.64，未通過</td>
+</tr>
+<tr>
+<td>News</td>
+<td>淨標題情緒偏多</td>
+<td>10 月營收年減 11.03%，淨標題傾向偏空，未通過</td>
+</tr>
+<tr>
+<td>Sentiment</td>
+<td>Analyst ≥60% BUY OR 法人流入淨正</td>
+<td>無分析師覆蓋資料 (rec_summary 空)，無法判定，未通過</td>
+</tr>
+<tr>
+<td>Valuation</td>
+<td>Forward P/E&lt;35x OR EPS 成長催化劑確認</td>
+<td>Forward P/E 26.5x 技術上達標 (但依賴未驗證的 forwardEps 3.98 大幅轉正假設)，勉強通過</td>
+</tr>
+</tbody>
+</table>
+<p>結果：1/5 通過，未達 ≥3 positive-pick 門檻。</p>
+<h2>FINAL TRANSACTION PROPOSAL: HOLD（無進出場價位）</h2>
+<p>本股票未進入 Phase 2-4 (bull/bear debate、trader、risk committee) 完整流程，僅完成 Phase 1 四份分析報告與 Phase 1.5 evidence-shadow。無交易建議、無 entry/stop/target 價位。</p>
+<p>後續觀察點：2026-12-10 前後 11 月營收公告（若延續年減則轉弱訊號增強）、央行 12 月理監事會議（升息風險）。</p>
+<p>FINAL DECISION STUB COMPLETE</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="px-6 pb-6">
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">投資計劃 (Research manager)</summary>
+      <div class="agent-prose p-4 text-sm"><em>n/a</em></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">交易提案 (Trader)</summary>
+      <div class="agent-prose p-4 text-sm"><em>n/a</em></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 1 — 四 Analyst 報告</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">基本面 (Fundamentals)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Fundamentals — 6217.TWO (C.C.P. Contact Probes 中探針) as of 2026-12-06</h1>
+<h2>Executive summary</h2>
+<p>中探針是台灣 IC 測試探針與連接器廠，TTM 營收 44.91億 TWD、年營收 2022-2025 年 3 年 CAGR 僅約 4.1%，但獲利能力連續惡化：2025 年淨損 -1.85億 TWD、2026 年前三季合計淨損約 -1.41億 TWD，毛利率由 2022 年 31.2% 降至最近一季 16.6%。財務健康度偏弱，連續 4 年（2022-2025）自由現金流為負，2026 年 Q3 有息負債升至 32.34億 TWD（較 2025 年底 +51%），流動負債佔總債務 63%，現金僅能覆蓋短期債務約一半。估值面以 TTM 計為虧損、EV/EBITDA 約 77x（季度加總口徑），僅 forward P/E 26.5x 建立在分析師 forward EPS 3.98 TWD 的大幅轉正假設上（yfinance 未提供來源與家數），缺乏安全邊際，屬於基本面不支持當前估值的狀態。</p>
+<blockquote>
+<p>資料說明：本報告以 yfinance 快取資料為準（price 來源 cnyes，cached_at 2026-12-06 02:48 UTC）。最新已揭露季度為 2026-09-30（Q3 2026），早於 as-of 日期，無 post-date 財報資料。regularMarketTime 為 2026-12-04 05:30 UTC。台股財務 yfinance 覆蓋較薄，本報告有多處 n/a 與來源不一致，已逐一標註。<br />
+單位：全文 TWD 金額一律以「億」表示（1 億 = 100,000,000 TWD），不混用 B。USD 未使用。</p>
+</blockquote>
+<h2>Revenue &amp; profitability</h2>
+<p><strong>營收與成長</strong><br />
+- 年營收（億 TWD）：2022 年 32.78 → 2023 年 26.86 → 2024 年 31.05 → 2025 年 36.99。<br />
+- 2025 YoY：+19.1%（36.99 / 31.05 - 1，自行計算）。yfinance <code>info.revenueGrowth</code> 為 +16.6%（口徑可能為 TTM 或季度 YoY，未明確）。<br />
+- 3 年 CAGR（2022-2025）：約 +4.1%。yfinance 年度資料僅 4 個年度，無法計算 3-5 年 CAGR 以外的長期數字。2023 年曾衰退 -18%，成長屬於波動復甦而非穩定趨勢。<br />
+- 季度營收（億 TWD）：2025 Q3 10.20 → 2025 Q4 10.29 → 2026 Q1 10.79 → 2026 Q2 11.93 → 2026 Q3 11.90。2026 Q3 YoY：+16.7%（11.90 / 10.20 - 1）。TTM 營收：44.91億（與 <code>info.totalRevenue</code> 4,490,697,216 TWD 一致）。<br />
+- 產品線：yfinance 未提供分部營收。依 <code>longBusinessSummary</code>，業務涵蓋 IC 測試探針、高頻/記憶體/晶圓級/Kelvin 等測試座、連接器、pogo pin、ICT、以及電鍍、儲能設備、光學軟硬體等。分部營收佔比：n/a。</p>
+<p><strong>獲利能力（毛利 / 營益 / 淨利率）</strong></p>
+<table>
+<thead>
+<tr>
+<th>年度</th>
+<th>毛利率</th>
+<th>營益率</th>
+<th>淨利率</th>
+<th>淨利（億 TWD）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>31.2%</td>
+<td>4.5%</td>
+<td>5.1%</td>
+<td>+1.68</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>27.9%</td>
+<td>-4.6%</td>
+<td>-1.3%</td>
+<td>-0.35</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>23.1%</td>
+<td>-7.4%</td>
+<td>-8.2%</td>
+<td>-2.55</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>19.7%</td>
+<td>-6.3%</td>
+<td>-5.0%</td>
+<td>-1.85</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>季度毛利率趨勢：2025 Q3 23.4% → 2025 Q4 16.5% → 2026 Q1 23.3% → 2026 Q2 19.6% → 2026 Q3 16.6%。2026 Q3 毛利率較去年同季下滑 6.8 個百分點，即使營收 YoY +16.7%，毛利金額 1.97億 仍低於 2025 Q3 的 2.39億。</li>
+<li>2026 Q3 營益 -0.65億（營益率 -5.5%），去年同季為 +0.05億（+0.5%）。2026 Q3 淨利 -0.81億，去年同季 +0.18億。</li>
+<li>TTM（至 2026 Q3）：毛利率 19.0%（與 <code>info.grossMargins</code> 0.18993 一致）、營益率 -4.0%（<code>info.operatingMargins</code> -0.04006）、淨利率 -3.1%（<code>info.profitMargins</code> -0.03141）。</li>
+<li>ROE（TTM，yfinance）：-5.3%（<code>info.returnOnEquity</code> -0.05343）。2025 年自行計算：淨利 -1.85 / 平均股東權益 2.72 ≈ -6.8%。</li>
+<li>ROIC（2025，自行估算）：EBIT -1.36億 × (1 - 20%) / 平均 invested capital 48.04億 ≈ -2.3%。ROIC 為負，資本報酬低於任何合理 WACC。</li>
+<li>結論：公司已由 2022 年的正獲利轉為連續三年虧損，毛利率下滑為結構性壓力（成本增速 &gt; 售價），而非單季波動。</li>
+</ul>
+<h2>Cashflow &amp; balance sheet</h2>
+<p><strong>現金流品質</strong></p>
+<table>
+<thead>
+<tr>
+<th>年度（億 TWD）</th>
+<th>營業現金流 OCF</th>
+<th>資本支出 CapEx</th>
+<th>自由現金流 FCF</th>
+<th>FCF margin</th>
+<th>FCF / NI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>+5.38</td>
+<td>-3.50</td>
+<td>+1.88</td>
+<td>+5.7%</td>
+<td>1.1x（NI 為正）</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>-0.29</td>
+<td>-7.70</td>
+<td>-8.00</td>
+<td>-29.8%</td>
+<td>n/m（NI 為負）</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>-3.08</td>
+<td>-4.21</td>
+<td>-7.29</td>
+<td>-23.5%</td>
+<td>n/m（NI 為負）</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>-3.63</td>
+<td>-3.32</td>
+<td>-6.95</td>
+<td>-18.8%</td>
+<td>n/m（NI 為負）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>2026 年 TTM（季度加總）FCF：-6.25億（Q4'25 -1.74、Q1'26 -0.79、Q2'26 -3.27、Q3'26 -0.45）。<code>info.freeCashflow</code> 為 -7.31億，與季度加總有約 17% 差異，口徑未明，本報告以季度加總與年度數字為準。</li>
+<li><code>info.operatingCashflow</code> TTM：-2.07億。</li>
+<li>FCF / NI 比率：因淨利為負，比率無經濟意義（n/m），不達 &gt;0.9 健康門檻。營業現金流連續 3 年為負（2023-2025），盈餘品質不佳，應收帳款與存貨累積是主要吸金來源（2025 年營運資金變動 -4.40億，其中應收 -2.62億、存貨 -1.87億）。</li>
+</ul>
+<p><strong>資產負債表（2026 Q3 為最新，億 TWD）</strong></p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>2025 年底</th>
+<th>2026 Q3</th>
+<th>變化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>總資產</td>
+<td>63.94</td>
+<td>76.15</td>
+<td>+19%</td>
+</tr>
+<tr>
+<td>股東權益（Common Stock Equity）</td>
+<td>29.09</td>
+<td>28.66</td>
+<td>-1.5%</td>
+</tr>
+<tr>
+<td>總負債</td>
+<td>35.05</td>
+<td>47.64</td>
+<td>+36%</td>
+</tr>
+<tr>
+<td>總債務（Total Debt）</td>
+<td>21.36</td>
+<td>32.34</td>
+<td>+51%</td>
+</tr>
+<tr>
+<td>短期債務（Current Debt）</td>
+<td>11.09</td>
+<td>20.34</td>
+<td>+83%</td>
+</tr>
+<tr>
+<td>現金及約當現金</td>
+<td>5.94</td>
+<td>10.18</td>
+<td>+71%</td>
+</tr>
+<tr>
+<td>淨負債（Net Debt）</td>
+<td>13.52</td>
+<td>20.42</td>
+<td>+51%</td>
+</tr>
+<tr>
+<td>應收帳款</td>
+<td>13.79</td>
+<td>17.65</td>
+<td>+28%</td>
+</tr>
+<tr>
+<td>存貨</td>
+<td>7.38</td>
+<td>8.18</td>
+<td>+11%</td>
+</tr>
+<tr>
+<td>流動資產</td>
+<td>31.68</td>
+<td>41.54</td>
+<td>+31%</td>
+</tr>
+<tr>
+<td>流動負債</td>
+<td>23.83</td>
+<td>34.76</td>
+<td>+46%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>淨負債 / 股東權益（Net Debt / Equity）：2026 Q3 為 71.2%（2025 年底 46.5%）。</li>
+<li>總債務 / 股東權益（Debt / Equity）：2026 Q3 為 112.8%，與 <code>info.debtToEquity</code> 112.5 一致。</li>
+<li>流動比率（Current Ratio）：2026 Q3 1.20（2025 年底 1.33），<code>info.currentRatio</code> 1.195。速動比率（Quick Ratio）：<code>info.quickRatio</code> 0.85。</li>
+<li>短期債務佔總債務：63%。現金 / 短期債務：0.50x，短期償債壓力明顯。</li>
+<li>利息覆蓋：2025 年 EBIT -1.36億 / 利息費用 0.64億 ≈ -2.1x（負值，即 EBIT 不足以支付利息）。</li>
+<li>應收帳款 DSO（以季度營收估算）：2025 年底約 123 天，2026 Q3 約 135 天，持續拉長。應收帳款 YoY +46.8% 遠高於營收 YoY +16.7%，是本報告最重要的紅旗之一。</li>
+<li>股本：發行股數由 2024 年底 1.00億 股增至 2025 年底 1.17億 股（已發行），流通股數 1.14億 股（<code>balance_sheet</code> 與 <code>info.sharesOutstanding</code> 114,017,018 一致）。</li>
+<li>每股淨值（bookValue）25.14 TWD，市值 120.29億 TWD（105.5 × 114.02M 股），與 <code>info.marketCap</code> 12,028,794,880 TWD 一致。</li>
+<li>企業價值 EV：140.92億 TWD（<code>info.enterpriseValue</code>）。</li>
+</ul>
+<h2>Capital allocation &amp; insider signal</h2>
+<p><strong>資本配置</strong><br />
+- CapEx：2022 年 3.50億 → 2023 年 7.70億（擴廠高峰）→ 2024 年 4.21億 → 2025 年 3.32億。2026 年前三季合計約 3.34億（Q1 0.69、Q2 1.69、Q3 0.96）。CapEx / 折舊攤提：2025 年 3.32 / 2.45 = 1.36x，仍在擴充階段，但在 FCF 為負的情況下屬於借款支應。<br />
+- 股利：2021 年 0.68億、2022 年 1.28億、2023 年 1.44億、2024 年 0.29億，2025 年 yfinance 為 n/a（null）。<code>info.lastDividendValue</code> 0.29 TWD（除息日 2024-07-18），<code>trailingAnnualDividendRate</code> 為 0，近 12 個月無股利紀錄。股利覆蓋率：淨利為負、FCF 為負，股利不具備覆蓋性，2023-2024 年股利實際由借款與增資支應。<code>info.payoutRatio</code> 6.42 因 EPS 為負無參考價值。<br />
+- 庫藏股：2025 年買回 0.90億 TWD（庫藏股股數由 0.93M 股增至 3.19M 股），2026 前三季無買回。買回規模小、且公司同期處於 FCF 負值，屬於象徵性操作，非結構性回饋股東。<br />
+- 增資：2025 年現金增資（Issuance of Capital Stock）收到 6.49億 TWD，流通股數由 99.49M 增至 114.02M（+14.6%），已發行股數由 100.42M 增至 117.21M（+16.7%）。2025 年為主要稀釋事件。<br />
+- 借款：2025 年舉借 23.88億、償還 26.63億，淨還款 2.74億（Net Issuance Payments of Debt）。2026 前三季：舉借 18.52億（Q1 9.28、Q2 4.29、Q3 4.95）、償還 7.54億（Q1 3.56、Q2 1.97、Q3 2.01），淨舉借約 10.98億，2026 年債務擴張速度快。</p>
+<p><strong>內部人與持股結構</strong><br />
+- 內部人交易（insider，近 6 個月）：yfinance 回傳空陣列 <code>[]</code>，無資料。此「空」不等同「無交易」，台灣董監事持股申報（公開資訊觀測站）未被此工具覆蓋。淨買賣方向與金額：n/a。<br />
+- 內部人持股比例（<code>heldPercentInsiders</code>）：17.24%，屬高度集中。<br />
+- 法人持股（<code>heldPercentInstitutions</code>）：3.77%（8 家），流通股法人持股 4.55%，<code>inst_holders</code> 陣列為空。機構覆蓋極低。<br />
+- <code>info.companyOfficers</code> 中 <code>totalPay</code>、持股等僅有 2010 年 fiscalYear 欄位，資料過時，無法評估近期管理層激勵。<br />
+- 市值 120.29億 TWD，內部人交易金額無法量化，故無法計算「淨買賣佔市值比例」。</p>
+<h2>Valuation</h2>
+<p><strong>即時價格（yfinance 快取，TWD）</strong><br />
+- 最新價 105.5、前收 112.0、當日跌幅 -5.8%（-6.5 元）、當日區間 105.0-115.5。<br />
+- 52 週區間 48.7-371.0；52 週漲幅 +96.1%；距 52 週高點 -71.6%。<br />
+- 50 日均價 142.46（現價低於 50 日均 -25.9%），200 日均價 188.34（現價低於 200 日均 -44.0%）。<br />
+- 股票 Beta 1.14。</p>
+<p><strong>估值指標</strong></p>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>數值</th>
+<th>計算 / 來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trailing P/E</td>
+<td>n/a</td>
+<td>EPS TTM -1.32 為負，P/E 無意義</td>
+</tr>
+<tr>
+<td>Forward P/E</td>
+<td>26.5x</td>
+<td>105.5 / forwardEps 3.98（<code>info.forwardPE</code> 26.51）</td>
+</tr>
+<tr>
+<td>P/S（TTM）</td>
+<td>2.68x</td>
+<td><code>info.priceToSalesTrailing12Months</code> 2.68；市值 120.29 / TTM 營收 44.91</td>
+</tr>
+<tr>
+<td>P/B</td>
+<td>4.20x</td>
+<td><code>info.priceToBook</code> 4.20；105.5 / BVPS 25.14</td>
+</tr>
+<tr>
+<td>P/FCF</td>
+<td>n/a</td>
+<td>FCF 為負</td>
+</tr>
+<tr>
+<td>EV/EBITDA（季度加總 TTM）</td>
+<td>約 76.7x</td>
+<td>EV 140.92 / TTM EBITDA 1.84（四季加總 0.34+0.96+0.43+0.10）</td>
+</tr>
+<tr>
+<td>EV/EBITDA（yfinance info）</td>
+<td>733.9x</td>
+<td><code>info.enterpriseToEbitda</code>；但 <code>info.ebitda</code> 僅 19.2M TWD（0.19億），與季度加總 1.84億 不一致，本報告不採用</td>
+</tr>
+<tr>
+<td>EV/Revenue</td>
+<td>3.14x</td>
+<td><code>info.enterpriseToRevenue</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>隱含 forward 獲利：3.98 TWD × 114.02M 股 ≈ 4.54億 TWD，相較 TTM 淨損 -1.41億，代表分析師預期 12 個月內淨利需由負轉正並增加約 5.9億 TWD。yfinance 未提供分析師家數、目標價、來源或推估時點（<code>recommendationKey</code> 為 none），此預期的可信度無法驗證。</li>
+<li>同業中位數（估計，非資料來源，僅供參照）：台灣電子零組件 / 半導體測試介面類股 forward P/E 約 18-25x，P/S 約 1.5-3.0x，P/B 約 1.5-3.0x，EV/EBITDA 約 12-18x。本公司 P/B 4.2x 與 EV/EBITDA 約 77x 明顯高於估計同業中位數，P/S 位於區間內但以虧損計價。</li>
+<li>估值判讀：以 TTM 與 2025 年實際獲利計價，本公司在任何常規倍數下都處於高估或無法估值狀態；能支撐現價的唯一路徑是 forward EPS 3.98 TWD 的實現，而該數字未經驗證。</li>
+</ul>
+<h2>Key catalysts</h2>
+<ul>
+<li>下次財報日期：n/a（yfinance <code>earnings_dates</code> 僅回傳 2021-2022 年舊紀錄，無近期 EPS 實際與預估對照）。</li>
+<li>法規時程（非資料，僅作參照）：台灣上市櫃公司季報須於季後 45 天內公告，年報須於次年 3 月 31 日前公告。2026 Q4 與 2026 年報預計於 2027 年 3 月前揭露，是下一個重要財務檢視時點。</li>
+<li>最近一季（2026 Q3）已揭露：營收 11.90億 YoY +16.7%，毛利率 16.6%，淨損 -0.81億，為近五季中最差的淨利表現（2025 Q4 淨損 -0.38億，2025 Q3、2026 Q1 為正）。</li>
+<li>管理層指引（guidance）：yfinance 無資料。</li>
+<li>分部轉變：n/a。<code>longBusinessSummary</code> 提及儲能設備與光學軟硬體業務，但無營收佔比，無法評估是否為新成長動能。</li>
+<li>融資風險：2026 年以短債融資為主，短期債務佔總債務 63%，後續展期條件、利率與增資計畫是重要變數。</li>
+</ul>
+<h2>Metrics table</h2>
+<p>金額單位：億 TWD（除非另註）。</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Latest</th>
+<th>YoY</th>
+<th>Sector median (estimate)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>營收（TTM，億 TWD）</td>
+<td>44.91</td>
+<td>+16.7%（Q3 YoY）</td>
+<td>高成長電子零組件 10-20%</td>
+<td>偏弱，成長中但低於產業</td>
+</tr>
+<tr>
+<td>年營收 2025（億 TWD）</td>
+<td>36.99</td>
+<td>+19.1%</td>
+<td>—</td>
+<td>復甦中，3 年 CAGR 僅 4.1%</td>
+</tr>
+<tr>
+<td>毛利率（2026 Q3）</td>
+<td>16.6%</td>
+<td>-6.8 pp</td>
+<td>25-30%（估計）</td>
+<td>差，且低於產業</td>
+</tr>
+<tr>
+<td>營益率（TTM）</td>
+<td>-4.0%</td>
+<td>2025 年 -6.3%</td>
+<td>8-12%（估計）</td>
+<td>差，虧損</td>
+</tr>
+<tr>
+<td>淨利率（TTM）</td>
+<td>-3.1%</td>
+<td>2025 年 -5.0%</td>
+<td>5-8%（估計）</td>
+<td>差，虧損</td>
+</tr>
+<tr>
+<td>ROE（TTM）</td>
+<td>-5.3%</td>
+<td>—</td>
+<td>8-12%（估計）</td>
+<td>差</td>
+</tr>
+<tr>
+<td>ROIC（2025 估算）</td>
+<td>-2.3%</td>
+<td>—</td>
+<td>8-10%（估計）</td>
+<td>差</td>
+</tr>
+<tr>
+<td>FCF（2025，億 TWD）</td>
+<td>-6.95</td>
+<td>2024 為 -7.29</td>
+<td>正值</td>
+<td>差，連續 4 年負值</td>
+</tr>
+<tr>
+<td>FCF margin（2025）</td>
+<td>-18.8%</td>
+<td>—</td>
+<td>5-10%（估計）</td>
+<td>差</td>
+</tr>
+<tr>
+<td>FCF / NI</td>
+<td>n/m（NI 為負）</td>
+<td>—</td>
+<td>&gt;0.9</td>
+<td>不適用，盈餘品質不佳</td>
+</tr>
+<tr>
+<td>營業現金流 2025（億 TWD）</td>
+<td>-3.63</td>
+<td>2024 為 -3.08</td>
+<td>正值</td>
+<td>差</td>
+</tr>
+<tr>
+<td>總債務（2026 Q3，億 TWD）</td>
+<td>32.34</td>
+<td>+51%（vs 2025 年底）</td>
+<td>—</td>
+<td>紅旗，債務快速擴張</td>
+</tr>
+<tr>
+<td>淨負債（2026 Q3，億 TWD）</td>
+<td>20.42</td>
+<td>+51%</td>
+<td>—</td>
+<td>紅旗</td>
+</tr>
+<tr>
+<td>淨負債 / 股東權益</td>
+<td>71.2%</td>
+<td>2025 年底 46.5%</td>
+<td>40-60%（估計）</td>
+<td>偏高</td>
+</tr>
+<tr>
+<td>總債務 / 股東權益</td>
+<td>112.8%</td>
+<td>—</td>
+<td>50-80%（估計）</td>
+<td>偏高</td>
+</tr>
+<tr>
+<td>流動比率</td>
+<td>1.20</td>
+<td>2025 年底 1.33</td>
+<td>1.5-2.0（估計）</td>
+<td>偏弱，且下滑</td>
+</tr>
+<tr>
+<td>速動比率</td>
+<td>0.85</td>
+<td>—</td>
+<td>1.0（估計）</td>
+<td>偏弱</td>
+</tr>
+<tr>
+<td>現金 / 短期債務</td>
+<td>0.50x</td>
+<td>—</td>
+<td>&gt;1.0x</td>
+<td>紅旗</td>
+</tr>
+<tr>
+<td>利息覆蓋（2025 EBIT / 利息）</td>
+<td>-2.1x</td>
+<td>—</td>
+<td>&gt;3x</td>
+<td>差，EBIT 為負</td>
+</tr>
+<tr>
+<td>DSO（2026 Q3，天，估算）</td>
+<td>約 135</td>
+<td>2025 年底約 123</td>
+<td>60-90（估計）</td>
+<td>紅旗，應收惡化</td>
+</tr>
+<tr>
+<td>應收帳款 YoY</td>
+<td>+46.8%</td>
+<td>營收 +16.7%</td>
+<td>—</td>
+<td>紅旗</td>
+</tr>
+<tr>
+<td>CapEx（2025，億 TWD）</td>
+<td>3.32</td>
+<td>2024 為 4.21</td>
+<td>—</td>
+<td>擴張已放緩</td>
+</tr>
+<tr>
+<td>股利（近 12 個月，TWD/股）</td>
+<td>0</td>
+<td>2024 為 0.29</td>
+<td>殖利率 2-4%（估計）</td>
+<td>不具備股利覆蓋</td>
+</tr>
+<tr>
+<td>內部人持股</td>
+<td>17.24%</td>
+<td>—</td>
+<td>視產業</td>
+<td>集中度高，交易資料缺失</td>
+</tr>
+<tr>
+<td>法人持股</td>
+<td>3.77%</td>
+<td>—</td>
+<td>—</td>
+<td>機構覆蓋極低</td>
+</tr>
+<tr>
+<td>內部人 6 個月交易淨額</td>
+<td>n/a（空資料）</td>
+<td>—</td>
+<td>—</td>
+<td>無法判讀</td>
+</tr>
+<tr>
+<td>本益比 Trailing P/E</td>
+<td>n/a</td>
+<td>—</td>
+<td>18-25x（估計）</td>
+<td>虧損，無法估值</td>
+</tr>
+<tr>
+<td>本益比 Forward P/E</td>
+<td>26.5x</td>
+<td>—</td>
+<td>18-25x（估計）</td>
+<td>偏貴，且依賴未驗證預估</td>
+</tr>
+<tr>
+<td>P/S（TTM）</td>
+<td>2.68x</td>
+<td>—</td>
+<td>1.5-3.0x（估計）</td>
+<td>略偏高，以虧損計價</td>
+</tr>
+<tr>
+<td>P/B</td>
+<td>4.20x</td>
+<td>—</td>
+<td>1.5-3.0x（估計）</td>
+<td>偏貴</td>
+</tr>
+<tr>
+<td>EV/EBITDA（季度加總）</td>
+<td>約 76.7x</td>
+<td>—</td>
+<td>12-18x（估計）</td>
+<td>極度偏貴</td>
+</tr>
+<tr>
+<td>市值（億 TWD）</td>
+<td>120.29</td>
+<td>52 週股價 +96%</td>
+<td>—</td>
+<td>中小型</td>
+</tr>
+<tr>
+<td>股價 vs 50 日均</td>
+<td>-25.9%</td>
+<td>—</td>
+<td>—</td>
+<td>短期弱勢</td>
+</tr>
+<tr>
+<td>股價 vs 200 日均</td>
+<td>-44.0%</td>
+<td>—</td>
+<td>—</td>
+<td>中期弱勢</td>
+</tr>
+</tbody>
+</table>
+<h2>Red flags</h2>
+<ul>
+<li>獲利連續三年虧損（2023 至 2025 年），2026 前三季合計淨損約 -1.41億，最新季淨損 -0.81億，且毛利率由 2022 年 31.2% 降至 2026 Q3 的 16.6%。</li>
+<li>自由現金流連續 4 年為負（2022 年為唯一正值年度），營業現金流 2023-2025 年皆為負，盈餘品質不足以支撐營運。</li>
+<li>有息負債快速擴張：2026 Q3 總債務 32.34億（+51% vs 2025 年底），淨負債 20.42億；短期債務 20.34億 佔 63%，現金僅 10.18億，短債覆蓋率 0.50x。</li>
+<li>應收帳款 YoY +46.8% 遠高於營收 YoY +16.7%，DSO 由約 123 天拉長至約 135 天，有收款品質與壞帳風險。</li>
+<li>利息覆蓋為負（EBIT 為負），利息費用 2026 Q3 為 0.20億/季，財務槓桿已無法由營運支應。</li>
+<li>2025 年現金增資（6.49億）造成流通股數增加約 14.6%，且 2026 年持續依賴借款而非股權，後續增資稀釋風險未排除。</li>
+<li>股利為 0，前期股利（2023 年 1.44億）在 FCF 為負時屬於借款支應，股東回報不可持續。</li>
+<li>Forward P/E 26.5x 依賴 forward EPS 3.98 TWD 的大幅轉正（需 12 個月內淨利增加約 5.9億），且無分析師家數、來源或指引，可信度無法驗證。</li>
+<li>估值指標極端：EV/EBITDA 約 77x（季度加總）、P/B 4.2x，與 TTM 虧損基本面明顯不符。</li>
+<li>資料缺口與不一致：(1) <code>info.ebitda</code> 19.2M 與季度加總 1.84億 差 10 倍；(2) <code>info.freeCashflow</code> -7.31億 與季度加總 -6.25億 不一致；(3) 內部人交易與法人明細為空陣列；(4) 近期 earnings_dates 缺失，無下次財報日；(5) <code>info.companyOfficers</code> 僅 2010 年資料；(6) fast_info 來自快取，多數欄位為 null（50/200 日均、成交量來源與部分市值由 info 補充）。</li>
+<li>股價當日 -5.8%，現價較 50 日均低 26%、200 日均低 44%，技術與基本面同向偏弱（本報告不提供交易建議，僅陳述基本面事實）。</li>
+</ul>
+<p>FUNDAMENTALS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">技術面 (Market / Technical)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Technical — 6217.TWO as of 2026-12-06</h1>
+<blockquote>
+<p>資料基準：最新收盤為 2026-12-04（ta snapshot <code>as_of</code>）。yf 即時來源未連通，fast_info 為 cnyes 快取（cached 2026-12-06），其 last_price 105.5 與 ta 收盤一致。MA50/MA200、52w 高低點以 ta snapshot 為準。</p>
+</blockquote>
+<h2>Snapshot</h2>
+<p>Price $105.50, MA20 $106.45, MA50 $142.64, MA200 $185.66, RSI14=44.51, MACD hist=+3.42</p>
+<h2>Trend</h2>
+<p>趨勢仍為下降結構，但短線已出現止跌與反彈。價格位於 MA20（$106.45）附近（-0.9%），但遠低於 MA50（-26.0%）與 MA200（-43.2%）。MA50 目前低於 MA200，均線結構屬空頭排列（death cross 已成立，發生日期本資料未提供）。自 2026-10-15 高點 $224.50 起，反彈高點持續下移，距 52w 高點 $371.00 為 -71.6%。</p>
+<p>短線結構：自 2026-11-23 低點 $77.50 後出現連續較高低點（11-25 低點 $87.70、11-27 $90.50、11-30 $94.80、12-01 $102.50），12-02 回測至 $101.00 後於 12-04 守在 $105.00 上方。這屬於由超跌區的反彈，強度尚待確認：12-02 以 6.54M 股放量衝高至 $116.00 後收在 $102.00，12-03 反彈至 $112.00，12-04 再次於 $115.50 附近受壓回落至 $105.50。趨勢強度評估為弱，反彈仍在空頭均線之下。</p>
+<h2>Momentum</h2>
+<p>MACD 線 -10.97 仍位於零軸下方，但高於 signal（-14.39），MACD 柱狀體由 11-27 的 -0.72 轉為 11-30 起連續為正（+0.39、+1.85、+2.32、+3.27、+3.42），呈擴張態勢。動能由空翻多的初期訊號出現，但尚未脫離零軸下方的弱勢區。</p>
+<p>RSI14 = 44.51，位於中性區間偏弱，較 12-03 的 47.49 小幅回落；前段 11-06 RSI14 曾降至約 26.8（曾進入超賣區），12-01 曾升至 45.51、12-03 升至 47.49，未突破 50。</p>
+<p>多期間報酬（ta snapshot）：<br />
+- 1 個月：-10.6%<br />
+- 3 個月：-46.0%<br />
+- 6 個月：-63.9%<br />
+- 12 個月：+116.4%（12 個月前股價基期約 $48.8，為推算值；12 個月報酬為正是因為低點基期遠低於現價，與近 6 個月大幅下跌並不矛盾）</p>
+<h2>Key levels</h2>
+<ul>
+<li>壓力：</li>
+<li>$112.00（2026-12-03 收盤高點）</li>
+<li>$116.00（2026-12-02 盤中高點，12-02 放量反轉之高點）</li>
+<li>$141.00（2026-08-25 低點，已跌破，轉為上方壓力）</li>
+<li>$156.00（2026-09-15 低點，已跌破，轉為上方壓力）</li>
+<li>$210.50（2026-09-03 局部高點）</li>
+<li>$224.50（2026-10-15 局部高點）</li>
+<li>支撐：</li>
+<li>$106.45（MA20，動態支撐，與現價幾乎重疊）</li>
+<li>$101.00–$102.50（2026-12-01 至 12-02 回測低點區，近期較高低點帶）</li>
+<li>$93.60（2026-07-31 局部低點）</li>
+<li>$85.90–$87.70（2026-11-20 收盤低點 / 2026-11-25 盤中低點）</li>
+<li>$77.50（2026-11-23 盤中低點，60 根 K 線最低點）</li>
+<li>Stop-loss suggestion (logical, not advice): below $77.50 (2026-11-23 swing low, 近期最後一個有效支撐；若以較近的結構計，$93.60 為第一道失守觀察位)</li>
+</ul>
+<h2>Volatility profile</h2>
+<p>ATR-implied daily move ~$11.14（約為現價 10.6%），annualized vol 122.1%（vol_20d_annualized = 1.2207）。以年化波動換算日標準差約 7.7%（約 $8.1，為推算值）。波動極高，部位規模宜以 ATR 或年化波動反推較小的倉位，單次停損距離若取 77.50 約為現價 -27%，意味單位風險金額需相應縮減。近 20 日內單日振幅最大達約 $30（11-23 至 11-24 區間），屬事件型或籌碼型大幅震盪。</p>
+<h2>Setup</h2>
+<p>中性偏空（short-term rebound inside a longer-term downtrend）。</p>
+<p>型態描述：<br />
+- 大結構：自 10 月高點 $224.50 起為 lower highs 下跌趨勢，MA50 &lt; MA200，跌破 $141 與 $156 兩道支撐後未收復。<br />
+- 小結構：11-23 低點後形成連續 higher lows，MACD 柱翻正，屬於超跌反彈的初期訊號。<br />
+- 關鍵分歧：12-02 放量高點 $116 被拒，12-04 再度回落至 $105.50，反彈在 $112–$116 區間受阻。</p>
+<p>後續條件觀察：<br />
+- 轉為偏多的條件：收盤站穩 MA20（$106.45）與 $112 上方，並有效突破 $116；MA50（$142.64）為下一個長線目標位。<br />
+- 轉為偏空的條件：跌破 $101.00（12-02 低點區），MACD 柱狀體重新轉負；若跌回 $93.60 下方，超跌反彈結構失效。</p>
+<h2>Volume confirmation</h2>
+<p>最新成交量 4.34M，較前 10 日均量（3.27M，不含最新一日）放大約 1.33 倍，顯示 12-04 有一定參與，但上漲日（12-01、12-03）量能多數低於 12-02 的 6.54M，反彈的量能配合度仍待觀察。</p>
+<h2>Indicators table</h2>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Value</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>$105.50</td>
+<td>收盤（2026-12-04）</td>
+</tr>
+<tr>
+<td>MA20</td>
+<td>$106.45</td>
+<td>價格位於 MA20 附近（-0.9%），中性</td>
+</tr>
+<tr>
+<td>MA50</td>
+<td>$142.64</td>
+<td>價格低於 MA50（-26.0%），中期偏弱</td>
+</tr>
+<tr>
+<td>MA200</td>
+<td>$185.66</td>
+<td>價格低於 MA200（-43.2%），長期空頭；MA50 &lt; MA200</td>
+</tr>
+<tr>
+<td>MACD</td>
+<td>-10.97</td>
+<td>位於零軸下方，弱勢</td>
+</tr>
+<tr>
+<td>MACD signal</td>
+<td>-14.39</td>
+<td>MACD 高於 signal，短線金叉狀態</td>
+</tr>
+<tr>
+<td>MACD hist</td>
+<td>+3.42</td>
+<td>連續擴張為正，動能由空翻多</td>
+</tr>
+<tr>
+<td>RSI14</td>
+<td>44.51</td>
+<td>中性偏弱，未達超賣（&lt;30）亦未達超買（&gt;70）</td>
+</tr>
+<tr>
+<td>BB %B</td>
+<td>0.48</td>
+<td>位於中軌（$106.45）與上軌（$135.19）之間，中性</td>
+</tr>
+<tr>
+<td>BB width</td>
+<td>上軌 $135.19 / 下軌 $77.70</td>
+<td>通道寬，波動大</td>
+</tr>
+<tr>
+<td>ATR14</td>
+<td>$11.14</td>
+<td>約為現價 10.6%，波動極高</td>
+</tr>
+<tr>
+<td>20d annualized vol</td>
+<td>122.1%</td>
+<td>極高波動</td>
+</tr>
+<tr>
+<td>1M return</td>
+<td>-10.6%</td>
+<td>下跌</td>
+</tr>
+<tr>
+<td>3M return</td>
+<td>-46.0%</td>
+<td>大幅下跌</td>
+</tr>
+<tr>
+<td>6M return</td>
+<td>-63.9%</td>
+<td>大幅下跌</td>
+</tr>
+<tr>
+<td>12M return</td>
+<td>+116.4%</td>
+<td>長期基期低，年度報酬為正</td>
+</tr>
+<tr>
+<td>% from 52w high</td>
+<td>-71.6%（高點 $371.00）</td>
+<td>遠離 52w 高點</td>
+</tr>
+<tr>
+<td>% from 52w low</td>
+<td>+131.6%（低點 $45.55）</td>
+<td>自 52w 低點已大幅反彈</td>
+</tr>
+<tr>
+<td>Volume vs 10d avg</td>
+<td>1.33x</td>
+<td>略放大，量能配合待確認</td>
+</tr>
+<tr>
+<td>Golden / death cross</td>
+<td>MA50 &lt; MA200</td>
+<td>死亡交叉格局，MA20 與 MA50 之間距離仍大</td>
+</tr>
+</tbody>
+</table>
+<p>資料限制：ta snapshot 與 series 均為 2026-12-04 收盤。MA50 與 MA200 皆非 null，無資料不足情形。52w 高點的發生日期與 <code>ta levels</code> 1y 視窗不同，本報告未標示其日期。</p>
+<p>MARKET REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">新聞 (News)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>News — 6217.TWO (中探針 / C.C.P. Contact Probes) as of 2026-12-06</h1>
+<blockquote>
+<p>資料狀態: yfinance news 端點本次回傳 403 (proxy CONNECT tunnel 被拒), 無法取得 yfinance 新聞清單; 改以 WebSearch 補充。yfinance info 正常 (cached 2026-12-06T02:48 UTC)。最新報價時間戳換算為 2026-12-04 13:30 台北時間 (收盤), 12/5-12/6 為週末無交易。金額單位: TWD 以 億 表示。</p>
+</blockquote>
+<h2>Top company-specific headlines (last 14d)</h2>
+<ul>
+<li>2026-11-13 — 董事會通過 115 年第三季合併財務報告 (MoneyDJ 公告列表 TW.6217). Impact: neutral. 例行財報程序, 本次搜尋未取得 Q3 營收與獲利數字, 需以公開資訊觀測站原文確認。</li>
+<li>2026-11-13 — 重要子公司東莞中探探針相關事項、資金貸與及背書保證辦法修訂公告 (MoneyDJ 公告列表 TW.6217). Impact: neutral. 例行內控公告, 無明顯財務衝擊訊號。</li>
+<li>2026-11-06 — 115 年 10 月營業收入 2.8 億 TWD, 年減 11.03% (nStock 快訊標題, 僅見標題無內文). Impact: bearish. 單月營收衰退, 與 1-7 月合併營收 26.9 億 TWD 年增 36% 形成反差, 動能轉弱。</li>
+<li>2026-12-04 — 收盤 105.5 TWD, 單日 -5.8% (Yahoo quote, prev close 112.0). Impact: bearish. 價格面仍在下殺區間, 但屬價格動作, 僅作背景, 不計入新聞淨值。</li>
+</ul>
+<p>Background (14d 外, 僅供參考):<br />
+- 2026-09-03 — 中國時報引述總經理說法: MEMS 探針及清針紙已通過客戶認證, 預計 2027 年中放量; 獨立科技媒體口徑較保守, 認為仍依進度推進 (wantrich.chinatimes.com 20260903900254; technews.tw 2026/09/03). Impact: bullish (中期), 但認證狀態各家說法不一, 需求證。<br />
+- 2026 年上半年 EPS -0.19 TWD, 主因子公司馬鞍山冠德電子 (鋁鎂合金機構件廠) 虧損 (股東會報導, 日期不明)。Impact: bearish, 獲利仍受子公司拖累。<br />
+- 2026-07-30 — 單日 -9.78% 至 101.5 TWD, 原因未見公告 (WebSearch 聚合)。Impact: bearish (價格面)。</p>
+<h2>Sector macro</h2>
+<ul>
+<li>2026-12-02 — Focus Taiwan 報導: 永豐金經濟學家預期中央銀行 12 月升息 12.5bp, 明年 3 月再升 (Focus Taiwan 202612020014). 9 月央行決議非全票, 有兩位理事主張升息 (Taipei Times 2026/09/22 社論). Impact on 半導體測試 / 小型成長股: 升息預期偏空, 提高高本益比標的折現率; 新台幣升值亦影響出口認列。屬單一分析師觀點, 非官方決議。</li>
+<li>2026-11-26 — 台灣副院長表示美方尚未公布半導體 Section 232 關稅稅率; 台灣談判配額內免稅、超額不超過 15% 非疊加稅率 (Taipei Times 2026/11/27). 第一階段 2026-01-14 已對部分先進 IC 課 25% 從價稅 (White House fact sheet 2026/01). Impact on sector: 中性偏空, 不確定性未解除; 測試介面主要客戶多為封測與晶圓廠, 直接關稅影響有限但下游資本支出節奏受牽動。</li>
+<li>AI 測試需求: 2026 年 5-6 月台股多次創高, 測試與封裝族群因 AI 題材受資金追捧 (Taipei Times 2026/06/23, Focus Taiwan 202606220015)。Impact: bullish 族群 beta, 但資料止於 2026 Q3, 12 月資金面未確認。</li>
+</ul>
+<h2>Peer signals</h2>
+<ul>
+<li>6223 旺矽 — 2026-12-01 開盤鎖漲停 4,750 TWD。Q3 營收 59.04 億 TWD, 連續七季創高 (udn 2026-12-01; technews 2026/12/01). 同業強勢, AI 探針卡需求強。</li>
+<li>6510 中華精測 — 2026-12-01 大漲 260 元至 2,865 TWD。Q3 合併營收 19.05 億 TWD, 年增 53%, 季增 16% (udn 2026-12-01). 同業營收動能強。</li>
+<li>6515 穎崴 — 2026-12-01 早盤漲逾 5% 至約 3,810 TWD。Q3 營收 45.56 億 TWD, 年增 152.6%, 季增 29.3% (technews 2026/12/01). 同業營收動能最強, 但股價較 2 月高點 (約 5,000 TWD) 已回落, 原因未確認。</li>
+<li>解讀: 探針卡三雄與中華精測同日創高、營收持續成長, 6217 卻相對脫節 (Yahoo 52 週區間 48.7-371 TWD, 現價 105.5 TWD, 距 52 週高點約 -72%)。脫節指向 6217 自身基本面 (虧損、單月營收衰退、子公司拖累) 而非族群面。注意: 52 週高點數據於不同來源不一致, 未獨立驗證。</li>
+</ul>
+<h2>Forward calendar (next 14d)</h2>
+<ul>
+<li>2026-12-08 ~ 12-09 — FOMC 會議 (Fed 行事曆, 2026-11-18 更新; 12-09 聲明與記者會)。Expected impact: 美元與科技股風險偏好波動, 間接影響台股外資流向。</li>
+<li>2026-12-10 (前後) — 台股上市櫃公司 11 月營收申報截止 (6217 11 月營收)。Expected impact: 高。若延續 10 月 -11% 年減, 將強化基本面轉弱敘事; 回升則為重要反轉訊號。</li>
+<li>2026-12-10 (前後, 慣例時程, 未驗證) — TSMC 11 月營收公布, 作為 AI 供應鏈景氣代理指標。Expected impact: 中性至正面, 視數字而定。</li>
+<li>2026-12 中 (日期未確認, 過往多在第三個週四前後, 2025 年為 12/18) — 中央銀行理監事會議。Expected impact: 高。單一分析師預期可能升息 (非官方), 若實際升息則偏空成長股估值, 新台幣走勢亦需留意。</li>
+<li>日期未定 — 美方半導體 Section 232 第二階段關稅公告。Expected impact: 中性偏空, 不確定性風險。</li>
+<li>無已排定的 6217 財報事件 (Q3 財報已於 11/13 董事會通過, 全年財報預計 2027 年 3 月前公告)。</li>
+</ul>
+<h2>Net read</h2>
+<p>近 14 天 6217 的公司層面新聞以偏空為主, 缺乏實質利多公告。10 月單月營收年減 11.03% 是最重要的基本面負面訊號, 加上 2026 年上半年每股虧損 0.19 TWD 與子公司拖累, 獲利改善尚未兌現。Yahoo info 顯示 TTM EPS -1.32 TWD、TTM 淨利約 -1.41 億 TWD (TTM 營收約 44.9 億 TWD, 市值約 120.3 億 TWD, 企業價值約 140.9 億 TWD; 以 105.5 TWD × 1.14 億股核算市值與 info 一致), forward EPS 3.98 TWD 反映市場對 2027 年轉盈的預期, 但此預期缺乏可驗證的近期催化劑。正面因素包括 MEMS 探針認證 (說法待證) 與 AI 測試族群的整體景氣, 同業 6223/6510/6515 於 12/1 同步創高、營收強勁。宏觀面, 央行可能升息與半導體關稅未決兩項風險偏空。綜合判斷: 新聞淨傾向 偏空 (bearish), 強度中等偏強; 族群面為中性偏多, 但 6217 相對脫節, 不宜以族群順風推論個股轉強。12/10 的 11 月營收與 12 月中的央行會議是近期最關鍵的兩個觀察點。本報告不含交易建議。</p>
+<h2>Sources</h2>
+<ul>
+<li>yfinance info (pipeline/tools/yf 6217.TWO info, cached 2026-12-06T02:48 UTC)</li>
+<li>MoneyDJ 6217 公告列表: https://www.moneydj.com/kmdj/common/listnewarticles.aspx?a=TW.6217&amp;svc=NW</li>
+<li>nStock 快訊 (10 月營收): https://www.nstock.tw/news/article_m?id=558261</li>
+<li>中國時報 (MEMS 認證, 2026-09-03): https://wantrich.chinatimes.com/news/20260903900254-420101</li>
+<li>TechNews clean sheet MEMS (2026-09-03): https://technews.tw/2026/09/03/clean-sheet-mems/</li>
+<li>udn 旺矽/精測/穎崴 (2026-12-01): https://money.udn.com/money/story/5607/9912277</li>
+<li>TechNews probe card makers record highs (2026-12-01): https://finance.technews.tw/2026/12/01/top-three-probe-card-makers-hit-record-highs-aggressively-expand-production</li>
+<li>Focus Taiwan 央行升息預期 (2026-12-02): https://focustaiwan.tw/business/202612020014</li>
+<li>Taipei Times 央行 9 月決議 (2026-09-22): https://www.taipeitimes.com/News/editorials/archives/2026/09/22/2003864656</li>
+<li>Taipei Times 半導體關稅 (2026-11-27): https://taipeitimes.com/News/taiwan/archives/2026/11/27/2003868482</li>
+<li>White House fact sheet, advanced chips Section 232 (2026-01): https://www.whitehouse.gov/fact-sheets/2026/01/fact-sheet-president-donald-j-trump-takes-action-on-certain-advanced-computing-chips-to-protect-americas-economic-and-national-security</li>
+<li>Federal Reserve FOMC calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm</li>
+</ul>
+<h2>資料缺口</h2>
+<ul>
+<li>yfinance news 端點 403, 無法取得 yfinance 新聞清單; 公司層面新聞僅靠 WebSearch, 14d 內未找到 6217 的實質利多或利空重大訊息 (如法說、重大合約、董事變動)。</li>
+<li>Q3 2026 單季營收與獲利數字未取得, 需以公開資訊觀測站補齊。</li>
+<li>52 週高點 371 TWD 與多個來源的歷史價格不一致, 未經獨立驗證。</li>
+<li>央行 12 月會議正式日期與 TSMC 11 月營收公布日未經官方來源確認。</li>
+</ul>
+<p>NEWS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">情緒 (Sentiment)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Sentiment — 6217.TWO as of 2026-12-06</h1>
+<p>注意: 本報告因資料源大量失效，證據極薄，結論僅供參考。</p>
+<h2>資料源狀態</h2>
+<table>
+<thead>
+<tr>
+<th>來源</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>yf recommendations</td>
+<td>失敗，回傳空陣列（Yahoo cookie/crumb 取得失敗，重試仍同）</td>
+</tr>
+<tr>
+<td>yf rec_summary</td>
+<td>失敗，回傳空陣列</td>
+</tr>
+<tr>
+<td>yf insider</td>
+<td>失敗，回傳空陣列</td>
+</tr>
+<tr>
+<td>yf major_holders</td>
+<td>成功</td>
+</tr>
+<tr>
+<td>Reddit r/wallstreetbets</td>
+<td>失敗（WebFetch 無法連線 reddit.com）</td>
+</tr>
+<tr>
+<td>Reddit r/stocks</td>
+<td>失敗（同上）</td>
+</tr>
+<tr>
+<td>StockTwits</td>
+<td>失敗（api.stocktwits.com DNS 無法解析，session 網路白名單未允許該網域）</td>
+</tr>
+<tr>
+<td>WebSearch（英文 ticker）</td>
+<td>無相關結果，搜到的是 JP:6217 TSUDAKOMA 與其他 .TWO 代號</td>
+</tr>
+<tr>
+<td>WebSearch（中文 中探針 目標價 法說會）</td>
+<td>無 6217 相關結果，僅有 6965、3078 等不同公司</td>
+</tr>
+</tbody>
+</table>
+<p>依規則不推論缺失資料。</p>
+<h2>Analyst consensus</h2>
+<p>無可用數據：rec_summary 與 recommendations 均為空，無法給出 buy/hold/sell 分布、評等變動或目標價變化。WebSearch 唯一對應 6217 的結果是日本 JP:6217（TSUDAKOMA）的 6 hold 評等（¥367 目標價，最後一次 reiterate 為 2025-10-11）。該資料屬於不同上市地、不同公司，不可套用於 6217.TWO。</p>
+<h2>Retail social</h2>
+<ul>
+<li>Reddit: 無法取得（wallstreetbets 與 stocks 兩個 subreddit 皆被阻擋），無法判定討論量與多空傾向。</li>
+<li>StockTwits / X: StockTwits 無法連線；X 類搜尋無 6217 相關結果。</li>
+<li>討論量: 無法評估（缺資料，非「低」的證據）。</li>
+<li>主題: 無可辨識主題。</li>
+</ul>
+<h2>Insider activity</h2>
+<p>Net 6mo: 無資料（yf insider 回傳空，無法確認 $ 買賣金額與申報人身分）。<br />
+Notable: 無。</p>
+<h2>Ownership shifts（yf major_holders，已成功取得）</h2>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>數值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>內部人持股比例（insidersPercentHeld）</td>
+<td>17.24%</td>
+</tr>
+<tr>
+<td>機構持股比例（institutionsPercentHeld）</td>
+<td>3.77%</td>
+</tr>
+<tr>
+<td>機構流通股持股比例（institutionsFloatPercentHeld）</td>
+<td>4.55%</td>
+</tr>
+<tr>
+<td>機構數量（institutionsCount）</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>解讀: 內部人持股集中度高（約 17%），機構持股比例低且僅 8 家機構。這代表股東結構偏向內部人與散戶，機構參與度有限。此為單一時點快照，缺乏時間序列，無法判定機構持股趨勢是增加或減少。</p>
+<h2>Net sentiment score</h2>
+<p>Composite: <strong>neutral（信心：低）</strong>。原因是 analyst、retail、insider 三個主要訊號皆無資料，僅有靜態持股結構，不足以判定多空傾向。<br />
+Divergence flag: <strong>無法判定</strong>（需要 analyst 與 retail 兩端的傾向才能比較）。</p>
+<h2>待補項目 / 建議</h2>
+<ol>
+<li>允許 api.stocktwits.com 網域，或在 session 網路設定中開放，以補 StockTwits。</li>
+<li>Yahoo cookie/crumb 取得失敗的問題需要在 yf 工具層修正，才能取得 rec_summary 與 insider。</li>
+<li>確認 6217.TWO 的正式公司全名，以便改用中文關鍵字搜尋法說會與券商目標價。</li>
+<li>目前不建議以本報告的情緒面作為決策依據。</li>
+</ol>
+<p>SENTIMENT REPORT COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 2 — Bull vs Bear 辯論</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-green-700 mb-2">🐂 多方 (Bull)</h4>
+          <div class="agent-prose text-sm bg-green-50 p-3 rounded border border-green-200"><em>n/a</em></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">🐻 空方 (Bear)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><em>n/a</em></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 4 — 風險辯論 (Risk debate)</summary>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">⚡ 進攻 (Aggressive)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><em>n/a</em></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-blue-700 mb-2">🛡️ 保守 (Conservative)</h4>
+          <div class="agent-prose text-sm bg-blue-50 p-3 rounded border border-blue-200"><em>n/a</em></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">⚖️ 中立 (Neutral)</h4>
+          <div class="agent-prose text-sm bg-slate-100 p-3 rounded border border-slate-300"><em>n/a</em></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <script>
+    (function() {
+      var d = {};
+      if (!d.dates) return;
+      var traces = [
+        {x: d.dates, y: d.close, name: 'Close',  line: {color: '#1f2937', width: 2}},
+        {x: d.dates, y: d.ma20,  name: 'MA20',   line: {color: '#0ea5e9', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma50,  name: 'MA50',   line: {color: '#f59e0b', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma200, name: 'MA200',  line: {color: '#ef4444', width: 1, dash: 'dash'}}
+      ];
+      var layout = {
+        margin: {l: 50, r: 20, t: 10, b: 40},
+        legend: {orientation: 'h', y: -0.15},
+        xaxis: {showgrid: false},
+        yaxis: {title: '價格 ($)'}
+      };
+      Plotly.newPlot('chart-6217_TWO', traces, layout, {displayModeBar: false, responsive: true});
+    })();
+  </script>
+
+</section>
+
+
+</main>
+
+<footer class="bg-slate-200 text-slate-600 text-xs p-4 text-center">
+  多 agent 交易研究 — 純研究 / 教學用途, 非投資建議。
+</footer>
+
+</body>
+</html>
