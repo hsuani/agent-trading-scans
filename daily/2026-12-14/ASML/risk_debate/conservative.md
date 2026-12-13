@@ -1,6 +1,6 @@
 # Conservative risk view — ASML
 
-## Where trader is too agg進(too aggressive)
+## Where trader is too aggressive
 
 - 整體而言 sizing（0.5% NAV、待確認才進場）已偏保守，這點值得肯定。但仍有三處過於樂觀：
   - Entry 區間 $1342–$1360 偏寬，若追到上緣 $1360，R:R 掉到 1.1–1.5，已低於門檻，提案本身也承認卻仍留在同一張 trade_proposal 裡，執行時容易被「已觸發」情緒推著追高。
