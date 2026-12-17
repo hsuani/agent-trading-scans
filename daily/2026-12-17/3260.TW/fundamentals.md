@@ -1,69 +1,75 @@
-# Fundamentals — 3260.TW 威剛 (ADATA Technology) as of 2026-12-17
+# Fundamentals — 3260.TW (威剛 ADATA) as of 2026-12-17
+
+**狀態：DATA_UNAVAILABLE**
 
 ## Executive summary
-本次無法判定 3260.TW 的財務健康度與估值吸引力。yfinance 的 info、財報（年度與季度）、資產負債表、現金流量表、內部人交易、股東結構與財報日期端點全部回傳空值或連線被 proxy 以 HTTP 403 拒絕；repo 內的 yf 快取與前一份（2026-12-11）基本面報告亦為空資料，無法替代。目前僅能取得價格資料：2026-12-16 收盤 290.5 TWD，前收 264.5 TWD，單日上漲約 +9.8%，當日區間 257.0–290.5 TWD，來源為 cnyes 快取。本報告不對公司基本面做任何結論，待資料端點恢復後需重跑。
+本次重掃（RE-SCAN）仍無法取得 3260.TW 的財務基本面資料。Yahoo Finance 相關端點（info、financials、balance_sheet、cashflow、insider、major_holders、inst_holders、rec_summary 等）全數遭 agent proxy 以 HTTP 403 阻擋，快取檔 `prices/yf/3260.TW.json` 內所有財報、內部人、持股與分析師欄位皆為空陣列或 null。因此無法判斷財務健康度與估值是否具吸引力，本報告不產生任何數字推估。僅能提供價格面背景（收盤 313.0 TWD），供下游參考。
 
 ## Revenue & profitability
-- 營收、毛利、營業利益、淨利、ROE、ROIC：n/a（financials / quarterly_fin 回傳空陣列）。
-- 3–5 年 CAGR、YoY 趨勢、產品或地區別營收組合：n/a。info.longBusinessSummary 未取得，無法確認業務組成（memory module / 儲存產品比重無從驗證）。
-- 無法驗證的項目不做推論。
+- 營收、毛利、營業利益、淨利、ROE、ROIC 均無資料（financials / quarterly_fin 回傳空陣列）。
+- 無法計算 3-5 年 CAGR、YoY 趨勢、毛利率/營益率/淨利率走勢。
+- 產業段落（segment mix）需要 info.longBusinessSummary，但 info 端點同樣失效，無法取得。
 
 ## Cashflow & balance sheet
-- 經營現金流、資本支出、FCF、FCF margin、FCF / NI：n/a（cashflow / quarterly_cf 回傳空陣列）。
-- 淨負債、現金部位、流動比率、負債權益比：n/a（balance_sheet / quarterly_bs 回傳空陣列）。
-- 無季度或年度財報，無法做 Q-on-Q 或 Y-on-Y 比較。
+- cashflow / quarterly_cf 回傳空陣列，FCF、FCF/NI 無法計算。
+- balance_sheet / quarterly_bs 回傳空陣列，淨負債、流動比率、負債權益比、現金部位均無法計算。
+- 注意：實際數字需以台灣財報（公開資訊觀測站）取得，但本工具鏈不允許直接抓取財經頁面，故不採用。
 
 ## Capital allocation & insider signal
-- 資本支出趨勢、庫藏股、股利與配息覆蓋率：n/a。
-- 內部人交易（近 6 個月）：insider 端點回傳空陣列，無法判定淨買或淨賣，也無法計算相對市值的規模。空資料不代表沒有交易。
-- 大股東與機構持股：major_holders 回傳 CONNECT tunnel 403 錯誤，inst_holders 回傳空陣列，n/a。
+- insider 回傳空陣列（最近 6 個月內部人交易無資料），無法判斷淨買賣方向與規模。
+- major_holders、inst_holders 回傳空陣列，無股權集中度與法人持股資料。
+- 資本支出、買回、股利覆蓋率均無資料。
 
 ## Valuation
-- 市值、流通股數（shares）：null，無法計算市值。
-- Trailing / Forward P/E、EV/EBITDA、P/FCF、P/S：n/a，無法與產業中位數比較。
-- 50 日 / 200 日均線：fast_info 回傳 null，無法判斷股價相對均線位置。
-- 52 週高低點：NaN，無法判斷股價在年度區間的位置。
-- 本地價格資料（cnyes 快取，與 repo prices/3260.TW.csv 一致）：
-  - 2026-12-15 收盤 264.5 TWD
-  - 2026-12-16 收盤 290.5 TWD（+9.8%），當日最高 290.5、最低 257.0，成交量 20,416 股（單位依 csv 原值）。
-  - 單日量價明顯放大（前一交易日量 4,848），成因需以新聞或公告確認，本基本面報告無法解釋。
+- info 端點無 P/E、forward P/E、市值、EV/EBITDA、P/FCF、P/S 資料，全部列為 n/a。
+- 價格面（非基本面）：fast_info（cnyes feed）顯示 last_price 313.0 TWD，previous_close 290.5 TWD，day_high 315.0，day_low 295.5。本地價格 CSV（`prices/3260.TW.csv`，2026-12-17 收盤 313，當日量 20152）顯示當日 +7.7%（相對 290.5）。
+- 近 5 個交易日收盤（CSV）：12-11 256.5、12-14 250.5、12-15 264.5、12-16 290.5、12-17 313。
+- 估值相對 tw_memory 同業中位數無法比較（缺基本面，無法估算）。
 
 ## Key catalysts
-- 下次財報日與 EPS surprise 歷史：earnings_dates 回傳空陣列，n/a。
-- 近期法說、財測指引、營收月報：無資料，n/a。
-- 股價層面：2026-12-10 至 12-16 間價格由 276.0 跌至 250.5（12-14），再反彈至 290.5（12-16），12-16 單日放量上漲為最近的價格事件。
-- 資料時點：本報告以 2026-12-17 為 as-of，但最新可得價格僅到 2026-12-16（快取 cached_at 2026-12-16 17:01 UTC）。2026-12-17 之後的資料視為未知，不納入本報告。
+- earnings_dates 回傳失敗（ConnectionError / 403），下次財報日期與歷史 EPS surprise 無資料，標示 n/a。
+- 分析師評等（rec_summary / recommendations）無資料。
+- 近兩日價格動能（12-16 自 264.5 上漲至 290.5，約 +9.8%；12-17 再漲 +7.7%）屬技術面範疇，本報告不做判斷，請參考 `technical` 相關報告。
+- 產業面催化劑（DRAM / NAND 報價、記憶體週期）不在本報告範圍內，請參考同日 `news.md` 與 `market.md`。
+
+## 資料取得紀錄
+- 執行 `pipeline/tools/yf 3260.TW <kind>`，13 個端點重試一次（yf.py 無 `fresh` 旗標，live 失敗時自動退回快取）。
+- live 呼叫結果：fast_info 回傳快取（source: cache, cached_at 2026-12-17T12:49:02+00:00）；其餘端點多數回傳 ConnectionError（curl 7，CONNECT tunnel failed, response 403），proxy 訊息指出 query2.finance.yahoo.com、guce.yahoo.com、fc.yahoo.com、finance.yahoo.com 被此 session 網路設定禁止。
+- 快取 `prices/yf/3260.TW.json`（refreshed 2026-12-17T12:50:08+00:00）：所有財務與股權欄位為空，`_misses` 為空陣列，info 僅含 trailingPegRatio: null。
+- 未使用任何 WebFetch 或繞過 proxy 的手段。
+- 資料時效：本報告 as-of 2026-12-17，無超出日期的資料。
 
 ## Metrics table
-單位：股價為 TWD；市值與財報金額若取得應以「億 TWD」表示（本次無金額資料，故無金額欄位）。Sector median 為估計值，本次皆為 n/a。
+單位說明：本表無任何可量化的財務金額，故不涉及 億 / B 換算；待資料恢復後，TWD 金額將以億元表示，USD 以 B/M 表示，兩者不混用。
 
 | Metric | Latest | YoY | Sector median (estimate) | Verdict |
 |---|---|---|---|---|
-| 收盤價 (TWD) | 290.5 (2026-12-16) | n/a（前收 264.5，單日 +9.8%） | n/a | 僅供參考 |
-| 日內區間 (TWD) | 257.0–290.5 | n/a | n/a | 僅供參考 |
-| 市值 (億 TWD) | n/a | n/a | n/a | 無法判定 |
-| 營收 (億 TWD) | n/a | n/a | n/a | 無法判定 |
-| 毛利率 / 營益率 / 淨利率 | n/a | n/a | n/a | 無法判定 |
-| ROE / ROIC | n/a | n/a | n/a | 無法判定 |
-| FCF / FCF margin | n/a | n/a | n/a | 無法判定 |
-| FCF / NI | n/a | n/a | n/a | 無法判定 |
-| 淨負債 (億 TWD) | n/a | n/a | n/a | 無法判定 |
-| 流動比率 | n/a | n/a | n/a | 無法判定 |
-| 負債權益比 | n/a | n/a | n/a | 無法判定 |
-| Trailing / Forward P/E | n/a | n/a | n/a | 無法判定 |
-| EV/EBITDA | n/a | n/a | n/a | 無法判定 |
-| P/FCF / P/S | n/a | n/a | n/a | 無法判定 |
-| 股利殖利率 / 配息覆蓋 | n/a | n/a | n/a | 無法判定 |
-| 內部人淨買賣（6 個月） | n/a（空資料） | n/a | n/a | 無法判定 |
-| 50日 / 200日均線 | n/a | n/a | n/a | 無法判定 |
-| 下次財報日 | n/a | n/a | n/a | 無法判定 |
+| 營收（TWD 億） | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| 毛利率 | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| 營業利益率 | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| 淨利率 | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| ROE | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| ROIC | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| FCF margin | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| FCF / NI | n/a | n/a | >0.9 健康 | DATA_UNAVAILABLE |
+| 淨負債（TWD 億） | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| 流動比率 | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| 負債權益比 | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| 資本支出（TWD 億） | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| 內部人淨買賣（6 個月） | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| Trailing P/E | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| Forward P/E | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| EV/EBITDA | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| P/FCF | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| P/S | n/a | n/a | n/a | DATA_UNAVAILABLE |
+| 收盤價（TWD，價格面） | 313.0 | 前收 290.5（+7.7%） | n/a | 價格資料有效（cnyes / CSV） |
+| 下次財報日 | n/a | n/a | n/a | DATA_UNAVAILABLE |
 
 ## Red flags
-- 資料缺口：全部財務報表、估值、內部人與股東端點無資料，是本報告最大限制，無法確認公司財務健康度或估值水準。
-- 資料來源受阻：Yahoo Finance 相關主機（query1/query2、guce、fc、finance）與 ws.api.cnyes.com 被 proxy 以 403 拒絕。依 proxy 規範不應繞行，需由網路政策或工具端修復後重跑。
-- 快取無法替代：repo 內 prices/yf/3260.TW.json 與前一份報告的基本面欄位皆為空，不能用於回填。
-- 單日 +9.8% 的價格變動未經官方公告核對，且來源為 cnyes 快取。
-- 空資料不等於無交易或無持股，內部人與機構持股空值不可當作正面或負面訊號。
-- 本報告未產生任何交易建議，交易判斷留待 trader。
+- 基本面資料完全缺失（yfinance 財報、資產負債、現金流、內部人、股權、分析師皆無），無法排除財務風險。
+- 無法確認 P/E、EV/EBITDA 等估值指標，估值是否具吸引力無從判斷。
+- 下次財報日未知，無法評估財報事件風險。
+- 近兩日股價大幅上漲（12-16 收 290.5、12-17 收 313），在缺乏基本面支撐的情況下，單純依價格動能解讀需審慎。
+- 本報告僅為資料缺口紀錄，不構成任何交易建議；交易決策由 trader 負責。
 
 FUNDAMENTALS REPORT COMPLETE

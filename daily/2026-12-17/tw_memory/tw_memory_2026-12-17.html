@@ -35,7 +35,7 @@
 <header class="bg-slate-900 text-white p-6 shadow-md">
   <div class="max-w-6xl mx-auto">
     <h1 class="text-3xl font-bold">交易掃描 — TW_MEMORY</h1>
-    <p class="text-slate-300 text-sm mt-1">as of 2026-12-17 · 產生於 2026-12-16 22:02</p>
+    <p class="text-slate-300 text-sm mt-1">as of 2026-12-17 · 產生於 2026-12-17 15:49</p>
   </div>
 </header>
 
@@ -1529,102 +1529,76 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
       <h3 class="text-lg font-bold mb-2">最終決策 (Final decision)</h3>
       <div class="agent-prose text-sm bg-slate-50 p-4 rounded border border-slate-200">
         <p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
-<h1>Final decision — 2344.TW (華邦電) as of 2026-12-17</h1>
+<h1>Final decision — 2344.TW as of 2026-12-17</h1>
 <h2>Verdict</h2>
 <p>REJECT</p>
-<p>（部位狀態：2344.TW 不在 <code>held_tickers.txt</code>，屬新倉，走 A 框架。REJECT 指「現在不進場」；這與 trade_proposal.md 的 AVOID 結論及中性風險觀點一致，並非否決交易員的判斷。第一行 HOLD 的意思是場外觀望，不是續抱既有部位。）</p>
+<h2>部位判定與否決理由</h2>
+<p>2344.TW 不在 <code>held_tickers.txt</code> 內，屬新倉，走 A 框架。本決定否決的是「現在建立新倉」，與交易員自己的 AVOID（0% NAV）結論一致，並非推翻交易員。</p>
+<p>否決原因是 R:R 不足，不是資料缺失：<br />
+- 現價 $112.50 進場、Stop $102.50（風險 $10.00）、T1 $117（報酬 $4.50）→ R:R 0.45。<br />
+- 等突破 $117 再進場、Stop $102.50（風險 $14.50）、目標 $128（報酬 $11.00）→ R:R 0.76。<br />
+- 兩種進場方式都低於 1.5 門檻。ATR14 $9.72（現價 8.6%），$102.50 的停損距離約等於一個 ATR，單日波動就可能觸發。</p>
 <h2>Final trade card</h2>
-<p>不提供。關鍵限制：market.md 標註 PRICE_DATA_UNAVAILABLE——2026-12-16 K 線 Volume 為 0、Open = High = Close = 102.5、Low = 88.8，結構不完整；Yahoo Finance、TWSE、cnyes 即時來源皆連線被拒。在價格資料未經驗證前，進場區間、Stop、Target、R:R 一律不設，也不以快取值推導。</p>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Direction</td>
-<td>無（不建立新部位）</td>
-</tr>
-<tr>
-<td>Size</td>
-<td>0% NAV</td>
-</tr>
-<tr>
-<td>Horizon</td>
-<td>數週至一季（觀察期）</td>
-</tr>
-<tr>
-<td>Conviction</td>
-<td>L</td>
-</tr>
-</tbody>
-</table>
-<h2>Dealbreaker</h2>
-<ol>
-<li><strong>價格資料不可用</strong>：沒有可信的現價，就沒有可信的進場價、停損與部位規模。</li>
-<li><strong>Crux 2 未解</strong>：Q1'26–Q3'26 權益增加約 395億 TWD 無法由同期淨利解釋，且反推股數約 46.7億股高於 info 的 45億股，可能已有稀釋。釐清前，6.4x P/E 的「便宜」論述缺乏可靠的每股基礎。</li>
-</ol>
+<p>不適用（REJECT，新倉 0% NAV）。</p>
 <h2>Risk debate adjudication</h2>
 <ul>
-<li>Aggressive's strongest point：11 月營收 305.2億 創單月新高（年增 253.7%）、Q3 毛利率 70.6% 連續四季擴張、淨現金 +468.5億、OCF/NI 1.19，這些硬數據不受當日 K 線錯誤影響；資料問題不等於基本面問題。</li>
-<li>Conservative's strongest point：權益缺口與價格資料不可用是兩個獨立的不確定性來源，任何部位都是同時對兩個未知數下注；寧可不給數字，也不給假確定性。</li>
-<li>Net：I weight neutral more here because 積極方用來校準「極小倉」的 ATR 本身出自同一組不可信的價格序列，且三個催化劑都不在一兩日內，等資料恢復並不會錯過視窗；保守方的期貨或同業放空對沖則引入新的方向性與基差風險，其定價同樣依賴不可信資料。保守方關於既有持股降至近乎零的主張，因本帳戶未持有而不適用。我採納中性方的兩項進場前提（缺一不可），不採納「資料一恢復即進場」。</li>
+<li>Aggressive 最強論點：估值與資產負債表有實據支撐（P/E 約 4.5x、EV/EBITDA 約 4.2x、淨現金 468.5 億），且 $102.50 停損太貼近現價。但其 R:R 以 $102.5 進場計算，現價已是 $112.50，該算式已不成立；call spread 的流動性也未經驗證。</li>
+<li>Conservative 最強論點：盈餘高度循環（TTM 淨利約為 FY2025 的 18 倍），管理層口徑轉向與 NAND 現貨兩週跌 27% 是有日期的領先訊號。</li>
+<li>事實更正：Conservative 稱 $102.50／$88.20 源自 PRICE_DATA_UNAVAILABLE 的損壞 bar，此前提已過時。<code>market.md</code> 顯示 12-16 bar 已修復（O 92.5 / H 102.5 / L 88.8 / C 102.5 / V 89.3M），12-17 為真實成交（C 112.50 / V 119.3M）；$88.20 是 11-20 低點，與該 bar 無關。因此「等資料修復才能設停損」的主張不採納。保留一項但書：<code>market.md</code> 註明 <code>yf fast_info</code> 仍為 cache 來源，12-17 收盤尚未以 TWSE 官方資料複核。</li>
+<li>Conservative 提到的 Q3 權益增加 395 億稀釋疑慮，未見於 <code>investment_plan.md</code>，本次未查證，不列入裁決依據。</li>
+<li>Net：我較採信 neutral。它正確指出問題核心是 R:R 而非資料品質，且兩方的過度推論都建立在舊資料狀態上。</li>
 </ul>
 <h2>論點支柱</h2>
-<p>（以下為日後轉 LONG 所需的潛在支柱）</p>
 <table>
 <thead>
 <tr>
 <th>支柱</th>
-<th>當初的預期</th>
+<th>進場所需的預期</th>
 <th>現況</th>
 <th>判定</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>營運動能</td>
-<td>營收與毛利率持續擴張</td>
-<td>11 月營收 305.2億 創高；Q3 毛利率 70.6%</td>
+<td>利基記憶體漲價延續</td>
+<td>1Q27 NOR／利基 DRAM 合約價續漲</td>
+<td>4Q NAND 合約漲幅下修至 8–13%；董事長稱「漲價已達頂峰」；1Q27 數據未出</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>獲利與資產負債表</td>
+<td>毛利率維持高檔、淨現金</td>
+<td>Q3 毛利率 70.6%、淨現金 468.5 億；但 Q3 EPS 低於預估 3.2%</td>
 <td>成立</td>
 </tr>
 <tr>
-<td>每股估值基礎可信</td>
-<td>股數與權益變動可由財報解釋</td>
-<td>395億 缺口未核實，股數口徑不一</td>
+<td>技術面趨勢反轉</td>
+<td>站上 $117／$128 與 MA50</td>
+<td>收復 MA20 $106.53，仍為 MA20 &lt; MA50 &lt; MA200 空頭排列</td>
 <td>觀察中</td>
 </tr>
 <tr>
-<td>循環尚未見頂</td>
-<td>Q4 EPS 達 consensus 10.38，DRAM／NOR 1Q27 續漲</td>
-<td>Q3 EPS 7.49 未達 7.74；董事長 11/07 稱漲價已達極限</td>
-<td>觀察中</td>
-</tr>
-<tr>
-<td>價格與技術面可執行</td>
-<td>有可信 S/R 與 ATR</td>
-<td>PRICE_DATA_UNAVAILABLE</td>
-<td>已失效（暫時）</td>
+<td>可接受的 R:R</td>
+<td>至 T1 ≥ 1.5</td>
+<td>0.45（現價進場）／0.76（突破進場）</td>
+<td>已失效</td>
 </tr>
 </tbody>
 </table>
 <h2>論點失效條件</h2>
-<ul>
-<li>若 Q3'26 季報權益變動表／MOPS 股數證實缺口來自大幅可轉債轉換或增資，估值支柱失效 → 維持不進場，轉 SHORT_OR_AVOID 評估。</li>
-<li>若 2027-01 上旬公布的 12 月營收低於 300億 且明顯月減，營運動能支柱失效 → 不進場。</li>
-<li>若 TrendForce 將 DRAM 1Q27 合約價下修至持平或下跌，或 2027-02-11 Q4 EPS 未達 10.38，循環支柱失效 → 不進場。</li>
-</ul>
+<p>以下為「不建倉」判斷的失效條件，與價格 Stop 分開。<br />
+- 若 TrendForce 1Q27 NOR／利基 DRAM 合約價預估為季增，且股價連續兩日收盤站上 $128 → 不建倉論點失效，以首批不超過目標部位 1/4 重新評估 LONG。<br />
+- 若 12 月合併營收月減，或 1Q27 合約價預估持平或下跌 → 漲價支柱失效，維持不建倉，不因低 P/E 搶進。<br />
+- 若 Q4'26 毛利率低於 65% → 獲利支柱失效，多方估值論點作廢。</p>
 <h2>Monitoring trigger</h2>
-<p>若同時滿足（1）取得 TWSE 官方 OHLCV 並重跑 <code>ta snapshot</code>／<code>ta levels</code>，（2）權益缺口確認為 OCI 或非稀釋性項目且股數未明顯增加，則重新評估 LONG（MEDIUM 信心），屆時以新算的 ATR 設定價位。</p>
+<p>若收盤跌破 MA20 $106.53 並失守 $102.50，12-17 的反彈視為技術性修復；跌破 $88.20 則確認中期空頭延續。任一發生都應在下一輪掃描前重新評估。12-17 放量上漲查無新聞來源，原因釐清前不視為基本面訊號。</p>
 <h2>Catalyst calendar</h2>
 <ul>
-<li>2026-12 下旬 — Micron FY27 Q1 指引；TrendForce 1Q27 合約價</li>
-<li>2027-01 上旬 — 2344.TW 12 月營收</li>
-<li>2027-02-11 — 2344.TW Q4'26 財報（EPS 對 consensus 10.38）</li>
+<li>2026-12 下旬（日期未確認）— Micron FY27 Q1 財報與指引</li>
+<li>2026-12 下旬（日期未確認）— TrendForce 1Q27 合約價更新</li>
+<li>2027-01 上旬 — 華邦電 12 月合併營收</li>
+<li>2027-02-11（估計，未確認）— Q4'26 財報</li>
 </ul>
-<p>本報告不構成交易建議。</p>
 <p>FINAL DECISION COMPLETE</p>
       </div>
     </div>
@@ -1635,82 +1609,68 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
 
     <details class="mb-4 border border-slate-200 rounded">
       <summary class="bg-slate-50 px-4 py-2 font-semibold">投資計劃 (Research manager)</summary>
-      <div class="agent-prose p-4 text-sm"><h1>Investment plan — 2344.TW 華邦電 as of 2026-12-17</h1>
+      <div class="agent-prose p-4 text-sm"><h1>Investment plan — 2344.TW as of 2026-12-17</h1>
 <h2>Directional stance</h2>
-<p>NEUTRAL — conviction LOW</p>
-<p>（單輪辯論，最終立場。多空雙方皆自評 7/10，證據強度相當，落在雜訊範圍內。）</p>
+<p>NEUTRAL — conviction LOW（略偏多觀察，等待數據確認）</p>
 <h2>Crux of debate</h2>
 <ol>
-<li><strong>Crux 1：盈餘是否已達循環頂部。</strong> Q4'26 consensus EPS 10.38（較 Q3 高約 39%）能否兌現，以及 TrendForce 1Q27 合約價是否確認 NAND 轉跌、DRAM 僅收斂而非反轉。這決定 6.4x P/E 是「便宜」還是「頂部假象」。</li>
-<li><strong>Crux 2：約 395億 TWD 權益增加無法由淨利解釋（未解決的重大紅旗）。</strong> 依 fundamentals.md 季度資料拆解，缺口集中於 Q2'26（權益增加約 483.6億、淨利約 243億）與 Q3'26（增加約 523億、淨利 354億）；若計入期間配發股利，缺口更大。news.md 以 Q3 淨利 354.22億 / EPS 7.58 反推股數約 46.7億股，高於 info 的 45億股，暗示可能已有可轉債轉換或增資造成稀釋。來源未經季報核實，多方完全未回應此點。</li>
-<li><strong>Crux 3：應收帳款與資本支出的方向。</strong> 應收帳款兩季增至 3.1 倍（493.1億）、FCF/NI 0.82，加上 Q3 資本支出 159.5億（Q4'25 的 7.5 倍），究竟是成長期正常現象，還是董事長所擔心「擴產→產能過剩」的開端。</li>
+<li><strong>利基產品漲價能否延續至 1H27</strong>：NOR 2H26 預估漲 90–110%（TrendForce 9/14），但 NAND 現貨 12 月兩週累計跌約 27%、4Q NAND 合約漲幅下修至 8–13%。關鍵在於華邦的 NOR／利基 DRAM 合約價是否與 NAND 現貨脫鉤。下一次驗證是 12 月下旬的 TrendForce 1Q27 合約價更新。</li>
+<li><strong>Q4'26 毛利率是見頂持平，還是開始回落</strong>：Q3 EPS 7.49 低於預估 3.2%；11 月營收月增只有 3.95%；董事長 12/04 表示「漲價已達頂峰」。2027-01 上旬公布的 12 月營收與 2027-02 的 Q4 財報可以判定盈餘的方向。</li>
+<li><strong>技術面反彈的性質</strong>：12/17 放量（1.75x）漲 9.8%，但當日上漲原因查無新聞。均線仍是空頭排列（MA20 &lt; MA50 &lt; MA200）。站上 117／128 與跌破 102.5／88.2 是分水嶺。</li>
 </ol>
 <h2>Where the bull is right</h2>
 <ul>
-<li>營運數據扎實且有日期與來源：11 月營收 305.2億 創單月新高（年增 253.7%），Q3 毛利率 70.6%，連續四季擴張。</li>
-<li>資產負債表確實轉強：淨現金 +468.5億、負債權益比 19.1%、OCF/NI 1.19，下行承壓能力優於 FY2023 週期。</li>
-<li>NOR Flash 有外部佐證（TrendForce 2H26 高容量漲 90–110%），Infineon 收購具中期規模效益。</li>
-<li>股價 6 個月已跌 45.8%，市場已部分反映循環頂部疑慮。</li>
+<li>獲利與資產負債表的改善有日期、有數據：Q3 毛利率 70.6%，已轉為淨現金 468.5 億，流動比率 2.50，有息負債比 Q1 高點減少近一半。</li>
+<li>以 FY2026 代理 EPS（約 25.27）計算，P/E 約 4.5x，EV/EBITDA 約 4.2x。股價距 52 週高點約 52%，市場已大幅反映見頂的預期。</li>
+<li>NOR 漲價與南亞科「只能滿足 50–60% 需求」顯示，利基產品供給吃緊並非單一公司現象。</li>
 </ul>
 <h2>Where the bear is right</h2>
 <ul>
-<li>395億 權益缺口與股數口徑不一致是可驗證、未解決的財報品質問題，涉及每股價值計算基礎。</li>
-<li>循環性有先例（FY2022 淨利 129.3億 → FY2023 −11.5億），董事長 2026-11-07「漲價已達極限」為管理層本身的頂部訊號。</li>
-<li>多方估值方法有瑕疵：以循環高點 EPS 套用 8–12x，並引用口徑不明的 forward EPS 50.2 作「互相驗證」，不具說服力；多方亦混用 Q3 EPS 7.49 與 7.58。</li>
-<li>Q3 EPS 未達 consensus（7.49 vs 7.74），成長出現摩擦；Fed 12/09 升息並暗示 2027 再升兩次，壓抑估值。</li>
+<li>盈餘高度循環：TTM 淨利約是 FY2025 的 18 倍，2023 年曾虧損。以高點盈餘計算的低 P/E 不能直接當作便宜的證據。</li>
+<li>管理層口徑轉向（8 月說「2027 更缺貨」，12 月改說「已達頂峰」），加上 NAND 價格轉弱，都是有日期、有來源的領先訊號。</li>
+<li>Module B capex 731.63 億加上 Q3 單季 capex 160.7 億，使 FCF／淨利降到 0.82；Fed 12/09 升息也壓抑估值倍數。</li>
 </ul>
-<h2>Net verdict</h2>
-<p>基本面動能仍強，但「二階導數轉弱」的證據（NAND 1Q27 轉跌、管理層口徑轉向、Q3 未達標、同業旺宏月減）正在累積，且股價趨勢呈空頭排列。空方的下檔情境（EPS 直接腰斬、−51%）過於激進，與 Q4 consensus 仍上升不符；多方的 +97%～+196% 目標則忽略循環倍數壓縮。395億 權益缺口在釐清前，使任何每股估值都帶有不確定性，不宜建立方向性部位。此外 market.md 標註 PRICE_DATA_UNAVAILABLE，技術面無法作為進場或停損依據。結論：NEUTRAL，等待催化劑驗證。</p>
+<h2>Net verdict (3-5 sentences)</h2>
+<p>兩方都有可查證的證據，但各自的估值推論都偏離合理範圍。多方對高點盈餘給 10–15x P/E，忽略了循環折價。空方的 30 TWD 目標價低於每股淨值約 48 TWD，也沒有計入每股約 10 TWD 的淨現金，而且所引用的 52 週低點（53.70 對比 news 的 71.2）資料互相矛盾。真正的分歧點是 1Q27 合約價與 Q4 毛利率的方向，這是數據問題，不是論述問題，再加辯論輪次也無法解決，所以本輪（1/1）不需延長辯論。目前證據落在雜訊範圍內：基本面略偏多，價格趨勢與產業領先指標偏空，因此判定 NEUTRAL。</p>
 <h2>What would change the verdict</h2>
 <ul>
-<li><strong>Upside trigger：</strong> 季報確認 395億 缺口來自 OCI 或非稀釋性項目、且股數未明顯增加；12 月營收維持 300億 以上；Micron FY27 Q1 指引與 TrendForce 確認 DRAM／NOR 1Q27 仍漲 → 轉為 LONG（MEDIUM）。</li>
-<li><strong>Downside trigger：</strong> 缺口證實為大幅可轉債轉換或增資（稀釋 EPS）；12 月營收明顯月減；TrendForce 將 DRAM 1Q27 下修至持平或下跌；應收帳款續增而 OCF 轉弱 → 轉為 SHORT_OR_AVOID。</li>
-<li><strong>Key data point to monitor：</strong> Q3'26 完整季報之權益變動表與流通股數（MOPS）；2027 年 1 月上旬公布的 12 月營收；2027-02-11 Q4 財報 EPS 對 10.38。</li>
-</ul>
-<h2>Key risks</h2>
-<ul>
-<li>財報品質：權益缺口、應收帳款暴增、多項 info 欄位（FCF、payoutRatio、trailingEps）口徑不一。</li>
-<li>循環反轉與擴產造成的產能過剩。</li>
-<li>高波動：Beta 2.16、ATR 約占股價 9.5%、20 日年化波動率 110.6%（快取值）。</li>
-<li>0.75B USD 可轉債 2027 到期，可能進一步牽動股本。</li>
-<li>資料缺口：即時行情、內部人交易與機構持股趨勢皆不可得。</li>
+<li><strong>上檔觸發</strong>：TrendForce 1Q27 NOR／利基 DRAM 合約價持續上漲，或 Micron 指引優於預期，且股價收盤站穩 117 並突破 128 → 轉為 LONG（MEDIUM）。</li>
+<li><strong>下檔觸發</strong>：12 月營收月減，或 1Q27 合約價轉為持平或下跌，且股價跌破 102.5 → 轉為 SHORT_OR_AVOID；跌破 88.2 則確認中期空頭延續。</li>
+<li><strong>關鍵監測數據</strong>：華邦 12 月營收（2027-01 上旬）與 TrendForce 1Q27 合約價更新。</li>
 </ul>
 <h2>Position-sizing guidance (qualitative, not advice)</h2>
-<p>NEUTRAL／低信心 → 不建立新方向性部位，或僅以觀察倉（遠低於半倉）追蹤；既有持股可考慮降低至中性權重。因波動極高，任何部位都應以更小的規模反映 ATR。待 Crux 2 釐清後再重新評估加碼。</p>
+<p>NEUTRAL／LOW 不建議建立完整部位。ATR 約為現價 8.6%，20 日年化波動率 110%，beta 2.16。若交易員要參與反彈，最多以試單規模（遠低於半倉）布局，並以 102.5 或 88.2 作為邏輯停損參考。上檔觸發確認後再加碼到半倉，不宜一次加到全倉。</p>
 <h2>Time horizon</h2>
-<p>數週至一季：主要驗證點集中在 2026-12 下旬（Micron、TrendForce）、2027-01 上旬（12 月營收）與 2027-02-11（Q4 財報）。</p>
+<p>weeks 至 1 quarter。催化劑集中在 12 月下旬（Micron、TrendForce）、2027-01 上旬（12 月營收）與 2027-02（Q4 財報）。長期擴產與 Infineon 併購（2027 下半年至 2030）不在本計畫的時間範圍內。</p>
 <p>INVESTMENT PLAN COMPLETE</p></div>
     </details>
 
     <details class="mb-4 border border-slate-200 rounded">
       <summary class="bg-slate-50 px-4 py-2 font-semibold">交易提案 (Trader)</summary>
       <div class="agent-prose p-4 text-sm"><p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
-<h1>Trade proposal — 2344.TW (華邦電) as of 2026-12-17</h1>
+<h1>Trade proposal — 2344.TW as of 2026-12-17</h1>
 <h2>Direction</h2>
-<p>AVOID（不建立新方向性部位；若既有持股，則 HOLD 並考慮降至中性權重，詳見下方 Sizing）</p>
-<h2>Setup</h2>
-<p>不提供進場區間、停損、Target 1／Target 2 與 R:R。</p>
-<p>理由：market.md 標註資料狀態為 PRICE_DATA_UNAVAILABLE——2026-12-16 這根 K 線 Volume 為 0、Open = High = Close = 102.5、Low = 88.8，結構不完整，判定為未完成或錯誤的快取 bar；即時行情來源（Yahoo Finance、TWSE、cnyes）皆被拒絕連線。在價格資料完整性未確認前，任何支撐／壓力、進場價或停損價都會建立在不可驗證的基礎上，故依規則不設價位，不以快取數值推導結論。</p>
+<p>AVOID（無現有部位時不建議新建倉；若已持有，則維持觀察性 HOLD，不加碼）</p>
+<h2>為何不交易</h2>
+<p>investment_plan.md 的結論是 NEUTRAL、conviction LOW：基本面（Q3 毛利率 70.6%、淨現金 468.5 億、P/E 約 4.5–7.2x、EV/EBITDA 約 4.2x）略偏多，但產業領先指標與價格趨勢偏空——NAND 現貨 12 月兩週累計跌約 27%、TrendForce 4Q NAND 合約漲幅已由 15–20% 下修至 8–13%，董事長 12/04 口徑由「2027 更缺貨」轉為「漲價已達頂峰」。market.md 顯示中期均線仍為空頭排列（MA20 $106.53 &lt; MA50 $130.68 &lt; MA200 $142.96），12/17 雖放量（1.75x）大漲 9.8% 收 $112.50 並收復 MA20，但仍在 MA50、MA200 之下，且當日漲因查無新聞來源，無法歸因為基本面驅動。兩派論點都可查證但估值推論都偏離合理區間（多方忽略循環折價、空方目標價低於每股淨值），分歧核心（1Q27 合約價、Q4 毛利率）屬未來數據問題，目前判斷落在雜訊範圍內。R:R 在此刻無法可靠估計：若以現價 $112.50、停損 $102.50（12-16 收盤／12-17 開盤區，距現價約 -8.9%）、上檔壓力 $117 僅約 +4.0%，Target1 到 Stop 的 R:R 遠低於多方門檻 1.5；若等待突破 $117 再進場，風險距離（距 $102.50 停損約 13.0%）與潛在空間（$128 上緣，約 +9.4% from 117）亦僅約 0.7，同樣不足。故本輪不建倉。</p>
 <h2>Sizing</h2>
-<p>不適用（無新倉）。</p>
-<p>若為既有持股：investment_plan.md 的 Position-sizing guidance 建議「不建立新方向性部位，或僅以觀察倉（遠低於半倉）追蹤；既有持股可考慮降低至中性權重」。conviction：LOW。波動度參考（快取、未經即時驗證）：ATR14 約 9.70（約占快取價位 9.5%），20 日年化波動率 110.6%，屬極高波動，任何既有部位的規模都應以此極高波動度為由偏保守處理。</p>
+<p>0% of NAV（新倉）。若為既有部位，維持現有規模不加碼，不因單日反彈臆測轉空頭/多頭。</p>
 <h2>Time horizon</h2>
-<p>數週至一季——與 investment_plan.md 一致，主要驗證點落在 2026-12 下旬（Micron、TrendForce 1Q27 合約價）、2027-01 上旬（12 月營收公布）與 2027-02-11（Q4 財報 EPS 對 consensus 10.38）。</p>
-<h2>Trigger</h2>
-<p>Wait for：<br />
-1. 價格資料完整性確認——取得 2026-12-17 收盤後的即時或官方（TWSE）OHLCV 資料，重新執行 <code>ta snapshot</code>／<code>ta levels</code>，補上可信的 S/R 與停損參考後，才可評估重新建倉。<br />
-2. 基本面 Crux 2 釐清——Q3'26 完整季報的權益變動表與流通股數（MOPS）資料，確認約 395 億 TWD 權益增加是否來自 OCI／非稀釋性項目，或為可轉債轉換／增資造成的稀釋。</p>
-<p>在上述兩項確認之前，不啟動進場；目前「Enter now」條件不成立。</p>
+<p>weeks 至 1 季（與 investment_plan.md 一致），待下列資料確認後重新評估。</p>
+<h2>Trigger（轉為可交易的條件，非現在進場）</h2>
+<ul>
+<li>轉 LONG（MEDIUM）條件：TrendForce 1Q27 NOR／利基 DRAM 合約價續漲，或 Micron 指引優於預期，且收盤站穩 $117 並站上 $128（12-02 高點）/ 接近 MA50 $130.68。</li>
+<li>轉 SHORT_OR_AVOID（偏空）條件：12 月營收月減，或 1Q27 合約價轉平／轉跌，且跌破 $102.50；若進一步跌破 $88.20（11-20 低點，ATR14 $9.72 約為現價 8.6%，距現價約 -21.6%）則確認中期空頭延續。</li>
+<li>在上述任一方向確認前，僅可用遠低於半倉的試單規模參與，並以 $102.50 或 $88.20 作邏輯停損參考，不建議一次加到半倉或全倉。</li>
+</ul>
 <h2>Invalidation</h2>
-<p>本提案的前提（資料不足以判斷方向）本身會因下列任一情況而改變，屆時應重新評估而非維持 AVOID：<br />
-- 價格資料來源恢復正常、且 2026-12-16／17 的 bar 結構確認完整 → 可重新評估方向與價位。<br />
-- Upside trigger（依 investment_plan.md）：395 億 缺口證實為 OCI 或非稀釋性項目且股數未明顯增加；12 月營收維持 300 億 以上；Micron FY27 Q1 指引與 TrendForce 確認 DRAM／NOR 1Q27 仍上漲 → 轉為 LONG（MEDIUM 信心）評估。<br />
-- Downside trigger：缺口證實為大幅可轉債轉換或增資（稀釋 EPS）；12 月營收明顯月減；TrendForce 將 DRAM 1Q27 下修至持平或下跌；應收帳款續增而 OCF 轉弱 → 轉為 SHORT_OR_AVOID 評估（若轉 SHORT 需 R:R ≥ 2 方可執行）。</p>
+<p>本判斷（AVOID）會因以下任一變化而失效並需重新評估：(1) 12/17 單日大漲後若連續跌破 MA20 $106.53 再失守 $102.50，判定反彈僅為技術性修復；(2) 2027-01 上旬 12 月營收公布，若月減或增速明顯放緩，偏空；(3) TrendForce 1Q27 合約價更新偏空，則強化空方論點；(4) 反之若合約價偏多且站穩 $117/$128，則觸發 LONG 條件。</p>
 <h2>Catalyst calendar</h2>
 <ul>
-<li>2026-12 下旬 — Micron FY27 Q1 財報指引；TrendForce 公布 1Q27 DRAM／NAND／NOR 合約價觀察</li>
-<li>2027-01 上旬 — 2344.TW 2026 年 12 月營收公布</li>
-<li>2027-02-11 — 2344.TW Q4'26 財報，驗證 EPS 是否達 consensus 10.38</li>
+<li>2026-12 下旬（日期未確認）— Micron FY27 Q1 財報與指引</li>
+<li>2026-12 下旬（日期未確認）— TrendForce 1Q27 NOR／利基 DRAM 與 DRAM 合約價更新</li>
+<li>2027-01 上旬 — 華邦電 12 月合併營收公布</li>
+<li>2027-02-11（yf 估計，未確認）— Q4'26 財報</li>
 </ul>
 <p>TRADE PROPOSAL COMPLETE</p></div>
     </details>
@@ -1721,303 +1681,53 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
         <div>
           <h4 class="font-bold text-slate-700 mb-2">基本面 (Fundamentals)</h4>
           <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Fundamentals — 2344.TW (華邦電 Winbond Electronics) as of 2026-12-17</h1>
-<p>資料說明：本次 Yahoo 端點遭 proxy 封鎖（403），工具回退至 repo cache（fast_info cached_at 2026-12-16T17:01Z，feed: cnyes）。最新財報為 2026-09-30 季（Q3'26，2026-11-03 公布）。年報僅到 FY2025。金額單位統一為 億 TWD（1 億 = 100,000,000）。無資料晚於 2026-12-17；2027-02-11 為 Yahoo 預估的下次財報日，屬未來事件而非資料。</p>
+<p>資料說明：本次重掃時 Yahoo 即時端點仍被 proxy 擋下（query2 / finance / fc.yahoo 皆 HTTP 403），所有 yf 指令均回退至 repo cache（<code>prices/yf/2344.TW.json</code>，<code>_refreshed_at</code> = 2026-12-17T12:49:28Z）。注意：list 型輸出（財報、資產負債表、現金流）在 cache 回退時不帶 <code>source</code> 欄位，但同一份 cache 檔，因此整批資料皆為 cache，非即時。cache 時間與 as-of 同日，未過期。最新財報為 2026-09-30 季（Q3'26，2026-11-03 公布，已在 as-of 之前）；年報僅到 FY2025。金額單位統一為 億 TWD（1 億 = 100,000,000），股數以 億股 計（45.0 億股）。2027-02-11 為 yf 標示的下次財報日（未來事件，非資料）。無任何資料晚於 2026-12-17。</p>
 <h2>Executive summary</h2>
-<p>華邦電目前財務體質明顯轉強：TTM 營收 2,070.5億 TWD、淨利 732.7億 TWD、Q3'26 已轉為淨現金 468.5億 TWD，流動比率 2.50，負債權益比僅 19.1%。估值表面極低（TTM P/E 約 6.4x、EV/EBITDA 4.2x、forward P/E 2.0x），但盈餘高度依附 DRAM 價格循環，FY2022 淨利 129.3億 到 FY2023 轉為 −11.5億 即是明證，低 P/E 不應直接視為便宜。主要風險在於 FCF/NI 0.82 低於 0.9 門檻、應收帳款於兩季內增至 3.1 倍、Q3 資本支出為 Q4'25 的 7.5 倍（擴產訊號），以及權益增加中有約 395億 TWD 無法由淨利解釋，需進一步查證。</p>
+<p>華邦電最新季（Q3'26）已進入記憶體價格上行的高獲利期：營收 823.3 億、毛利率 70.6%、淨利率 43.0%，TTM 淨利 732.7 億，且 Q3 末轉為淨現金約 468.5 億（現金及短債 883.4 億 vs 有息負債 414.9 億），流動比率 2.50，財務體質明顯改善。估值面以 TTM 計算偏低（P/E 約 7.2x、EV/EBITDA 約 4.2x、P/FCF 約 8.4x），但獲利來自記憶體週期高點的價格擴張，2022–2024 年曾出現毛利率 29–46% 波動與 2023 年淨損，循環性極強。股價 112.5 TWD 低於 50 日均線（131.5）約 14.5%、低於 200 日均線（144.1）約 21.9%，beta 2.16，市場定價已反映高度不確定性，後續需觀察 Q4'26 獲利能否延續。本報告為基本面描述，不含交易建議。</p>
 <h2>Revenue &amp; profitability</h2>
-<p><strong>營收趨勢（年度，億 TWD）</strong><br />
-- FY2022 945.3 → FY2023 750.1 → FY2024 816.1 → FY2025 894.1<br />
-- 3 年 CAGR（FY2022–FY2025）：約 −1.8%。FY2021 數據為 n/a，無法計算 4–5 年 CAGR。<br />
-- FY2025 YoY +9.6%。</p>
-<p><strong>營收趨勢（季度，億 TWD）</strong><br />
-- Q2'25 210.2 → Q4'25 266.3 → Q1'26 382.5 → Q2'26 598.4 → Q3'26 823.3<br />
-- Q2'26 YoY +184.7%；Q3'26 季增 +37.6%。2026 年每季皆大幅成長。<br />
-- Q1'25 與 Q3'25 季度數據未在 quarterly_fin 欄位中，無法算出該兩季 YoY。<br />
-- TTM 營收 2,070.5億 與 info totalRevenue 207.05B（即 2,070.5億）相符。</p>
-<p><strong>分部結構</strong><br />
-- yfinance 未提供分部營收。依 longBusinessSummary，產品包含 specialty DRAM / DDR / LPDDR、NOR / NAND flash、安全快閃記憶體與邏輯 IC，另有 6 吋晶圓廠代工與設計服務。各產品線營收占比：n/a。</p>
-<p><strong>毛利率 / 營業利益率 / 淨利率（季度）</strong></p>
-<table>
-<thead>
-<tr>
-<th>期間</th>
-<th>營收（億）</th>
-<th>毛利率</th>
-<th>營業利益率</th>
-<th>淨利率</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Q2'25</td>
-<td>210.2</td>
-<td>22.6%</td>
-<td>−6.0%</td>
-<td>−6.2%</td>
-</tr>
-<tr>
-<td>Q4'25</td>
-<td>266.3</td>
-<td>41.9%</td>
-<td>15.6%</td>
-<td>12.8%</td>
-</tr>
-<tr>
-<td>Q1'26</td>
-<td>382.5</td>
-<td>53.4%</td>
-<td>33.1%</td>
-<td>26.4%</td>
-</tr>
-<tr>
-<td>Q2'26</td>
-<td>598.4</td>
-<td>66.3%</td>
-<td>49.0%</td>
-<td>40.6%</td>
-</tr>
-<tr>
-<td>Q3'26</td>
-<td>823.3</td>
-<td>70.6%</td>
-<td>53.5%</td>
-<td>43.0%</td>
-</tr>
-</tbody>
-</table>
-<p>（淨利率以 Net Income 計，Q2'25 為 −13.1億 / 210.2億。）</p>
-<p><strong>年度利潤率</strong><br />
-- 毛利率：FY2022 45.5%、FY2023 29.9%、FY2024 29.4%、FY2025 34.9%<br />
-- 營業利益率：FY2022 17.3%、FY2023 −2.1%、FY2024 0.6%、FY2025 6.3%<br />
-- 淨利率：FY2022 13.7%、FY2023 −1.5%、FY2024 0.7%、FY2025 4.4%<br />
-- TTM：毛利率 62.5%、營業利益率 43.5%（info 欄位 43.2%）、淨利率 35.4%</p>
-<p><strong>ROE / ROIC</strong><br />
-- ROE：TTM 44.4%（info 欄位，與計算值一致）；FY2025 以期初期末平均權益計算為 4.0%。<br />
-- ROIC（估計）：TTM 營業利益 901.5億 × (1 − 20% 法定稅率) ÷ Q3'26 投入資本約 1,704.7億（債務 414.9 + 權益 2,173.2 − 現金 883.4）≈ 42%。此為估算值，非 yfinance 原始欄位。</p>
-<p><strong>研發</strong><br />
-- R&amp;D：FY2025 181.9億（營收占比 20.3%）；Q3'26 84.5億（占比 10.3%）。R&amp;D 絕對金額年增，但占營收比重隨營收暴增而下降。</p>
+<p><strong>營收成長</strong>：年度營收（億 TWD）2022 945.3、2023 750.1（YoY -20.7%）、2024 816.1（+8.8%）、2025 894.1（+9.6%）。3 年 CAGR（2022→2025）為 -1.8%；2 年 CAGR（2023→2025）為 +9.2%；2021 年資料為 null，無法計算 5 年 CAGR。季度營收急速拉升：Q2'25 210.2、Q4'25 266.3、Q1'26 382.5、Q2'26 598.4（YoY +184.7%）、Q3'26 823.3（QoQ +37.6%）。yf <code>revenueGrowth</code> 報 2.782（即 +278%），與季度數據方向一致，但 yf 未註明計算期間，僅列為參考。</p>
+<p><strong>分部與業務組合</strong>：yf 的 longBusinessSummary 未提供分產品營收占比，無法量化。業務描述為 DRAM（SDRAM / DDR / LPDDR）、利基型 NOR / NAND flash（含 QspiNAND、OctalNAND）、安全快閃記憶體（TrustME）及客製化記憶體解決方案，產品應用涵蓋電腦、通訊、消費、車用與工控。分部營收 mix：n/a。</p>
+<p><strong>毛利率趨勢</strong>：年度 2022 45.5%、2023 29.9%、2024 29.4%、2025 34.9%。季度 Q2'25 22.6%、Q4'25 41.9%、Q1'26 53.4%、Q2'26 66.3%、Q3'26 70.6%，為連續擴張。</p>
+<p><strong>營業利益率</strong>：年度 2022 17.3%、2023 -2.1%（營業虧損 16.1 億）、2024 0.6%、2025 6.3%。季度 Q4'25 15.6%、Q1'26 33.1%、Q2'26 49.0%、Q3'26 53.5%。TTM（Q4'25–Q3'26）營業利益 901.5 億，占營收 43.5%，與 yf <code>operatingMargins</code> 0.4318 相符。</p>
+<p><strong>淨利率與 EPS</strong>：年度淨利（億 TWD）2022 129.3、2023 -11.5、2024 6.0、2025 39.6。季度淨利 Q4'25 34.2、Q1'26 101.1、Q2'26 243.2、Q3'26 354.2；TTM 淨利 732.7 億，淨利率 35.4%（與 yf <code>profitMargins</code> 0.3539 相符）。季度 EPS（yf earnings_dates，已報告）：Q3'25 0.65、Q4'25 0.76、Q1'26 2.00、Q2'26 5.40、Q3'26 7.49（估計 7.74，未達 -3.2%）。TTM EPS 合計約 15.65 TWD。</p>
+<p><strong>ROE / ROIC</strong>：yf <code>returnOnEquity</code> 44.4%。以 TTM 淨利 732.7 億除以 Q3'26 期末股東權益 2173.2 億，推算 ROE 約 33.7%（期末值，較保守）。ROIC 以 TTM 營業利益 901.5 億 × (1 - 31.1% 稅率，yf 2025 Tax Rate) 得 NOPAT 約 621.5 億，除以投入資本（股東權益 2173.2 + 有息負債 414.9 - 現金及短債 883.4 = 1704.7 億），推算約 36.5%（為估算值）。</p>
+<p><strong>研發</strong>：2025 年 R&amp;D 181.9 億，占營收 20.3%；2022–2025 研發金額相對平穩（158.2 → 181.9 億），在營收低谷期（2023）占比升高。</p>
 <h2>Cashflow &amp; balance sheet</h2>
-<p><strong>現金流（季度，億 TWD）</strong></p>
-<table>
-<thead>
-<tr>
-<th>期間</th>
-<th>營業現金流</th>
-<th>資本支出</th>
-<th>自由現金流（OCF − Capex）</th>
-<th>FCF / NI</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Q4'25</td>
-<td>55.2</td>
-<td>22.7</td>
-<td>32.4</td>
-<td>0.95</td>
-</tr>
-<tr>
-<td>Q1'26</td>
-<td>123.7</td>
-<td>29.7</td>
-<td>93.9</td>
-<td>0.93</td>
-</tr>
-<tr>
-<td>Q2'26</td>
-<td>233.1</td>
-<td>53.6</td>
-<td>179.5</td>
-<td>0.74</td>
-</tr>
-<tr>
-<td>Q3'26</td>
-<td>458.7</td>
-<td>160.7</td>
-<td>298.0</td>
-<td>0.84</td>
-</tr>
-<tr>
-<td>TTM</td>
-<td>870.7</td>
-<td>266.7</td>
-<td>603.8</td>
-<td>0.82</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>TTM FCF 利潤率：29.2%（603.8 ÷ 2,070.5）</li>
-<li>TTM OCF / NI：1.19，代表應計盈餘品質尚可。</li>
-<li>TTM FCF / NI：0.82，低於 0.9 健康門檻。Q2'26 與 Q3'26 皆低於 0.9，原因為應收帳款大增。</li>
-<li>注意：info 欄位 freeCashflow 為 37.4B 即 374.1億，與季度加總的 603.8億 差距約 230億。本報告採季度加總值，info 差異列為資料風險。</li>
-</ul>
-<p><strong>資產負債表（億 TWD）</strong></p>
-<table>
-<thead>
-<tr>
-<th>項目</th>
-<th>FY2025</th>
-<th>Q1'26</th>
-<th>Q2'26</th>
-<th>Q3'26</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>現金及約當現金</td>
-<td>157.3</td>
-<td>255.2</td>
-<td>430.1</td>
-<td>708.1</td>
-</tr>
-<tr>
-<td>現金含短期投資</td>
-<td>290.8</td>
-<td>378.5</td>
-<td>623.2</td>
-<td>883.4</td>
-</tr>
-<tr>
-<td>總負債（有息）</td>
-<td>542.4</td>
-<td>762.3</td>
-<td>705.3</td>
-<td>414.9</td>
-</tr>
-<tr>
-<td>淨現金（含短期投資）</td>
-<td>−251.6（淨負債）</td>
-<td>—</td>
-<td>−82.1（淨負債）</td>
-<td>+468.5</td>
-</tr>
-<tr>
-<td>應收帳款</td>
-<td>160.7</td>
-<td>220.1</td>
-<td>374.4</td>
-<td>493.1</td>
-</tr>
-<tr>
-<td>存貨</td>
-<td>257.6</td>
-<td>252.3</td>
-<td>257.9</td>
-<td>293.8</td>
-</tr>
-<tr>
-<td>流動資產</td>
-<td>731.9</td>
-<td>1,106.4</td>
-<td>1,471.6</td>
-<td>1,840.4</td>
-</tr>
-<tr>
-<td>流動負債</td>
-<td>466.2</td>
-<td>750.5</td>
-<td>921.0</td>
-<td>736.2</td>
-</tr>
-<tr>
-<td>股東權益</td>
-<td>1,079.4</td>
-<td>1,166.5</td>
-<td>1,650.1</td>
-<td>2,173.2</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>流動比率：FY2025 1.57 → Q3'26 2.50（info 2.5，一致）</li>
-<li>速動比率：Q3'26 約 1.87（(883.4 + 493.1) ÷ 736.2，info 1.88，一致）</li>
-<li>負債權益比：FY2025 50.3% → Q3'26 19.1%（info debtToEquity 18.4%，一致）</li>
-<li>有息負債自 Q1'26 高點 762.3億 降至 Q3'26 414.9億，兩季償還約 347億。</li>
-<li>淨現金口徑：tool 內 net debt 欄位（FY2025 364.0億）與簡單計算（有息負債 − 現金）不一致，本報告採自行計算值。</li>
-<li>權益增加：Q1'26 至 Q3'26 權益由 1,079.4 增至 2,173.2，增加 1,093.8億。同期淨利合計 698.5億，差額約 395億 無法由淨利解釋。可能來源包括增資、可轉債轉換或 OCI，需由季報確認。若為增資，每股盈餘需以稀釋股數重算。info sharesOutstanding 仍為 45億股，與 FY2025 相同，無法自資料確認股數變化。</li>
-</ul>
+<p><strong>現金流品質</strong>：年度 OCF（億）2022 157.5、2023 36.0、2024 111.3、2025 111.8。TTM（Q4'25–Q3'26）OCF 870.7 億（yf <code>operatingCashflow</code> 870.6 億，一致）。TTM 資本支出 266.7 億（Q4'25 22.7、Q1'26 29.7、Q2'26 53.6、Q3'26 160.7）。TTM 自由現金流（OCF - capex）約 603.8 億，FCF margin 29.2%。FCF / 淨利（TTM）= 603.8 / 732.7 = 0.82，低於 0.9 健康線；OCF / 淨利 = 1.19。注意：yf <code>freeCashflow</code> 為 374.1 億，與季度加總 603.8 億不一致，兩者差異原因 n/a，本報告以季度加總為主，並將 374.1 億視為下限參考。年度 FCF 歷史為 2022 -267.9、2023 -105.2、2024 -64.1、2025 +43.1 億，2025 年才首度轉正。</p>
+<p><strong>資產負債表（Q3'26，2026-09-30）</strong>：<br />
+- 總資產 3363.0 億；股東權益 2173.2 億（2025 年底 1079.4 億，三季內增加逾一倍，主要來自獲利留存）。<br />
+- 有息負債 414.9 億（2025 年底 542.4 億，Q1'26 高點 762.3 億，Q3 大幅下降）。<br />
+- 現金及短期投資 883.4 億（2025 年底 290.8 億）。淨現金（推算）= 883.4 - 414.9 = 468.5 億。yf <code>Net Debt</code> Q3 為 n/a；Q2 yf 報 256.3 億，與本地推算 Q2 淨負債 82.1 億（705.3 - 623.2）不一致，定義差異未能釐清，以本地推算為準並標註。<br />
+- 流動比率 2.50（流動資產 1840.4 / 流動負債 736.2），與 yf <code>currentRatio</code> 2.5 相符。速動比率 yf 1.88。<br />
+- 負債權益比（有息負債 / 股東權益）約 0.19（yf <code>debtToEquity</code> 18.4%，單位為百分比）。<br />
+- 存貨 2025 年底 257.6 億，應收帳款 160.7 億（2024 年 100.4 億，增加 60%，需留意應收帳款與營收的同步性）。</p>
 <h2>Capital allocation &amp; insider signal</h2>
-<p><strong>資本支出</strong><br />
-- Capex（Purchase of PPE）：FY2022 421.7億 → FY2023 137.9億 → FY2024 170.6億 → FY2025 65.0億 → TTM 261.7億<br />
-- Q3'26 單季 159.5億，為 Q4'25 單季 21.3億 的 7.5 倍，資本支出占營收 19.4%。<br />
-- 資本支出 / 折舊：FY2025 為 0.5x（折舊 126.8億），TTM 資本支出約為 FY2025 折舊的 2.1x，屬擴產階段。</p>
-<p><strong>股利與回購</strong><br />
-- 股利：FY2022、FY2023 皆支付 39.8億。FY2024、FY2025 現金股利欄位為 n/a。<br />
-- info dividendRate 為 NT$2.5，依此計算年現金股利約 112.5億，TTM FCF 603.8億 覆蓋 5.4x。<br />
-- 殖利率：依現價 102.5 計算為 2.44%；info dividendYield 為 2.67%（可能基於較舊價格），兩者不一致。<br />
-- 盈餘配息率：NT$2.5 ÷ TTM EPS 約 15.7 ≈ 16%；info payoutRatio 為 3.1%，與計算不符，列為資料風險。<br />
-- 回購：現金流量表無 repurchase 欄位，視為無回購。<br />
-- 股權募集：FY2023 發行 43.9億、FY2024 發行 67.0億；FY2025 為 0。</p>
-<p><strong>內部人交易（最近 6 個月）</strong><br />
-- Yahoo insider 欄位回傳空陣列。台灣市場內部人申報（MOPS 董監持股申報、質押）通常不在 yfinance 覆蓋範圍，因此空陣列不代表無交易，應視為資料缺口。<br />
-- info heldPercentInsiders：28.8%，屬於高度集中的內部人持股結構。<br />
-- 機構持股：23.2%；機構數 230 家。<br />
-- 淨買賣金額與市值比：n/a。</p>
+<p><strong>資本支出</strong>：年度 capex（億）2022 425.5（占營收 45%）、2023 141.2、2024 175.3、2025 68.7（占營收 7.7%）。2026 年明顯回升：Q1 29.7、Q2 53.6、Q3 160.7 億（單季 Q3 為 2025 年底以來最高），顯示產能擴張開始。Q3 單季 capex 占營收 19.5%。</p>
+<p><strong>股利</strong>：yf annual cash dividends paid：2022 39.8、2023 39.8、2024 n/a、2025 n/a；Q3'26 季度股利 0.0。yf info <code>dividendYield</code> 2.44%（隱含每股約 2.75 TWD，為推算值），與現金流量表 2024–2025 無股利支付的紀錄相互矛盾，無法確認。股利覆蓋率：n/a。</p>
+<p><strong>股本與買回</strong>：普通股股數（億股）2022 40.6 → 2023 42.2 → 2024 45.0 → 2025 45.0 → Q3'26 45.0。2022–2024 增資約 10.8%（稀釋），2025 年後無增加；yf 無買回（Repurchase）紀錄。</p>
+<p><strong>內部人交易</strong>：yf <code>insider</code> 回傳空陣列（過去 6 個月無交易紀錄）。空陣列無法區分「無交易」與「資料源不提供台股內部人資料」，因此 net buying / selling 判定：n/a（不可判定）。yf <code>major_holders</code>：內部人持股 28.85%、機構持股 23.24%（流通股口徑 32.66%）、機構家數 230；<code>inst_holders</code> 回傳空陣列，個別機構明細 n/a。</p>
+<p><strong>分析師評等</strong>（yf rec_summary，0 個月期）：Strong Buy 3、Buy 4、Hold 1、Sell 0，買進以上占 87.5%；3 個月前為 Strong Buy 4、Buy 4、Hold 0、Sell 0（100% 買進以上）。樣本僅 8 家，評等有小幅降溫（Hold 由 0 增至 1）。</p>
 <h2>Valuation</h2>
-<p><strong>價格與市值</strong><br />
-- 現價 NT$102.5（cnyes cache）；前收 93.5，當日 +9.6%；當日區間 88.8–102.5。<br />
-- 50 日均線 133.0，現價低於 50 日均線 22.9%；200 日均線 144.1，現價低於 200 日均線 28.9%。<br />
-- 市值 4,612.5億 TWD；企業價值（EV）4,454.5億 TWD（info）；現金 881.1億、有息負債 414.9億。<br />
-- Beta 2.16，屬高波動。</p>
-<p><strong>估值倍數</strong></p>
-<table>
-<thead>
-<tr>
-<th>倍數</th>
-<th>數值</th>
-<th>計算基礎</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Trailing P/E</td>
-<td>6.4x（info）；6.6x（以季度 EPS 加總 15.65 計）</td>
-<td>TTM EPS</td>
-</tr>
-<tr>
-<td>Forward P/E</td>
-<td>2.0x</td>
-<td>forwardEps 50.2（consensus，口徑不明，疑為 FY2027 等級）</td>
-</tr>
-<tr>
-<td>EV/EBITDA</td>
-<td>4.2x</td>
-<td>EBITDA TTM 1,056.5億</td>
-</tr>
-<tr>
-<td>P/FCF</td>
-<td>7.6x（季度 FCF 603.8億）；12.3x（info FCF 374.1億）</td>
-<td>市值 ÷ FCF</td>
-</tr>
-<tr>
-<td>P/S</td>
-<td>2.2x</td>
-<td>TTM 營收</td>
-</tr>
-<tr>
-<td>P/B</td>
-<td>2.2x</td>
-<td>BVPS 46.04（info）</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>季度 EPS 加總：Q4'25 0.76 + Q1'26 2.00 + Q2'26 5.40 + Q3'26 7.49 = 15.65。info trailingEps 為 16.0，兩者差距小，屬於不同口徑。</li>
-<li>估值解讀：市場以 2.0x forward P/E 定價，隱含市場對盈餘可持續性極度保留，或認為當前 EPS 屬於循環高點。</li>
-<li>同業中位數（估計，非工具資料）：P/E 約 12–18x、EV/EBITDA 約 6–9x、P/B 約 1.5–2.5x、P/S 約 2–4x。此為粗估，僅供參考。</li>
-</ul>
+<p>以 2026-12-17 cache 價格 112.5 TWD（previous close 102.5）與股本 45.0 億股推算：市值 5062.5 億 TWD（yf marketCap 5,062.5 億，一致）。<br />
+- <strong>Trailing P/E</strong>：112.5 / TTM EPS 15.65 = 約 7.2x（yf <code>trailingPE</code> 7.03，以 yf TTM EPS 16.0 計）。<br />
+- <strong>Forward P/E</strong>：yf <code>forwardPE</code> 報 2.24，隱含 forward EPS 約 50 TWD，與季度 EPS 趨勢不符，判定為資料異常，不採用。本報告以 FY2026 代理 EPS 推算：Q1 2.00 + Q2 5.40 + Q3 7.49 + 下次財報估計 10.38（yf 標示 2027-02-11，假設為 Q4'26 估計）≈ 25.27 TWD，對應 P/E 約 4.5x。此為假設性推算，非分析師共識 FY 預估。<br />
+- <strong>EV/EBITDA</strong>：EV = 市值 5062.5 + 有息負債 414.9 - 現金及短投 883.4 = 4594.0 億；TTM 正常化 EBITDA（季度加總）1099.2 億，EV/EBITDA 約 4.2x（yf <code>enterpriseToEbitda</code> 4.216，EBITDA 1056.5 億，一致）。<br />
+- <strong>P/FCF</strong>：5062.5 / TTM FCF 603.8 = 約 8.4x；若採 yf freeCashflow 374.1 億則為 13.5x。<br />
+- <strong>P/S</strong>：5062.5 / TTM 營收 2070.5 = 2.45x（yf 2.45，一致）。<br />
+- <strong>P/B</strong>：5062.5 / 2173.2 = 2.33x（yf <code>priceToBook</code> 2.44，口徑差異小）。<br />
+- <strong>股價位置</strong>：112.5 較 50 日均線 131.52 低 14.5%，較 200 日均線 144.06 低 21.9%；當日（previous close 102.5 → 112.5）上漲 9.8%。beta 2.16。</p>
+<p><strong>同業中位數（估計，非資料源）</strong>：台灣記憶體（DRAM / NOR flash）同業 trailing P/E 估計約 15–20x、EV/EBITDA 約 8–10x、P/S 約 3–4x。此為估計值，供相對比較參考，非自 yf 取得。</p>
 <h2>Key catalysts</h2>
 <ul>
-<li>下次財報日：2027-02-11（Yahoo 預估，對應 Q4'26）。Yahoo 對 Q4'26 consensus EPS 為 10.38，較 Q3'26 實際 7.49 高 約 39%。</li>
-<li>最近一次財報：2026-11-03，Q3'26 EPS 7.49 對 consensus 7.74，未達標 3.2%，雖營收與毛利率仍逐季擴張。</li>
-<li>前次財報（2026-08-07）Q2'26 EPS 5.40 對 consensus 4.62，超標 16.9%。</li>
-<li>過去 EPS 超標與未達標交錯：Q4'25 超標 29%、Q1'26 超標 5%、Q2'26 超標 17%、Q3'26 未達 3%。</li>
-<li>公司未提供近期 guidance 資料（n/a）。需追蹤季報中的 DRAM 報價走勢、產能利用率與資本支出計畫。</li>
-<li>資本支出加速（Q3'26 159.5億）為下一階段需關注的擴產訊號，對未來供給與價格影響需另行研判。</li>
+<li><strong>下次財報</strong>：yf 標示 2027-02-11（EPS 估計 10.38 TWD；yf 未註明對應期間，推測為 Q4'26 或 FY26）。前一季 Q3'26 於 2026-11-03 公布，EPS 7.49，低於估計 7.74（-3.2%）；Q2'26 公布 EPS 5.40，超出估計 16.9%。</li>
+<li><strong>獲利動能</strong>：季度毛利率由 22.6%（Q2'25）升至 70.6%（Q3'26），營收 QoQ +37.6%。後續季度能否維持高毛利，為最關鍵變數。</li>
+<li><strong>資本支出</strong>：Q3'26 capex 160.7 億（單季創新高），產能擴張對 FCF 的壓力需持續追蹤。</li>
+<li><strong>資產負債結構</strong>：有息負債自 Q1'26 高點 762.3 億降至 414.9 億，淨現金化；未來若轉為增加借款或股利政策改變，需重新評估。</li>
+<li><strong>股利政策</strong>：yf 股利紀錄與股息率不一致，待確認。</li>
+<li><strong>市場情緒</strong>：股價低於 50 日與 200 日均線、beta 2.16，評等仍偏多但 Hold 增加。</li>
 </ul>
 <h2>Metrics table</h2>
-<p>金額單位：億 TWD；比率為 %。「Sector median (estimate)」為粗估，非工具資料。</p>
+<p>金額單位：億 TWD（除非另註）；比率單位：%、x。</p>
 <table>
 <thead>
 <tr>
@@ -2030,377 +1740,429 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
 </thead>
 <tbody>
 <tr>
-<td>營收 TTM（億 TWD）</td>
-<td>2,070.5</td>
-<td>FY2025 +9.6%；Q2'26 +184.7%</td>
+<td>營收（TTM，億 TWD）</td>
+<td>2070.5</td>
+<td>季度 Q2'26 YoY +184.7%；yf revenueGrowth +278%</td>
 <td>n/a</td>
-<td>強勁成長，週期上行</td>
+<td>強勁擴張，週期高點需留意</td>
 </tr>
 <tr>
-<td>毛利率 TTM</td>
+<td>年度營收（FY2025，億 TWD）</td>
+<td>894.1</td>
+<td>+9.6%（FY2024 816.1）</td>
+<td>n/a</td>
+<td>溫和成長</td>
+</tr>
+<tr>
+<td>營收 3Y CAGR（2022–2025）</td>
+<td>-1.8%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>中期偏弱，週期波動大</td>
+</tr>
+<tr>
+<td>毛利率（TTM）</td>
 <td>62.5%</td>
-<td>FY2025 34.9%（+5.5pt）</td>
-<td>35–45%</td>
-<td>高於同業，屬景氣紅利</td>
+<td>FY2025 34.9%（FY2024 29.4%）</td>
+<td>約 35–45%（估計）</td>
+<td>高於同業估計，屬週期高點</td>
 </tr>
 <tr>
-<td>營業利益率 TTM</td>
+<td>營業利益率（TTM）</td>
 <td>43.5%</td>
-<td>FY2025 6.3%</td>
-<td>10–20%</td>
-<td>極高，循環風險大</td>
+<td>FY2025 6.3%（FY2024 0.6%）</td>
+<td>約 10–20%（估計）</td>
+<td>高度擴張，循環風險</td>
 </tr>
 <tr>
-<td>淨利率 TTM</td>
+<td>淨利率（TTM）</td>
 <td>35.4%</td>
-<td>FY2025 4.4%</td>
-<td>5–15%</td>
-<td>極高，循環風險大</td>
+<td>FY2025 4.4%（39.6/894.1）</td>
+<td>約 10–15%（估計）</td>
+<td>高於同業估計</td>
 </tr>
 <tr>
-<td>ROE</td>
-<td>44.4%（info）</td>
-<td>FY2025 4.0%（計算）</td>
-<td>10–15%</td>
-<td>極高</td>
-</tr>
-<tr>
-<td>ROIC（估計）</td>
-<td>約 42%</td>
+<td>ROE（yf / 期末推算）</td>
+<td>44.4% / 33.7%</td>
 <td>n/a</td>
-<td>8–12%</td>
-<td>極高（估算）</td>
+<td>約 10–15%（估計）</td>
+<td>優異，但受週期推升</td>
 </tr>
 <tr>
-<td>FCF 利潤率 TTM</td>
+<td>ROIC（推算）</td>
+<td>約 36.5%</td>
+<td>n/a</td>
+<td>約 8–12%（估計）</td>
+<td>優異</td>
+</tr>
+<tr>
+<td>TTM EPS（TWD）</td>
+<td>15.65</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>獲利大幅改善</td>
+</tr>
+<tr>
+<td>FCF（TTM，億 TWD）</td>
+<td>603.8（yf 374.1）</td>
+<td>FY2025 +43.1（FY2024 -64.1）</td>
+<td>n/a</td>
+<td>轉正明顯，口徑待確認</td>
+</tr>
+<tr>
+<td>FCF margin（TTM）</td>
 <td>29.2%</td>
 <td>n/a</td>
-<td>5–15%</td>
-<td>優</td>
+<td>約 5–15%（估計）</td>
+<td>優於估計</td>
 </tr>
 <tr>
-<td>FCF / NI TTM</td>
+<td>FCF / 淨利（TTM）</td>
 <td>0.82</td>
-<td>Q3'26 0.84</td>
-<td>0.8–1.0</td>
-<td>略低於 0.9 門檻，需觀察</td>
-</tr>
-<tr>
-<td>OCF / NI TTM</td>
-<td>1.19</td>
 <td>n/a</td>
-<td>約 1.0</td>
-<td>健康</td>
-</tr>
-<tr>
-<td>淨現金（含短期投資，億 TWD）</td>
-<td>+468.5</td>
-<td>FY2025 淨負債 −251.6</td>
-<td>視同業</td>
-<td>由負轉正，財務彈性大</td>
+<td>約 0.8–1.0（估計）</td>
+<td>低於 0.9 健康線，略偏弱</td>
 </tr>
 <tr>
 <td>流動比率</td>
 <td>2.50</td>
-<td>FY2025 1.57</td>
-<td>1.5–2.0</td>
-<td>健康</td>
+<td>FY2025 1.57（731.9 / 466.2）</td>
+<td>約 1.5–2.0（估計）</td>
+<td>良好，較 FY2025 明顯改善</td>
 </tr>
 <tr>
-<td>負債權益比</td>
-<td>19.1%</td>
-<td>FY2025 50.3%</td>
-<td>30–60%</td>
-<td>健康，持續去槓桿</td>
+<td>負債權益比（有息負債 / 股東權益）</td>
+<td>0.19</td>
+<td>FY2025 0.50（542.4 / 1079.4）</td>
+<td>約 0.3–0.6（估計）</td>
+<td>健康，大幅改善</td>
 </tr>
 <tr>
-<td>資本支出 TTM（億 TWD）</td>
-<td>261.7</td>
-<td>FY2025 65.0（約 4.0 倍）</td>
+<td>淨現金（推算，億 TWD）</td>
+<td>468.5</td>
+<td>FY2025 淨負債 364.0</td>
 <td>n/a</td>
-<td>擴產中，需追蹤</td>
+<td>由淨負債轉淨現金</td>
 </tr>
 <tr>
-<td>資本支出 / 營收 TTM</td>
-<td>12.6%</td>
-<td>Q3'26 單季 19.4%</td>
-<td>8–12%</td>
-<td>偏高</td>
+<td>現金及短投（億 TWD）</td>
+<td>883.4</td>
+<td>FY2025 290.8</td>
+<td>n/a</td>
+<td>大幅增加</td>
 </tr>
 <tr>
-<td>股利殖利率（現價）</td>
-<td>2.44%（計算）；2.67%（info）</td>
+<td>Capex（TTM，億 TWD）</td>
+<td>266.7</td>
+<td>FY2025 68.7（FY2024 175.3）</td>
 <td>n/a</td>
-<td>2–4%</td>
-<td>中性，數據不一致</td>
+<td>回升中，為獲利擴張的代價</td>
 </tr>
 <tr>
-<td>股利 / FCF 覆蓋</td>
-<td>5.4x</td>
+<td>股利覆蓋</td>
 <td>n/a</td>
-<td>2–3x</td>
-<td>覆蓋充足</td>
-</tr>
-<tr>
-<td>內部人 6 個月交易</td>
-<td>無資料（空陣列）</td>
+<td>股利紀錄矛盾</td>
 <td>n/a</td>
-<td>n/a</td>
-<td>資料缺口，無法判斷</td>
-</tr>
-<tr>
-<td>內部人持股比例</td>
-<td>28.8%</td>
-<td>n/a</td>
-<td>5–15%</td>
-<td>高度集中</td>
+<td>無法判定</td>
 </tr>
 <tr>
 <td>Trailing P/E</td>
-<td>6.4x</td>
+<td>約 7.2x（yf 7.03）</td>
 <td>n/a</td>
-<td>12–18x</td>
-<td>偏低，屬週期高點盈餘</td>
+<td>約 15–20x（估計）</td>
+<td>低於同業估計</td>
 </tr>
 <tr>
-<td>Forward P/E</td>
-<td>2.0x</td>
+<td>Forward P/E（推算，假設）</td>
+<td>約 4.5x（yf 2.24 異常）</td>
 <td>n/a</td>
-<td>10–15x</td>
-<td>極低，依賴 consensus 可靠性</td>
+<td>約 12–18x（估計）</td>
+<td>低，但依賴估計值</td>
 </tr>
 <tr>
-<td>EV/EBITDA</td>
-<td>4.2x</td>
+<td>EV/EBITDA（TTM）</td>
+<td>約 4.2x</td>
 <td>n/a</td>
-<td>6–9x</td>
-<td>偏低</td>
+<td>約 8–10x（估計）</td>
+<td>低於同業估計</td>
 </tr>
 <tr>
-<td>P/FCF（季度口徑）</td>
-<td>7.6x</td>
+<td>P/FCF（TTM）</td>
+<td>約 8.4x（yf 基準 13.5x）</td>
 <td>n/a</td>
-<td>10–15x</td>
-<td>偏低</td>
+<td>約 15–20x（估計）</td>
+<td>低於同業估計</td>
 </tr>
 <tr>
-<td>P/S</td>
-<td>2.2x</td>
+<td>P/S（TTM）</td>
+<td>2.45x</td>
 <td>n/a</td>
-<td>2–4x</td>
-<td>中性偏低</td>
+<td>約 3–4x（估計）</td>
+<td>低於同業估計</td>
 </tr>
 <tr>
 <td>P/B</td>
-<td>2.2x</td>
+<td>2.33x（yf 2.44）</td>
 <td>n/a</td>
-<td>1.5–2.5x</td>
-<td>中性</td>
+<td>約 1.5–2.5x（估計）</td>
+<td>中性偏高</td>
+</tr>
+<tr>
+<td>股價 vs 50 日均線</td>
+<td>-14.5%（112.5 vs 131.52）</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>短線弱勢</td>
+</tr>
+<tr>
+<td>股價 vs 200 日均線</td>
+<td>-21.9%（112.5 vs 144.06）</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>中長線弱勢</td>
 </tr>
 <tr>
 <td>Beta</td>
 <td>2.16</td>
 <td>n/a</td>
-<td>1.0–1.5</td>
-<td>波動極高</td>
+<td>約 1.0–1.5（估計）</td>
+<td>波動顯著高於市場</td>
+</tr>
+<tr>
+<td>內部人淨買賣（6 個月）</td>
+<td>n/a（yf 空陣列）</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>無法判定</td>
+</tr>
+<tr>
+<td>內部人持股 / 機構持股</td>
+<td>28.85% / 23.24%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>內部人持股高，機構覆蓋 230 家</td>
+</tr>
+<tr>
+<td>分析師買進以上占比</td>
+<td>87.5%（8 家）</td>
+<td>3 個月前 100%</td>
+<td>n/a</td>
+<td>偏多但略降溫</td>
 </tr>
 </tbody>
 </table>
 <h2>Red flags</h2>
 <ul>
-<li>盈餘循環性極高：FY2022 淨利 129.3億 → FY2023 −11.5億，一年內跌幅超過 100%。TTM 淨利 732.7億 為景氣高點盈餘，不應直接外推。</li>
-<li>應收帳款暴增：應收帳款由 FY2025 160.7億 增至 Q3'26 493.1億（3.1 倍），是 FCF/NI 低於 0.9 的主因。若客戶付款放緩，現金流將轉弱。</li>
-<li>資本支出快速擴張：Q3'26 資本支出 159.5億，為 Q4'25 的 7.5 倍。若 DRAM 價格回落，高資本支出將壓縮 FCF。</li>
-<li>權益來源不明：Q1'26 至 Q3'26 權益增加約 395億 無法由淨利解釋，需查證增資、可轉債轉換或 OCI，並確認流通股數與稀釋 EPS。</li>
-<li>Q3'26 EPS 未達 consensus（7.49 vs 7.74，−3.2%），雖營收與毛利率仍逐季擴張，原因需於季報中確認（稅率、少數股權或一次性項目）。</li>
-<li>資料不一致：info freeCashflow（374.1億）與季度加總（603.8億）差距約 230億；info payoutRatio（3.1%）與計算值（約 16%）不符；info trailingEps（16.0）與季度加總（15.65）略有不同；info debtToEquity、netDebt 口徑與自行計算不完全一致。</li>
-<li>內部人交易資料為空：Yahoo 未提供台灣內部人申報資料，無法評估董監持股變動或質押狀況，內部人持股 28.8% 屬高度集中。</li>
-<li>股價動能疲弱：現價低於 50 日與 200 日均線約 23% 與 29%，同時 Beta 2.16。市場定價與盈餘成長方向呈現背離，需留意股價可能先於盈餘反映景氣轉折。</li>
-<li>年報缺口：FY2021 資料為 n/a，無法計算 4–5 年 CAGR；分部營收與 guidance 皆無資料。</li>
+<li><strong>週期性極高</strong>：毛利率由 2022 的 45.5% 跌至 2024 的 29.4%，2023 年營業虧損 16.1 億、淨損 11.5 億；目前 TTM 獲利（淨利 732.7 億）是 2025 年 FY 淨利（39.6 億）的約 18 倍，獲利基礎高度依賴記憶體價格。</li>
+<li><strong>FCF 品質下滑風險</strong>：Q3'26 capex 單季 160.7 億，TTM FCF / 淨利降至 0.82，低於 0.9 健康線；FCF 亦可能因擴產而持續被壓縮。</li>
+<li><strong>股價與基本面背離</strong>：股價低於 50 日與 200 日均線，beta 2.16，市場可能已預期週期高點（此為推測，需外部確認）。</li>
+<li><strong>資料品質問題</strong>：</li>
+<li>yf <code>forwardPE</code> 2.24 與季度 EPS 趨勢不符，判定異常。</li>
+<li>yf <code>freeCashflow</code> 374.1 億與季度加總 603.8 億不一致。</li>
+<li>yf <code>dividendYield</code> 2.44% 與現金流量表 2024–2025 無股利紀錄矛盾。</li>
+<li>yf <code>Net Debt</code> 與本地推算值不一致（Q2'26：256.3 vs 82.1 億）。</li>
+<li>季度 EPS 由淨利 ÷ 45.0 億股推算（Q1'26 2.25、Q3'26 7.87）與 yf 報告 EPS（2.00、7.49）有差距，可能為歸屬母公司淨利口徑或股數口徑差異。本報告 P/E 採報告 EPS。</li>
+<li><strong>內部人資料缺失</strong>：yf insider 與 inst_holders 均為空陣列，無法確認內部人交易方向。</li>
+<li><strong>資料為 cache</strong>：所有資料來自 2026-12-17 12:49 UTC 的 cache，即時 Yahoo 端點被 proxy 封鎖，欄位完整性與 yf 原始更新時點無法驗證。</li>
+<li><strong>應收帳款成長</strong>：2025 年底應收 160.7 億，較 2024 年底 100.4 億增加 60%，與營收 9.6% 成長不成比例，需追蹤。</li>
+<li><strong>無 5 年資料</strong>：2021 年 yf 財報為 null，長期循環位置無法以 5 年資料完整評估。</li>
 </ul>
 <p>FUNDAMENTALS REPORT COMPLETE</p></div>
         </div>
         <div>
           <h4 class="font-bold text-slate-700 mb-2">技術面 (Market / Technical)</h4>
           <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Technical — 2344.TW (華邦電) as of 2026-12-17</h1>
-<h2>資料狀態：PRICE_DATA_UNAVAILABLE</h2>
+<h2>資料狀態：正常（重新掃描）</h2>
 <ul>
-<li>要求的分析日期 2026-12-17 晚於目前系統日期 2026-12-16，尚無該日收盤資料。</li>
-<li>即時行情來源（Yahoo Finance、TWSE、cnyes）於本次執行皆被 agent proxy 以 HTTP 403 拒絕連線，<code>yf</code> 與 <code>ta</code> 工具只能讀取本地快取（<code>source: cache</code>，快取時間 2026-12-16T17:01:50+00:00）。</li>
-<li>快取中最後一根 K 線為 2026-12-16，其 Volume 為 0.0，且 Open = High = Close = 102.5、Low = 88.8，數值結構不完整，可能是未完成或錯誤的 bar。前一根（2026-12-15）收盤 93.5、成交量 46,308,215。</li>
-<li>由於價格來源無法確認為 2026-12-17 的真實價格，本報告不提供支撐／壓力價位與停損建議，亦不以快取數值推導任何結論。</li>
+<li>本次重新掃描時 <code>ta snapshot</code>、<code>ta series</code>、<code>ta levels</code> 皆回傳完整數值，2026-12-17 為最後一根 bar（O 107.5 / H 112.5 / L 102.5 / C 112.5 / V 119,322,365）。</li>
+<li>先前報告所依據的 2026-12-16 損壞 bar 已修復，目前為完整 OHLCV（O 92.5 / H 102.5 / L 88.8 / C 102.5 / V 89,337,791）。</li>
+<li>注意：<code>yf fast_info</code> 仍顯示 <code>source: cache</code>（cached_at 2026-12-17T12:49:02Z），且 Yahoo、TWSE、cnyes 部分連線於執行期間被 agent proxy 以 HTTP 403 拒絕。本報告的價格與指標取自 <code>ta</code> 工具輸出；若需核對 2026-12-17 收盤價，建議以 TWSE 官方資料再確認一次。</li>
 </ul>
-<h2>快取參考數值（未經即時驗證，僅供追蹤，不可作為交易依據）</h2>
-<p>以下數值來自 <code>ta snapshot --period 2y</code>，其計算基礎為上述不完整的 2026-12-16 bar，僅供工具輸出記錄：</p>
-<p>Price $102.50（快取）, MA20 $105.80, MA50 $131.98, MA200 $143.01, RSI14=42.07, MACD hist=+0.30</p>
-<h2>趨勢（僅快取參考）</h2>
-<p>快取數值顯示價格位於 MA20 下方約 3.1%，並低於 MA50（約 -22.3%）與 MA200（約 -28.3%）。MA 排列呈空頭結構（MA20 &lt; MA50 &lt; MA200）。但此判讀建立在不完整的最後一根 K 線上，且 2026-12-17 的實際走勢無法確認，故不作為趨勢結論。</p>
-<h2>動能（僅快取參考）</h2>
-<p>MACD 線 -7.92 仍位於訊號線 -8.22 之上，histogram 為 +0.30，屬於零軸下方的弱勢回升訊號，尚未形成明確多方確認。RSI14 為 42.07，位於中性偏弱區間，未達超買或超賣門檻。多期間報酬（快取）：1 個月 -7.2%、3 個月 -35.9%、6 個月 -45.8%、12 個月 +81.1%。</p>
-<h2>關鍵價位</h2>
+<h2>Snapshot</h2>
+<p>Price $112.50, MA20 $106.53, MA50 $130.68, MA200 $142.96, RSI14=49.07, MACD hist=+1.16</p>
+<h2>Trend</h2>
+<p>中期結構仍為空頭。MA20 (106.53) &lt; MA50 (130.68) &lt; MA200 (142.96)，三條均線依序排列且向下傾斜；價格目前低於 MA50 約 13.9%、低於 MA200 約 21.3%，尚未出現中期趨勢反轉的確認。</p>
+<p>短期方面，2026-12-17 收盤 112.50 較前一日 102.50 上漲 9.8%，並以向上跳空 (開盤 107.5，相對前收 +4.9%) 開出，收盤站回 MA20 之上 (+5.6%)。自 2026-12-14 (收 96.4) 與 2026-12-15 (收 93.5, RSI14 34.55) 的低檔後，連續兩日反彈，且 2026-12-16 與 12-17 的成交量分別為 89.3M 與 119.3M，明顯高於前期均量。這代表短線由下跌轉為反彈，但尚無法確定是否已脫離 2026 年 11 月以來的下降趨勢。</p>
+<h2>Momentum</h2>
+<p>MACD 線 -6.78 仍位於零軸下方，訊號線 -7.93，MACD 高於訊號線，histogram 由前一日 +0.30 擴大至 +1.16，為零軸下方的多方動能回升，屬「弱勢中的改善」，尚未轉為零軸上方的多頭確認。</p>
+<p>RSI14 為 49.07，由 12-15 的 34.55 回升至中性區間，未達超買 (&gt;70) 門檻，也脫離超賣 (&lt;30) 區域。</p>
+<p>多期間報酬：1 個月 +4.2%、3 個月 -29.5%、6 個月 -42.9%、12 個月 +101.6%。短期已轉正，但 3 至 6 個月仍大幅落後，12 個月報酬為正反映 2026 年前段的高位基期。</p>
+<h2>Key levels</h2>
 <ul>
-<li>壓力：無法確認（資料狀態 PRICE_DATA_UNAVAILABLE）</li>
-<li>支撐：無法確認（資料狀態 PRICE_DATA_UNAVAILABLE）</li>
-<li>停損參考：無法提供（資料狀態 PRICE_DATA_UNAVAILABLE）</li>
+<li>Resistance:</li>
+<li>$117.00 (2026-07-30 local low，原為支撐，現位於股價上方)</li>
+<li>$125.59 (BB upper 動態壓力)</li>
+<li>$128.00 (2026-12-02 local high)</li>
+<li>$130.68 (MA50 動態壓力)</li>
+<li>$158.50 (2026-09-15 local low，原為支撐，現位於股價上方)</li>
+<li>$178.50 (2026-10-29 local high)</li>
+<li>$184.00 (2026-10-02 local high)</li>
+<li>$192.00 (2026-08-28 / 2026-09-08 local high)</li>
+<li>Support:    $106.53 (MA20 動態支撐，收盤已站回)、$102.50 (2026-12-16 收盤與 12-17 開盤區)、$96.00 (2026-12-14 local low)、$91.80 (2026-12-15 local low)、$88.80 (2026-12-16 intraday low)、$88.20 (2026-11-20 local low)、$87.47 (BB lower 動態支撐)</li>
+<li>Stop-loss suggestion (logical, not advice): below $88.20 (2026-11-20 local low；2026-12-16 盤中低點 $88.80 曾貼近此位)。距現價約 -21.6%。</li>
 </ul>
-<p>快取中的 52 週高點 $233.50、52 週低點 $53.70 為工具輸出，日期未標示，且與目前快取價位的距離（-56.1%、+90.9%）僅作為波動範圍參考。</p>
-<h2>波動度</h2>
-<p>ATR14 = 9.70，若以快取價位 $102.50 計算，約占價格 9.5%。20 日年化波動率 110.6%（快取值），屬極高波動。此數值同樣受不完整 bar 影響，部位規模若要參考需待即時資料確認。</p>
-<h2>型態</h2>
-<p>中性，資料不足以判定。快取數據顯示長期（12 個月）報酬為正，但中短期（3 至 6 個月）大幅回落，與 MA 空頭排列一致；但 2026-12-17 的實際型態無法確認。</p>
-<h2>指標表</h2>
+<p>52 週高點 $233.50 距現價 -51.8%，52 週低點 $53.70 距現價 +109.5%。</p>
+<h2>Volatility profile</h2>
+<p>ATR14 = 9.72，約為現價的 8.6%，即 ATR-implied daily move ~$9.72。20 日年化波動率 110.2%，以 √252 換算約為單日 6.9% 標準差 (約 $7.8)。波動水準極高，部位規模應以較小的名目倉位搭配較寬的停損距離來配置，避免單日波動就觸發停損。</p>
+<h2>Setup</h2>
+<p>中性偏多 (短線反彈)，中期仍為空頭結構。</p>
+<p>型態描述：自 2026-10 以來的高檔回落後，價格於 2026-11-20 附近 (88.20) 形成低點，之後反彈至 117 與 128 一帶，12 月中再次回測 88.8 至 91.8 區間，12-17 放量反彈並收復 MA20。短線條件改善，但仍在 MA50 與 MA200 之下，且上方 117 (前支撐) 與 128 (12-02 高點) 為待過的壓力。若後續收盤能站穩 MA20 (106.53) 並向上突破 117，再挑戰 128 與 MA50 (130.68)，短線多方結構才可望確認；若跌破 MA20 並再度失守 102.50，則反彈可能只是 12-15 低檔後的技術性修復。</p>
+<h2>Indicators table</h2>
 <table>
 <thead>
 <tr>
-<th>指標</th>
-<th>數值（快取）</th>
-<th>判讀</th>
+<th>Indicator</th>
+<th>Value</th>
+<th>Reading</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>價格（快取）</td>
-<td>102.50</td>
-<td>來源不可驗證，最後 bar 結構不完整</td>
+<td>Price (2026-12-17 收盤)</td>
+<td>112.50</td>
+<td>單日 +9.8%，向上跳空 +4.9%</td>
 </tr>
 <tr>
 <td>MA20</td>
-<td>105.80</td>
-<td>價格位於其下方 -3.1%</td>
+<td>106.53</td>
+<td>價格位於其上方 +5.6%，已收復</td>
 </tr>
 <tr>
 <td>MA50</td>
-<td>131.98</td>
-<td>價格位於其下方 -22.3%</td>
+<td>130.68</td>
+<td>價格位於其下方 -13.9%，中期仍弱</td>
 </tr>
 <tr>
 <td>MA200</td>
-<td>143.01</td>
-<td>價格位於其下方 -28.3%</td>
+<td>142.96</td>
+<td>價格位於其下方 -21.3%，長期均線仍向下</td>
+</tr>
+<tr>
+<td>MA 排列</td>
+<td>MA20 &lt; MA50 &lt; MA200</td>
+<td>空頭排列</td>
 </tr>
 <tr>
 <td>RSI14</td>
-<td>42.07</td>
-<td>中性偏弱，非超買超賣</td>
+<td>49.07</td>
+<td>中性，由 12-15 的 34.55 回升</td>
 </tr>
 <tr>
 <td>MACD</td>
-<td>-7.92</td>
+<td>-6.78</td>
 <td>位於零軸下方</td>
 </tr>
 <tr>
-<td>MACD 訊號線</td>
-<td>-8.22</td>
+<td>MACD signal</td>
+<td>-7.93</td>
 <td>MACD 高於訊號線</td>
 </tr>
 <tr>
 <td>MACD hist</td>
-<td>+0.30</td>
-<td>弱勢回升，尚未確認</td>
+<td>+1.16</td>
+<td>多方動能擴大 (前日 +0.30)，零軸下方</td>
 </tr>
 <tr>
 <td>BB %B</td>
-<td>0.41</td>
-<td>位於中軌與下軌之間偏中上，未觸及極端</td>
+<td>0.66</td>
+<td>中軌與上軌之間，未觸及上軌</td>
 </tr>
 <tr>
-<td>BB 上軌／中軌／下軌</td>
-<td>125.01 / 105.81 / 86.60</td>
-<td>快取計算值</td>
+<td>BB upper / mid / lower</td>
+<td>125.59 / 106.53 / 87.47</td>
+<td>價格位於中軌之上</td>
 </tr>
 <tr>
 <td>ATR14</td>
-<td>9.70</td>
-<td>約占價格 9.5%</td>
+<td>9.72</td>
+<td>約占現價 8.6%</td>
 </tr>
 <tr>
 <td>20 日年化波動率</td>
-<td>110.6%</td>
-<td>極高，需以即時資料複核</td>
+<td>110.2%</td>
+<td>極高</td>
+</tr>
+<tr>
+<td>成交量 (vs 10 日均量)</td>
+<td>119.3M vs 68.0M (約 1.75x)</td>
+<td>放量上漲，量能確認</td>
 </tr>
 <tr>
 <td>1 個月報酬</td>
-<td>-7.2%</td>
-<td>弱勢</td>
+<td>+4.2%</td>
+<td>短期轉正</td>
 </tr>
 <tr>
 <td>3 個月報酬</td>
-<td>-35.9%</td>
+<td>-29.5%</td>
 <td>明顯走弱</td>
 </tr>
 <tr>
 <td>6 個月報酬</td>
-<td>-45.8%</td>
+<td>-42.9%</td>
 <td>明顯走弱</td>
 </tr>
 <tr>
 <td>12 個月報酬</td>
-<td>+81.1%</td>
+<td>+101.6%</td>
 <td>長期正報酬</td>
 </tr>
 <tr>
-<td>52 週高／低</td>
+<td>52 週高 / 低</td>
 <td>233.50 / 53.70</td>
-<td>日期未標示，僅供範圍參考</td>
-</tr>
-<tr>
-<td>量能（10 日均量）</td>
-<td>無法計算</td>
-<td>快取最後一根 Volume 為 0，量能確認不可用</td>
+<td>距現價 -51.8% / +109.5%</td>
 </tr>
 </tbody>
 </table>
-<h2>後續所需</h2>
-<ol>
-<li>取得 2026-12-17 收盤後的即時或官方（TWSE）OHLCV 資料，確認最後一根 bar 的完整性。</li>
-<li>待資料可得後重新執行 <code>ta snapshot</code>、<code>ta levels</code> 與 <code>yf fast_info</code>，再補上 S/R 價位、停損參考與量能確認。</li>
-</ol>
-<p>PRICE_DATA_UNAVAILABLE</p>
 <p>MARKET REPORT COMPLETE</p></div>
         </div>
         <div>
           <h4 class="font-bold text-slate-700 mb-2">新聞 (News)</h4>
           <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>News — 2344.TW (華邦電 Winbond) as of 2026-12-17</h1>
-<p>資料來源說明: yfinance 新聞端點遭 proxy 403 封鎖 (fc.yahoo.com / query2.finance.yahoo.com 皆被拒)，本報告全部以 WebSearch 補足，未使用 WebFetch 財經頁面。多數條目引用二手媒體 (TechNews、工商時報、自由財經、TrendForce 新聞稿轉述)，數字以各家報導為準，未與公司正式公告逐筆核對。日期晚於 2026-12-17 者一律視為未知，未納入。</p>
-<p>單位: 華邦電營收與淨利為 TWD，以 億 NT$ 標示；Infineon 交易與 Micron 數字為 USD，以 B 標示。</p>
+<p>資料來源說明: 本次 yfinance 新聞端點 (<code>pipeline/tools/yf 2344.TW news</code>) 仍遭 proxy 403 封鎖 (fc.yahoo.com / query2.finance.yahoo.com)，新聞全部以 WebSearch 補足。<code>info</code> 端點有回傳，但標示為 <code>source: cache</code> (cached_at 2026-12-17T12:49 UTC)，非即時報價，且部分欄位彼此不一致 (見文末資料品質說明)。未使用 WebFetch 讀取財經頁面。多數條目引用 TechNews、自由財經、中央社、TrendForce 新聞稿轉述等二手來源，未與公司正式公告逐筆核對。日期晚於 2026-12-17 者一律視為未知。</p>
+<p>單位: 華邦電營收、淨利、市值以 TWD 計，統一以 億 NT$ 標示 (1 億 = 100,000,000)；Infineon 收購金額為 USD，以 B 標示。本報告不混用 億 與 B 作為同一欄位單位。</p>
 <h2>Top company-specific headlines (last 14d)</h2>
-<p>本期 (2026-12-03 至 2026-12-17) 公司層級新聞有限。下列條目為目前可查到最近的公司新聞，部分超出 14 天窗口，已標註日期。</p>
+<p>本期 (2026-12-03 至 2026-12-17) 能查到的公司新聞以營收數字為主，無新的重大公告。</p>
 <ul>
-<li>2026-12-04 — 11 月合併營收約 305.2 億 NT$，首度突破 300 億、單月歷史新高；月增 3.95%、年增 253.7%；1–11 月累計 2,403.08 億 NT$，年增 201.8% (TechNews, 2026/12/04)。Impact: bullish. 量價同步創高，客製化記憶體與快閃記憶體出貨強勁是主要驅動。</li>
-<li>2026-11-07 — 董事長焦佑鈞表示記憶體漲價力道已達極限，擔心消費端承受力與下一輪景氣反轉過晚到來，可能引發盲目擴產與產能過剩 (TechNews, 2026/11/07)。Impact: bearish (情緒面)。這是管理層首次明確提出「週期頂部」訊號，與前期「缺貨延續」口徑有明顯轉變。</li>
-<li>2026 年第三季財報 (日期未確認，約 11 月) — 合併營收 823.31 億 NT$，季增 37.6%、年增 278.2%；歸屬母公司淨利 354.22 億 NT$，EPS 7.58 元；公司表示客製化記憶體第四季合約價仍有調升空間，供應緊俏可能延續到 2027 年 (財經媒體彙整)。Impact: bullish。以 EPS 與淨利反推股數約 46.7 億股，與 EPS 量級相符。</li>
-<li>2026-09-16/17 — 宣布以 1.12B USD 現金收購 Infineon NOR Flash 與 F-RAM 事業；Infineon 保留 SRAM 與 HYPERRAM 等特殊記憶體。預計 2027 下半年交割，需各國主管機關核准 (Evertiq, 2026/09/17; Morningstar/Dow Jones, 2026/09/16; MoFo 律師事務所新聞稿, 2026/09/16)。Impact: neutral 偏多。擴大 NOR 市占 (TrendForce 引述媒體推估全球市占可超過 30%)，但整併與跨國監管時程長，且收購標的規模約為華邦現有 NOR 業務近半。</li>
-<li>2026-08-06 — 8 月法說，總經理陳沛銘預警 2027 年記憶體缺貨與吃緊程度恐比 2026 年更嚴重；CMS (低功耗 DRAM) 營收年增 78%，平均售價大漲超過 100%、出貨位元約減 10% (TechNews, 2026/08/06)。Impact: bullish。與 11/07 焦佑鈞「已達極限」形成管理層口徑分歧，需留意。</li>
-<li>2026 年 5 月股東會 (日期依報導) — 焦佑鈞預期供不應求要到 2027 下半年才紓解，陳沛銘表示可能延續到 2028 年；第二季 DRAM、NAND Flash 與 NOR Flash 價格漲幅均超過預期 (工商時報/自由財經彙整)。Impact: bullish。屬於較舊的前瞻敘述，供參考。</li>
-<li>期間未確定 — 董事會通過 2026 年上半年每股現金股利 2 元 (財經媒體彙整, 股東會 agenda 文件)。除息日未查證。Impact: neutral。</li>
-<li>期間未確定 — 第四次海外無擔保可轉換公司債，總額 0.75B USD，2027 到期 (2026 年股東會 agenda handbook)。Impact: neutral。屬於再融資與到期安排，需留意 2027 償還壓力。</li>
+<li>2026-12-04 — 11 月合併營收 305.20 億 NT$，月增 3.95%、年增 253.67%，單月首度突破 300 億、歷史新高；1–11 月累計 2,403.08 億 NT$，年增 201.76% (TechNews, 2026/12/04)。Impact: bullish。量價同步創高，客製化記憶體與快閃記憶體出貨強勁。</li>
+<li>2026-12-04 — 同一則報導轉述董事長焦佑鈞看法: AI 需求強勁，但手機與 PC 買氣疲弱，記憶體價格已經偏高，漲價力道應已達頂峰，毛利率難以無止境攀升 (TechNews, 2026/12/04)。Impact: bearish (情緒與估值面)。管理層首次明確提出「週期頂部」口徑。</li>
+<li>2026-11-03 — 董事會通過高雄 Module B 擴產案，資本支出約 731.63 億 NT$，資金來源為自有資金與銀行融資，自 2026 年 11 月起陸續投入 (TechNews 2026/11/03; 自由時報 ec.ltn.com.tw)。Impact: neutral 偏多。擴產時程: 規劃 2029 年下半年小量出貨、2030 年全面開出；有報導指動工儀式可能在 12/29，另一報導寫 2027 年 1 月動工，兩者不一致，未確認。</li>
+<li>2026-11 (約 11 月中，確切日期未核) — 2026 年第三季財報: 合併營收 823.31 億 NT$，季增 37.6%、年增 278.2%；歸屬母公司淨利 354.22 億 NT$，EPS 7.58 元；前三季 EPS 超過 15 元 (TechNews 季報彙整; statementdog)。Impact: bullish。驗算: EPS 7.58 × 約 45 億股 ≈ 341 億 NT$，與淨利 354 億 NT$ 誤差約 4%，在股數與稅後細項可解釋的範圍內。</li>
+<li>2026-09-16/17 — 宣布以 1.12B USD 收購 Infineon 的 NOR Flash 與 F-RAM 事業團隊；預計 2027 年下半年交割，需各國主管機關核准 (TrendForce 2026/09/17 轉述 Economic Daily News; Evertiq 2026/09/17)。Impact: neutral 偏多。若完成可擴大 NOR 規模，全球 NOR 市占據報導可超過 30%；但監管與整合時程長，核准進度未查到。</li>
+<li>2026-08-06 — 8 月法說: 總經理陳沛銘預期 2027 年記憶體缺貨程度可能比 2026 年更嚴重；CMS 低功耗 DRAM 營收年增 78%，平均售價漲幅超過 100%、出貨位元約減 10% (CNA 中央社 2026/08/06; TechNews)。Impact: bullish。與 11/07 與 12/04 董事長「已達頂峰」口徑不一致，為本期最需留意的管理層訊號分歧。</li>
+<li>2026-08 — 8 月單月營收 273.09 億 NT$，年增 289.43% (公司月營收公告彙整)。Impact: bullish。屬於較舊數據，列入脈絡。</li>
+<li>2026-05 (股東會，日期依報導) — 董事會全面改選，延攬前台積電研發大將蔣尚義擔任獨立董事；焦佑鈞表示供不應求要到 2027 下半年才紓解 (自由財經 2026/05/30; 工商時報彙整)。Impact: neutral 偏多。</li>
+<li>期間未確定 — 董事會通過 2026 年上半年每股現金股利 2 元 (TechNews 彙整; 股東會 agenda 文件)。除息日未查證。Impact: neutral。</li>
+<li>期間未確定 — 海外無擔保可轉換公司債 (第四次) 總額約 0.75B USD，2027 年到期 (2026 股東會 agenda handbook)。Impact: neutral。2027 年有再融資或償還安排的壓力，未查到執行進度。</li>
 </ul>
-<p>未找到: 12 月法說會內容、12 月營收 (通常於次月初公布)、監管機關對 Infineon 交易的任何核准或駁回消息、關稅或出口管制直接影響華邦的新聞。</p>
+<p>未找到: 12 月法說或重大訊息、12 月單月營收 (通常 1 月初才公布)、Infineon 交易監管核准或駁回、關稅或出口管制直接針對華邦的消息、2026-12-17 當日股價大漲的具體原因。</p>
 <h2>Sector macro</h2>
 <ul>
-<li>2026-12-09 — Fed 將聯邦基金利率目標區間升息 25 bp 至 4.00–4.25%，12 票全數通過；點陣圖顯示 2027 年再升息兩次。聯準會主席為 Kevin Warsh (federalreserve.gov 新聞稿 2026/12/09; Central Banking 報導)。Impact on 半導體記憶體: 融資成本上升，資本支出密集的記憶體產業估值承壓；對現金流已轉強的華邦影響相對有限，但會壓抑本益比與風險偏好。搜尋結果中有另一則標題為「降息」的條目，時間與內容無法與本次決議對應，已排除。</li>
-<li>2026-11-25 — TrendForce 預測 NAND 合約價 4Q26 上漲 8–13%，1Q27 下跌 0–5%，2Q27 下跌 0–5%；並預估 2Q27 起各類 NAND 產品進入降價週期 (TrendForce 新聞稿, 2026/11/25)。Impact on 華邦: bearish。華邦 NAND 為營收組成之一，1Q27 起價格轉跌會壓縮這部分的成長動能。</li>
-<li>2026-09-14 — TrendForce: NOR Flash 2H26 高容量產品價格預估上漲 90–110%，延續 1H26 的 100–120%；128Mb 以下消費級 4Q26 上漲 10–20%。驅動因素為 AI 伺服器與車用需求，加上台灣供應商供給有限 (TrendForce 新聞稿, 2026/09/14; UDN 轉述)。Impact: bullish。直接對應華邦 NOR 業務。</li>
-<li>2026 年 Q4 至 2027 年 1Q — DRAM 合約價預估 4Q26 上漲約 10–15%、1Q27 再漲約 3–8%，漲幅逐季收斂，2H27 可能持平 (二手來源轉述 TrendForce，未在 TrendForce 原始新聞稿核對)。TrendForce 同時將 2027 年 DRAM 營收預估下修至 1.15T USD (年增 69%)。Impact: mixed。漲幅仍正但邊際放緩，符合管理層「高點逼近」的說法。</li>
-<li>2026-06 — TrendForce: 2H26 NOR Flash 與 SLC NAND 價格續漲，主要供應商傾向透過長期合約 (LTA) 與選擇性接單管理供需 (TrendForce 新聞稿, 2026/06/16)。Impact: bullish。長約化可能平滑未來價格波動。</li>
-<li>關稅與地緣政治 — 本次搜尋未找到直接影響華邦的新關稅或出口管制消息。資訊缺口，不予推論。</li>
+<li>2026-12-09 — Fed 將聯邦基金利率目標區間升息 25 bp 至 4.00–4.25%，12 票全數通過；Chair Kevin Warsh 表示通膨仍偏高，點陣圖顯示 2027 年再升息兩次 (federalreserve.gov 新聞稿 2026/12/09; Central Banking 報導)。Impact on 記憶體族群: 融資成本上升，資本支出密集的記憶體產業估值承壓；華邦目前現金流強，直接衝擊有限，但會壓抑本益比與風險偏好。搜尋結果中另有「降息」標題的舊聞，與本次決議時間不符，已排除。</li>
+<li>2026-12-09 — TrendForce 記憶體現貨價更新: 512Gb TLC NAND 晶圓現貨均價約 10.07 美元，單週跌 20.46%，較 11/30 的 12.659 美元明顯下滑；原因為庫存拋售與終端需求疲弱 (TrendForce 新聞稿 2026/12/09)。Impact on 華邦: bearish。NAND 現貨領先合約價，若持續走弱，2027 年 1 月起的合約談判會受壓。</li>
+<li>2026-12-02 — TrendForce: 512Gb TLC 晶圓現貨再跌 8.18%；12/01 週 DDR4 1Gx8 3200MT/s 主流顆粒現貨均價跌 2.66% 至 42.06 美元 (TrendForce 新聞稿 2026/12/02; 轉述)。Impact: bearish。現貨在 12 月連續下跌，與 11 月高點形成對比。</li>
+<li>2026-11-19 — TrendForce 下修 2026 年 4Q 至 4Q NAND 合約價漲幅預測，由 15–20% 降為 8–13% (經 Xenospectrum 等二手報導)。Impact on 華邦: bearish。NAND 漲幅收斂，但仍為正值。</li>
+<li>2026 年 4Q — TrendForce 預估 PC DRAM 合約價 4Q26 季增 13–18%；DRAM 漲幅逐季收斂，傳統 DRAM 價格可能於 2027 年下半年趨穩、2028 年下跌 (二手來源轉述 TrendForce，未在原始新聞稿核對)。Impact: mixed。仍為正漲幅，但邊際放緩，與董事長「漲價達頂」口徑一致。</li>
+<li>2026-09-14 — TrendForce: NOR Flash 2H26 高容量產品價格預估上漲 90–110%，延續 1H26 的 100–120%；128Mb 以下消費級 4Q26 漲 10–20%。驅動為 AI 伺服器與車用需求，加上台灣供應商供給有限 (TrendForce 新聞稿 2026/09/14; UDN 轉述)。Impact: bullish。直接對應華邦 NOR 業務，為目前最正面的產品價格訊號。</li>
+<li>關稅 (Section 232 半導體) — 2026 年 1 月 14 日公告的首批措施僅對一小部分先進晶片加徵 25%。11 月底仍未公布更廣泛的半導體關稅稅率 (Focus Taiwan 2026/11/26)。台美貿易協定已約定台灣廠商享有預先優惠待遇，台灣經濟部表示既有 MOU 對赴美投資的台灣企業提供免稅。12/07 美方 USTR 點名韓國記憶體產業 (兩家韓企佔全球 DRAM 超過 70%)，針對對象為韓系而非台系。Impact on 華邦: neutral，直接風險低，但仍為尾端風險。</li>
 </ul>
 <h2>Peer signals</h2>
 <ul>
-<li>南亞科 (2408) — 12/4 週收 358.5 元，單週漲 16.4%；12/11 盤中因大盤拖累下跌 22 元 (-6.77%)，股價在 300 元上下震盪。11 月營收創單月新高但股價反應有限。法人 2027 EPS 預估 108.72 元，目標價 652 元 (來源為媒體彙整之券商觀點，非公司指引)。</li>
-<li>旺宏 (2337) — 12/4 收 71.8 元，單日漲 9.79%；但 11 月營收月減 5.2%，為連續 11 個月年增後首度月減。Impact on 華邦 NOR 讀數: bearish 偏中性。需確認是季節性還是需求轉弱，單月資料不足以定論。</li>
-<li>力積電 (6770) — 12/4 收 52.9 元，週漲 2.72%；報導指出消費性電子需求疲弱，限制記憶體族群反彈力道。</li>
-<li>Micron (MU) — FY26 Q4 (2026/09/30 公布) 創紀錄，DRAM 營收季增 27% 至 39.8B USD；FY27 Q1 指引營收 61.5B USD ±1.5B USD，non-GAAP 毛利率約 86.25%，管理層稱 Q1 為 FY27 毛利率底部。整體為記憶體供給仍偏緊的正面訊號。FY27 Q1 財報公布日未查證。</li>
+<li>南亞科 (2408) — Q3 營收季增 61.9%，同樣創單月新高；公司表示只能滿足客戶約 50–60% 需求，供給緊俏 (TrendForce 報導)。Impact on 華邦: bullish (基本面同步)。12 月股價有回落，本次未取得 12/11 之後的精確價格，不作數字推論。</li>
+<li>三星 / SK hynix — 美方點名韓國記憶體 (12/07 報導)。Impact on 華邦: neutral。若美國對韓系施壓成真，可能改變全球供給結構，為待觀察變數。</li>
+<li>旺宏 (2337) 與力積電 (6770) — 本次未查到 12 月可靠的月營收或股價數字，不作推論。</li>
 </ul>
 <h2>Forward calendar (next 14d, 2026-12-17 至 2026-12-31)</h2>
 <ul>
-<li>12 月中下旬 (日期未查證) — Micron FY27 Q1 財報與指引，為記憶體族群當期最重要的同業事件。預期影響: 若 DRAM 定價與毛利率指引優於預期則正面，但市場已部分反映。</li>
-<li>12 月下旬 (日期未查證) — TrendForce 可能發布 1Q27 合約價更新。預期影響: NAND 降價訊號若被確認會偏空，DRAM 漲幅收斂幅度是關鍵。</li>
-<li>除息日 (日期未查證) — 2026 上半年現金股利 2 元的除息日未確認；需以公開資訊觀測站為準。</li>
-<li>2027-01-05 至 01-10 (窗口外，僅供參考) — 華邦 12 月營收公布，將是年末量價的第一個實際數字。</li>
-<li>2027-01 (窗口外) — 下次 FOMC 會議，窗口內無 Fed 事件。</li>
+<li>12 月下旬 (日期未查證) — Micron FY27 Q1 財報與指引，為記憶體族群當期最重要的同業事件；若 DRAM 定價與毛利率指引優於市場預期則偏正面，但需以公告為準。</li>
+<li>12 月下旬 (日期未查證) — TrendForce 可能發布 1Q27 合約價更新；NAND 降價若被確認偏空，DRAM 漲幅收斂幅度是關鍵。</li>
+<li>12/29 (單一報導，未確認) — 高雄 Module B 動工儀式的可能日期。</li>
+<li>除息日 (日期未查證) — 上半年現金股利 2 元的除息日未確認，需以公開資訊觀測站為準。</li>
+<li>窗口外參考: 2027 年 1 月上旬華邦 12 月營收公布；2027 年 1 月 FOMC 會議。</li>
+<li>窗口外參考: 2027 年 2 月中前後 2026 年 Q4 財報 (yfinance 欄位為估計日期，<code>isEarningsDateEstimate: true</code>，未確認)。</li>
 </ul>
 <h2>Catalyst table</h2>
+<p>單位: 營收 億 NT$；市值 億 NT$；股價 NT$。</p>
 <table>
 <thead>
 <tr>
@@ -2413,27 +2175,51 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
 <tbody>
 <tr>
 <td>2026-12-09 (已發生)</td>
-<td>Fed 升息 25 bp 至 4.00–4.25%，點陣圖暗示 2027 再升息兩次</td>
+<td>Fed 升息 25 bp 至 4.00–4.25%，暗示 2027 再升息兩次</td>
 <td>偏空 (估值)</td>
 <td>已確認，federalreserve.gov</td>
 </tr>
 <tr>
-<td>2026-11-25 (已發生)</td>
-<td>TrendForce: NAND 1Q27 合約價 -0~5%，2Q27 起降價週期</td>
+<td>2026-12-09 (已發生)</td>
+<td>TrendForce: 512Gb NAND 晶圓現貨週跌 20.46% 至約 10.07 美元</td>
 <td>偏空</td>
-<td>已確認新聞稿，預測性質</td>
+<td>已確認新聞稿，現貨非合約價</td>
 </tr>
 <tr>
 <td>2026-12-04 (已發生)</td>
-<td>11 月營收 305.2 億 NT$，單月新高</td>
+<td>11 月營收 305.20 億 NT$，單月新高，年增 253.67%</td>
 <td>偏多</td>
 <td>媒體彙整，未核對公司公告</td>
 </tr>
 <tr>
-<td>2026-12 中下旬 (未查證)</td>
+<td>2026-12-04 (已發生)</td>
+<td>董事長稱記憶體漲價已達頂峰、毛利率難再大幅攀升</td>
+<td>偏空 (情緒)</td>
+<td>媒體轉述，與 8 月口徑分歧</td>
+</tr>
+<tr>
+<td>2026-11-19 (已發生)</td>
+<td>TrendForce 4Q NAND 合約價漲幅由 15–20% 下修至 8–13%</td>
+<td>偏空</td>
+<td>二手轉述，原始新聞稿未核對</td>
+</tr>
+<tr>
+<td>2026-11-03 (已發生)</td>
+<td>董事會核准高雄 Module B 擴產，資本支出約 731.63 億 NT$</td>
+<td>中性</td>
+<td>公司董事會決議</td>
+</tr>
+<tr>
+<td>2026-09-16/17 (已發生)</td>
+<td>收購 Infineon NOR / F-RAM，金額 1.12B USD</td>
+<td>偏多 (規模)</td>
+<td>2027 下半年交割，需主管機關核准</td>
+</tr>
+<tr>
+<td>2026-12 下旬 (未查證)</td>
 <td>Micron FY27 Q1 財報與指引</td>
 <td>中性偏多</td>
-<td>日期未確認；指引營收 61.5B USD</td>
+<td>日期未確認</td>
 </tr>
 <tr>
 <td>2026-12 下旬 (未查證)</td>
@@ -2443,9 +2229,15 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
 </tr>
 <tr>
 <td>2026-12 (未查證)</td>
-<td>2026 上半年現金股利 2 元除息</td>
+<td>上半年現金股利 2 元除息</td>
 <td>中性</td>
 <td>除息日未確認</td>
+</tr>
+<tr>
+<td>2026-12-29 (單一報導)</td>
+<td>高雄 Module B 動工儀式可能日期</td>
+<td>中性</td>
+<td>未確認</td>
 </tr>
 <tr>
 <td>2027-01 上旬 (窗口外)</td>
@@ -2455,80 +2247,227 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
 </tr>
 <tr>
 <td>2027 下半年 (窗口外)</td>
-<td>Infineon NOR / F-RAM 收購交割</td>
-<td>偏多 (規模)</td>
-<td>需主管機關核准，進度未查到</td>
+<td>Infineon NOR / F-RAM 交割</td>
+<td>偏多</td>
+<td>監管進度未查到</td>
 </tr>
 <tr>
 <td>2027 (窗口外)</td>
-<td>海外可轉換公債 0.75B USD 到期</td>
+<td>海外可轉債 約 0.75B USD 到期</td>
 <td>中性</td>
 <td>再融資安排未查到</td>
 </tr>
 </tbody>
 </table>
+<h2>股價脈絡與資料品質</h2>
+<p><code>info</code> 端點 (cache) 顯示 2344.TW 收盤 112.5 NT$，當日 +10.0 NT$ (+9.76%)，日內區間 102.5–112.5，成交量約 1.19 億股，為 3 個月均量 6,788 萬股的約 1.8 倍。52 週區間 71.2–233.5 NT$，目前價位距 52 週高點約 52% 折讓；50 日均線 131.5、200 日均線 144.1，價格位於兩者之下。市值約 5,062.5 億 NT$ (112.5 × 45 億股)。</p>
+<p>資料品質注意:<br />
+- 上述日內漲幅的具體原因在本次搜尋中未找到，不推論是否與新聞相關。<br />
+- <code>info</code> 中 forward EPS 50.22 與 forward P/E 2.24 與 Q3 單季 EPS 7.58 的量級明顯不一致，疑為分析師估計或資料錯誤，本報告不採用。<br />
+- <code>totalRevenue</code> (約 2,070.5 億 NT$) 低於 2026 年 1–11 月累計營收 2,403.08 億 NT$，顯示欄位可能過時。<br />
+- <code>dividendRate</code> (2.5) 與公告的 H1 現金股利 2 元不一致。<br />
+- 分析師目標價均值 205.9、中位數 209、區間 120–360 NT$，共 8 家，建議 Buy。資料時點未知。</p>
 <h2>Net read</h2>
-<p>本期公司新聞以基本面為主，且基本面數字仍強: 11 月營收創 305.2 億 NT$ 單月新高，第三季 EPS 7.58 元，NOR 價格仍在上漲，Infineon NOR 收購若完成將擴大該業務規模。然而訊號正在分化: 管理層自 11 月起明確提出「漲價已達極限」與景氣反轉的擔憂，8 月法說的「2027 年更缺貨」口徑與之不一致；TrendForce 11/25 預估 NAND 1Q27 起降價；旺宏 11 月月減、南亞科股價在 12 月高點後回落，都顯示市場開始對成長二階導數定價。Fed 12/9 升息並暗示 2027 再升兩次，對高資本支出的記憶體股估值形成壓力。綜合來看，新聞淨影響為 <strong>mixed 偏多但動能減弱</strong>，幅度中等: 短期營收與價格數據仍支撐多方敘事，中期需要觀察 Micron 財報與 1Q27 合約價是否確認 NAND 降價、DRAM 漲幅持續收斂。資訊缺口包括 12 月法說內容、Infineon 交易監管進度與關稅相關訊息，這些未查到的部分不作推論。本報告不含交易建議。</p>
+<p>本期公司層級新聞以基本面數字為主，而且數字仍強: 11 月營收 305.20 億 NT$ 創單月新高，前三季 EPS 超過 15 元，NOR Flash 價格在 2H26 仍被預估大漲，Infineon NOR 收購若完成將擴大該業務規模。然而訊號分化已經很明顯。董事長在 11 月與 12 月明確表示漲價已達頂峰，與 8 月「2027 年更缺貨」的口徑形成反差；TrendForce 的 NAND 合約價漲幅已由 15–20% 下修至 8–13%，NAND 現貨於 12 月初單週重挫約 20%；Fed 於 12/09 升息並暗示 2027 年再升兩次，壓抑高資本支出記憶體股的估值。股價層面，當日 +9.76% 的反彈仍在 50 日與 200 日均線之下，距 52 週高點約 52% 折讓，顯示市場已大幅提前反映景氣見頂的可能性。綜合來看，新聞淨影響為 <strong>mixed，基本面偏多但動能偏空，幅度中等</strong>: 短期營收與 NOR 價格數據仍支撐多方敘事，但現貨與合約價的方向轉折、管理層口徑轉變，是中期最需要追蹤的變數。後續觀察重點包括 Micron 財報、1Q27 合約價更新，以及華邦 12 月營收 (2027 年 1 月初)。資訊缺口包括 12 月法說或重大訊息、Infineon 交易監管進度、以及 12/17 當日上漲的具體原因，這些未查到的部分不作推論。本報告不含交易建議。</p>
 <p>NEWS REPORT COMPLETE</p></div>
         </div>
         <div>
           <h4 class="font-bold text-slate-700 mb-2">情緒 (Sentiment)</h4>
           <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Sentiment — 2344.TW（華邦電）as of 2026-12-17</h1>
-<p>注意事項：<br />
-- 本報告依指定日期 2026-12-17 撰寫，但執行環境當日為 2026-12-16。<br />
-- 社群資料多為 2026 年 3 月至 6 月的舊文，距離 as-of 日期約半年，不代表當前情緒。<br />
-- Reddit、StockTwits 依指示視為 DATA_UNAVAILABLE，未查詢。<br />
-- 內部人與機構持股趨勢資料為空值，屬資料缺口，不代表「無交易」或「無變動」。</p>
+<p>本份為 Phase 1 重新掃描（RE-SCAN），取代當日較早因價格資料源中斷而未完成的版本。</p>
+<h2>資料狀態與注意事項</h2>
+<ul>
+<li>yf 工具本次可取得：<code>rec_summary</code>、<code>recommendations</code>、<code>major_holders</code>。</li>
+<li>yf 工具回傳空陣列：<code>insider</code>、<code>inst_holders</code>。Yahoo cookie/crumb 取得失敗，且 proxy 對 query1/query2.finance.yahoo.com、fc.yahoo.com、guce.yahoo.com 回傳 403。空陣列應視為<strong>資料缺口</strong>，不代表「無內部人交易」或「無機構持股變動」。</li>
+<li>Reddit、StockTwits 依指示略過（host 遭封鎖），標記為 DATA_UNAVAILABLE。</li>
+<li>WebSearch 本次未取得 2026 年 12 月的散戶討論。搜尋結果的時間點分散，多數落在 2026 年 4 月至 10 月。下方散戶段落沿用前一版報告的引用，<strong>本次未逐篇核對原文</strong>，僅供定性參考。</li>
+<li>網路上的股價快照（最後一筆約 155.50 TWD，日期為 2026-10-19）與 as-of 日期相差約兩個月，不可當作 12 月底即時價格。</li>
+</ul>
 <h2>Analyst consensus</h2>
-<p>8 家：7 buy（3 strongBuy + 4 buy）/ 1 hold / 0 sell。<br />
-- 近期變化：約 2 個月前為 4 strongBuy + 4 buy（0 hold）。最近一個月內有 1 家由 strongBuy 降為 hold，其餘評等不變。<br />
-- 目標價變動：yf 工具未提供，無法判定。<br />
-- 外資觀點（CMoney 文章轉述，屬券商研究、非社群）：利基型 DRAM 漲價趨勢可延續至明年，AI 帶動 NOR Flash 需求穩健，今年 EPS 上看 18.9 元。此為單一來源引述，未經原文核對。</p>
+<p>yf <code>rec_summary</code>（主要來源）：目前 8 家，3 strongBuy + 4 buy / 1 hold / 0 sell / 0 strongSell，即約 7 buy、1 hold、0 sell。</p>
+<p>評等結構走勢（yf <code>rec_summary</code>，四個期間）：</p>
+<table>
+<thead>
+<tr>
+<th>期間</th>
+<th>strongBuy</th>
+<th>buy</th>
+<th>hold</th>
+<th>sell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0m（目前）</td>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>-1m</td>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>-2m</td>
+<td>4</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>-3m</td>
+<td>4</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>近期變化：在 -2m 至 -1m 之間，有 1 家由 strongBuy 降為 hold。評等變動的確切日期與券商名稱，工具未提供。</li>
+<li>目標價變動：yf 工具未回傳，無法判定。</li>
+<li>次要來源（投資網站彙整，WebSearch）：5 buy / 1 hold / 0 sell，目標價平均值在不同快照間不一致（約 146 TWD 與約 234 TWD 兩種數字並存，高低價區間差距大）。此來源與 yf 的家數與目標價均不一致，可信度低，僅作參考。</li>
+<li>個別券商訊息（WebSearch 摘要，未核對原文）：摩根士丹利曾於 2026-03-19 改評為 Hold；摩根大通於 2026-06 維持 Buy 並上調目標價。</li>
+</ul>
 <h2>Retail social</h2>
 <ul>
-<li>Reddit：DATA_UNAVAILABLE（依指示略過）。</li>
+<li>Reddit：DATA_UNAVAILABLE（host 封鎖，依指示略過）。</li>
 <li>StockTwits：DATA_UNAVAILABLE（依指示略過）。</li>
-<li>PTT（經 WebSearch，轉貼站與搜尋摘要為主，非原站直接讀取）：</li>
-<li>偏空：「2344華邦電(空)」一文引發討論，論點為記憶體族群強弱分化、華邦電落後。（約 2026-06）</li>
-<li>分歧：有人認為回檔是洗盤、看好 AI 需求；多數留言認為利多已廣為人知，並警示可能重演航運股高點反轉。（約 2026-04）</li>
-<li>偏悲觀：有網友表示對華邦電沒有信心，留言質疑操作紀律，並提及外資連續賣超。（約 2026-06-22）</li>
-<li>CMoney 股市爆料同學會（2344 頁面）：多空並陳，平台摘要引用「美光濾你也跌」等悲觀語句，也有人表示逢低布局。頁面未標日期，且內容為平台彙整，不一定逐字反映會員原文。</li>
-<li>UDN 報導：近期回檔引發熱議，網友看法分歧，一派看 AI 需求，另一派認為資金已轉向其他族群。</li>
-<li>Investing.com 留言（2026 年 3 月底至 4 月初）：多為簡短看空或吐槽，參考價值有限。</li>
-<li>散戶聲量：無法量化提及次數，僅能定性判斷為中等偏低、以零星討論為主。</li>
+<li>PTT（前一版引用，本次未逐篇核對）：</li>
+<li>偏空：「2344華邦電(空)」一文引發討論，論點為記憶體族群強弱分化、華邦電相對落後（約 2026-06）。</li>
+<li>分歧：有人認為回檔是洗盤、看好 AI 需求，多數留言則警示利多已廣為人知，並擔心重演航運股高點反轉情境（約 2026-04）。</li>
+<li>偏悲觀：留言質疑操作紀律，並提及外資連續賣超（約 2026-06）。</li>
+<li>UDN 報導：近期回檔引發熱議，網友看法分歧。一派看 AI 需求，另一派認為資金已轉向其他族群。</li>
+<li>CMoney 股市爆料同學會（2344 頁面）：多空並陳，頁面未標日期，內容為平台彙整。</li>
+<li>散戶聲量：無法量化提及次數。以定性判斷，本次可取得的討論量屬中等偏低、零星分散，與一般記憶體族群的高關注度相比並不突出。</li>
 </ul>
-<p>Sources:<br />
-- <a href="https://udn.com/news/story/12806/9453024">udn.com 報導</a><br />
-- <a href="https://udn.com/news/story/12806/9279585">udn.com 報導</a><br />
-- <a href="https://disp.cc/b/Stock/i6Kt">disp.cc PTT 轉貼</a><br />
-- <a href="https://disp.cc/b/Stock/i5gQ">disp.cc PTT 轉貼</a><br />
-- <a href="https://www.cmoney.tw/follow/channel/stock-2344">CMoney 2344 頁面</a><br />
-- <a href="https://www.cmoney.tw/forum/stock/WB">CMoney 股市爆料 WB 頁</a><br />
-- <a href="https://hk.investing.com/equities/winbond-scoreboard">Investing.com 華邦電留言區</a></p>
-<ul>
-<li>Themes（依出現頻率排序）：</li>
-<li>AI 需求推動 NOR Flash、利基型 DRAM 漲價（多方主論點）。</li>
-<li>記憶體族群內部強弱分化，華邦電相對落後（空方主論點）。</li>
-<li>外資連續賣超與資金轉移至其他題材。</li>
-<li>「華崩電」式的股價波動疑慮與操作紀律批評。</li>
-</ul>
+<p>Themes（依出現頻率排序，定性）：<br />
+1. AI 需求推動 NOR Flash 與利基型 DRAM 漲價（多方主論點）。<br />
+2. 記憶體族群內部強弱分化，華邦電相對落後（空方主論點）。<br />
+3. 外資賣超與資金轉往其他題材。<br />
+4. 股價波動大與操作紀律的批評。</p>
 <h2>Insider activity</h2>
-<p>Net 6mo：無法判定。yf insider 回傳空陣列，無 CEO、CFO 或其他董監事交易紀錄。此為資料缺口，不等同於零交易。</p>
+<p>Net 6mo：<strong>無法判定</strong>。yf <code>insider</code> 回傳空陣列，無法得知 CEO、CFO 或其他董監事的買賣金額與方向。此為資料缺口，不等同於零交易。</p>
+<p>WebSearch 相關訊息（日期與完整內容未核對）：<br />
+- 華新麗華持股報導指出仍持有約 96.5 萬張，市場關注其是否續行調節；另有報導提及華新處分約 1.4 萬張。這兩則為法人大股東動向，不等同於個別內部人交易，且報導日期不明。<br />
+- 2026 年 5 月股東會全面改選董事，並延攬前台積電研發主管蔣尚義擔任獨立董事（自由財經報導）。</p>
 <h2>Ownership shifts</h2>
 <ul>
-<li>內部人持股：28.85%。</li>
-<li>機構持股：23.24%（占流通股 32.65%），機構家數 230。</li>
-<li>機構持股趨勢：inst_holders 回傳空陣列，無法判定增減方向。</li>
+<li>內部人持股比例：28.85%（yf <code>major_holders</code>）。</li>
+<li>機構持股比例：23.24%，占流通股 32.65%，機構家數 230（yf <code>major_holders</code>）。</li>
+<li>機構持股增減趨勢：yf <code>inst_holders</code> 回傳空陣列，無法判定方向。</li>
+<li>集中度判讀：內部人與大股東持股比例高，流通股相對較少，股價對資金進出與法人調節的敏感度可能較高。此為結構性觀察，不代表買賣方向。</li>
 </ul>
 <h2>Net sentiment score</h2>
 <ul>
-<li>分析師面：偏多（7/8 buy，近期 1 家降為 hold）。</li>
-<li>散戶面（舊文為主）：分歧偏空。</li>
+<li>分析師面：偏多。yf 8 家中 7 家為 buy 以上，1 家降為 hold，0 家 sell。</li>
+<li>散戶面（資料偏舊、樣本少）：分歧，偏空至中性。</li>
 <li>內部人面：無資料。</li>
-<li>綜合：<strong>中性偏多（信心：低）</strong>。分析師共識偏多，但散戶訊號偏舊、樣本少，且內部人與機構趨勢缺資料，無法支撐高信心判斷。</li>
+<li>機構面：僅有持股比例，無趨勢資料。</li>
+<li>綜合：<strong>中性偏多（信心：低）</strong>。分析師評等結構仍偏多，但近期出現一次 strongBuy 降為 hold 的訊號。散戶資料多為舊文，內部人與機構趨勢缺資料，不足以支持高信心判斷。</li>
 </ul>
-<p>Divergence flag：<strong>是（信心低）</strong>。分析師多數偏多，而可取得的散戶討論偏分歧至偏空。但兩者時間差距大（散戶為 2026 年 3 至 6 月，分析師為近期），此訊號不宜單獨解讀。</p>
-<p>Notes on tool errors: yf 工具的 Yahoo cookie/crumb 取得失敗，部分 host 遭 proxy 403，但 rec_summary、recommendations、major_holders 仍有回傳資料。</p>
+<p>Divergence flag：<strong>是（信心低）</strong>。分析師多數偏多，可取得的散戶討論則分歧至偏空。但兩者時間差距大（散戶多為 2026 年 3 至 6 月，分析師為近期），此訊號不宜單獨解讀。</p>
+<h2>指標摘要</h2>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>數值</th>
+<th>來源</th>
+<th>備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分析師家數</td>
+<td>8（3 strongBuy / 4 buy / 1 hold / 0 sell）</td>
+<td>yf rec_summary</td>
+<td>0m 期間</td>
+</tr>
+<tr>
+<td>分析師買進比例</td>
+<td>7/8 ≈ 87.5%</td>
+<td>yf rec_summary</td>
+<td>次要來源為 5/1/0，不一致</td>
+</tr>
+<tr>
+<td>近期評等變動</td>
+<td>1 家 strongBuy 降為 hold（-2m 至 -1m）</td>
+<td>yf rec_summary</td>
+<td>券商與日期未知</td>
+</tr>
+<tr>
+<td>目標價（TWD）</td>
+<td>未取得（次要來源平均值不一致，約 146 與約 234）</td>
+<td>WebSearch</td>
+<td>低可信度</td>
+</tr>
+<tr>
+<td>內部人 6 個月淨買賣</td>
+<td>無法判定</td>
+<td>yf insider（空陣列）</td>
+<td>資料缺口</td>
+</tr>
+<tr>
+<td>內部人持股比例</td>
+<td>28.85%</td>
+<td>yf major_holders</td>
+<td>單一時點</td>
+</tr>
+<tr>
+<td>機構持股比例</td>
+<td>23.24%（占流通股 32.65%）</td>
+<td>yf major_holders</td>
+<td>單一時點</td>
+</tr>
+<tr>
+<td>機構家數</td>
+<td>230</td>
+<td>yf major_holders</td>
+<td>單一時點</td>
+</tr>
+<tr>
+<td>機構持股趨勢</td>
+<td>無法判定</td>
+<td>yf inst_holders（空陣列）</td>
+<td>資料缺口</td>
+</tr>
+<tr>
+<td>Reddit / StockTwits</td>
+<td>DATA_UNAVAILABLE</td>
+<td>—</td>
+<td>host 封鎖</td>
+</tr>
+<tr>
+<td>散戶聲量</td>
+<td>中等偏低（定性）</td>
+<td>WebSearch</td>
+<td>無法量化</td>
+</tr>
+<tr>
+<td>散戶傾向</td>
+<td>分歧偏空（舊文為主）</td>
+<td>WebSearch（前版引用）</td>
+<td>未核對原文</td>
+</tr>
+<tr>
+<td>綜合情緒</td>
+<td>中性偏多</td>
+<td>本報告判讀</td>
+<td>信心低</td>
+</tr>
+<tr>
+<td>分歧旗標</td>
+<td>是</td>
+<td>本報告判讀</td>
+<td>信心低</td>
+</tr>
+</tbody>
+</table>
 <p>SENTIMENT REPORT COMPLETE</p></div>
         </div>
       </div>
@@ -2541,88 +2480,73 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
           <h4 class="font-bold text-green-700 mb-2">🐂 多方 (Bull)</h4>
           <div class="agent-prose text-sm bg-green-50 p-3 rounded border border-green-200"><h1>Bull case round 1 — 2344.TW</h1>
 <h2>Thesis（一句話）</h2>
-<p>華邦電正處於利基型記憶體（NOR Flash／CMS 低功耗 DRAM）量價齊揚的景氣上行期，財務體質由淨負債轉為淨現金 468.5億、ROE 達 44.4%，但股價僅以 6.4x trailing P/E、4.2x EV/EBITDA 定價，遠低於同業 12–18x／6–9x，提供顯著的價值重估空間。</p>
+<p>華邦電正處於記憶體漲價循環的獲利爆發期，TTM 獲利已是 FY2025 全年的 18 倍、淨現金轉正，但股價仍以遠低於同業的 P/E 7.2x / EV/EBITDA 4.2x 定價，加上 NOR Flash 結構性漲價與 Infineon 併購擴大規模，提供顯著的估值修復空間。</p>
 <h2>Growth drivers</h2>
 <ul>
-<li>11 月合併營收 305.2 億 NT$，單月歷史新高，月增 3.95%、年增 253.7%；1–11 月累計 2,403.08 億，年增 201.8%（news.md）。</li>
-<li>Q3'26 單季營收 823.3 億，季增 37.6%、年增 278.2%，淨利 354.22 億、EPS 7.58（news.md）；毛利率已擴張至 70.6%、淨利率 43.0%（fundamentals.md）。</li>
-<li>CMS（低功耗 DRAM）8 月法說顯示營收年增 78%，ASP 大漲逾 100%（news.md），反映利基型 DRAM 供需吃緊、公司掌握產品差異化定價權。</li>
-<li>NOR Flash 2H26 高容量產品價格估漲 90–110%，受 AI 伺服器與車用需求驅動（TrendForce, news.md），DRAM 合約價 4Q26 估漲 10–15%、1Q27 再漲 3–8%（news.md），漲幅趨緩但方向仍為正，未進入下行。</li>
-<li>Infineon NOR Flash／F-RAM 事業收購（1.12B USD）完成後，全球 NOR 市占可望超過 30%（TrendForce 引述, news.md），直接擴大規模與議價力。</li>
+<li><strong>營收加速度</strong>：11 月單月營收 305.20 億 TWD，月增 3.95%、年增 253.67%，單月首度突破 300 億、歷史新高；1–11 月累計 2,403.08 億 TWD，年增 201.76%（news.md）。Q3'26 單季營收 823.3 億，QoQ +37.6%、YoY +278.2%（fundamentals.md）。</li>
+<li><strong>毛利率連續擴張</strong>：由 Q2'25 22.6% 一路擴張至 Q3'26 70.6%，TTM 淨利率 35.4–43.0%，TTM 淨利 732.7 億，為 FY2025 全年淨利（39.6 億）的約 18 倍（fundamentals.md）。</li>
+<li><strong>定價權實證</strong>：CMS 低功耗 DRAM 營收年增 78%，平均售價漲幅超過 100%，但出貨位元僅減 10%（news.md 8/6 法說），顯示漲價遠大於量縮，為真正的利潤擴張而非單純堆貨。</li>
+<li><strong>NOR Flash 結構性多頭</strong>：TrendForce 預估 2H26 高容量 NOR 價格上漲 90–110%，延續 1H26 的 100–120%，驅動力為 AI 伺服器與車用需求加上台廠供給有限（news.md 9/14），直接對應華邦核心業務。</li>
+<li><strong>產能擴張落地</strong>：Q3'26 單季 capex 160.7 億為近年新高，加上 2026-11-03 董事會核准高雄 Module B 擴產案，資本支出約 731.63 億 TWD，為 2029–2030 年的下一波成長鋪路（news.md）。</li>
 </ul>
 <h2>Moat</h2>
-<p>利基型記憶體（CMS、NOR、安控快閃）相對商用 DRAM/NAND 客製化程度高、認證週期長，switching cost 高；加上 Infineon 整併後市占集中度提升，形成供給端的規模優勢。財務面，淨現金 468.5億、流動比 2.50、負債權益比降至 19.1%（FY2025 的 50.3% 大幅去槓桿），使公司有能力在景氣下行期仍維持資本支出與配息，是同業中財務彈性最佳的族群之一。</p>
+<p>華邦電的護城河在於利基型記憶體（車用/工控級 DRAM、NOR、安全快閃 TrustME）而非commodity DRAM：客戶認證週期長、規格客製化，轉換成本高於標準型記憶體；南亞科同期亦表示僅能滿足客戶 50–60% 需求（news.md peer signals），顯示利基供給全面吃緊而非單一公司現象。若完成收購 Infineon 的 NOR / F-RAM 事業（1.12B USD，news.md 9/16），全球 NOR 市占可望超過 30%，將規模優勢疊加在既有客製化優勢之上，強化對車用、工業客戶的議價力。</p>
 <h2>Upside scenario</h2>
-<ul>
-<li>FY2026E EPS（Q1 2.00 + Q2 5.40 + Q3 7.49 實際 + Q4 consensus 10.38）= 25.27 元（fundamentals.md）。</li>
-<li>Base：以 8x（仍低於同業估計區間 12–18x 下緣）× 25.27 = NT$202，較現價 102.5 <strong>+97%</strong>。</li>
-<li>Bull：以 12x（同業下緣）× 25.27 = NT$303，<strong>+196%</strong>；與 info 欄位 forward EPS 50.2（存在口徑疑慮，fundamentals.md 已標註）在 6x 的極保守倍數下亦指向約 NT$301，兩種方法互相驗證，支持 NT$300 區間的樂觀目標。</li>
-<li>即便維持現有 trailing P/E 6.4x 不變，單靠 Q4'26 consensus EPS 較 Q3'26 高約 39%（10.38 vs 7.49）即可帶動股價自然上修。</li>
-</ul>
+<p>以 FY2026 代理 EPS（Q1 2.00 + Q2 5.40 + Q3 7.49 + Q4 估計 10.38 ≈ 25.27 TWD，fundamentals.md 假設性推算）為基礎：<br />
+- <strong>Base</strong>：給予仍遠低於同業估計（15–20x）的 P/E 10x × 25.27 = 約 252.7 TWD，較現價 112.5 上漲約 +125%。<br />
+- <strong>Bull</strong>：若估值修復至同業估計區間下緣 P/E 15x × 25.27 = 約 379 TWD，上漲約 +237%。<br />
+- <strong>交叉驗證</strong>：分析師目標價均值 205.9、中位數 209（8 家，sentiment.md / news.md），對應現價仍有約 +83–86% 空間，與上述 base case 量級一致。<br />
+- 以 EV/EBITDA 觀察：現為 4.2x，若修復至同業估計下緣 8x（EBITDA 不變），企業價值隱含上漲接近一倍，支持相同結論。</p>
 <h2>Catalysts（dated）</h2>
 <ul>
-<li>2026-12 下旬（未確認日）— Micron FY27 Q1 財報與指引（營收指引 61.5B USD，毛利率約 86.25% 為「底部」），確認記憶體供給仍偏緊（news.md）。</li>
-<li>2026-12 下旬（未確認日）— TrendForce 1Q27 合約價更新，DRAM 漲幅收斂但方向仍正為關鍵驗證點。</li>
-<li>2027-01 上旬 — 華邦 12 月合併營收公布，為 11 月單月新高後的動能確認。</li>
-<li>2027-02-11（Yahoo 預估）— Q4'26 財報，consensus EPS 10.38，較 Q3'26 實際高約 39%，為估值重估觸發點。</li>
-<li>2027 下半年 — Infineon NOR／F-RAM 交割完成，市占躍升至全球逾 30%，為中期結構性利多。</li>
+<li>2026-12 下旬（未確認日期）— Micron FY27 Q1 財報與指引，若 DRAM 定價優於預期為正面訊號。</li>
+<li>2026-12 下旬（未確認日期）— TrendForce 1Q27 合約價更新，NOR/DRAM 漲幅若優於現貨走勢可扭轉市場對「漲價見頂」的疑慮。</li>
+<li>2026-12-29（單一報導，未確認）— 高雄 Module B 動工儀式，確認擴產進度。</li>
+<li>2027-01 上旬 — 華邦 12 月營收公布，驗證 Q4 動能是否延續 11 月創高趨勢。</li>
+<li>2027 下半年 — Infineon NOR / F-RAM 交割完成，規模效益落地。</li>
 </ul>
-<h2>Tactical（技術面）</h2>
-<p>市場報告標註快取資料不可驗證（PRICE_DATA_UNAVAILABLE），僅供參考：RSI14 42.07 中性、未超賣，MACD histogram 轉為 +0.30，顯示零軸下方初步回穩訊號；12 個月報酬仍為 +81.1%，顯示長期上升結構未破壞，近期 3–6 個月的大幅拉回（−35.9%／−45.8%）與基本面爆發性成長（11 月營收創新高）形成技術面滯後、基本面領先的背離，一旦即時資料確認、MA 轉強，存在補漲空間。此判讀基於快取資料，待即時行情驗證。</p>
-<h2>Rebuttal to bear round 0</h2>
-<p>目前尚無 round 0 bear 報告可逐點反駁，以下針對 fundamentals.md／news.md 中最可能被空方引用的紅旗預先回應：<br />
-- 「盈餘循環性高，FY2023 曾轉虧」：屬實，但當前驅動力來自結構性 AI／車用 NOR 與低功耗 DRAM 需求，Infineon 併購進一步鞏固規模，與單純景氣循環的 FY2022–23 情境不同；且公司已由淨負債轉為淨現金 468.5億，下行期承壓能力遠優於上一輪。<br />
-- 「應收帳款暴增 3.1 倍、FCF/NI 僅 0.82」：在營收 Q2→Q3 季增 37.6% 的爆發期，應收帳款隨出貨放大屬正常現象，OCF/NI 仍達 1.19 顯示應計品質健康；TTM FCF 603.8億仍可覆蓋股利 5.4 倍。<br />
-- 「董事長 11/07 稱漲價已達極限」：與 8 月法說總經理「2027 缺貨更嚴重」口徑分歧，但 TrendForce 11/25 對 DRAM 1Q27 仍預估上漲 3–8%（僅收斂非反轉），NOR 價格趨勢未變，分歧本身代表管理層審慎而非基本面轉差。<br />
-- 「股價低於 50／200 日均線 22–29%」：技術面落後於基本面，正是價值進場訊號而非結構轉空，且資料本身被標註不可驗證。</p>
+<h2>Tactical（technical）</h2>
+<p>2026-12-17 單日 +9.8%，向上跳空開出，成交量 119.3M 為 10 日均量的 1.75x，屬放量確認；RSI14 由 12-15 低點 34.55 回升至中性 49.07；MACD histogram 由 +0.30 擴大至 +1.16，零軸下方動能回升；股價已收復 MA20（106.53）。短線結構正由超賣反彈轉為技術性修復，若能進一步站穩並突破 117（前支撐轉壓力）與 128（12-02 高點），將挑戰 MA50（130.68），確立中期底部成形的第一步。</p>
+<h2>Rebuttal to bear round 1</h2>
+<p>（本輪無既有 bear 報告可直接引用，以下針對 Phase-1 報告中最可能的空方論點預先反駁）</p>
+<ul>
+<li>預期空方論點：「董事長已明確表示漲價達頂峰，循環性極高，2023 年曾毛利率僅 29.9% 甚至淨損」。<br />
+  反駁：即便漲價動能放緩，TrendForce 仍預估 NAND 合約價 4Q26 上漲 8–13%（非轉負），NOR 仍預估上漲 90–110%（news.md），且公司已將淨現金部位由負轉正 468.5 億、流動比率 2.50，體質遠優於 2023 年谷底，下行緩衝明顯增強。</li>
+<li>預期空方論點：「股價仍在 MA50、MA200 之下，中期趨勢仍為空頭」。<br />
+  反駁：12-17 的放量跳空反彈（+9.8%，量能 1.75x）加上 RSI 與 MACD 同步轉強，是底部反轉的早期訊號；且現價相對 52 週高點已折讓 52%，下檔空間有限，風險報酬不對稱地偏向多方。</li>
+<li>預期空方論點：「NAND 現貨價單週重挫 20.46%，Fed 升息壓抑高資本支出股估值」。<br />
+  反駁：現貨領先合約價但波動性本來就高於合約價，公司核心利基產品（NOR、車用/工控 DRAM）定價機制更貼近合約與客製化長約；且公司現為淨現金部位（468.5 億），升息對其融資成本影響有限，與高槓桿同業不同。</li>
+</ul>
 <h2>Confidence</h2>
-<p>7/10。基本面（營收、毛利率、去槓桿、NOR/CMS 漲價）證據扎實且多來源互相驗證，估值折價明顯；信心未達 8–9 因管理層口徑分歧、NAND 1Q27 轉跌訊號、Fed 升息壓抑估值，以及技術面資料品質不足，需等 2027-02-11 財報與 Micron 指引進一步確認。</p>
+<p>7/10。基本面（獲利爆發、淨現金轉正、估值遠低於同業）與結構性催化劑（NOR 漲價、Infineon 併購、擴產）證據扎實，但管理層口徑分歧（「已達頂峰」vs「2027 更缺貨」）與中期技術結構仍偏空，使上漲路徑需要更多數據確認（Micron 財報、1Q27 合約價）才能轉為高信心。</p>
 <p>BULL ROUND 1 COMPLETE</p></div>
         </div>
         <div>
           <h4 class="font-bold text-red-700 mb-2">🐻 空方 (Bear)</h4>
           <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Bear case round 1 — 2344.TW</h1>
 <h2>Thesis（一句話）</h2>
-<p>華邦電目前的「低本益比」是記憶體循環頂部盈餘的假象，財報品質（應收帳款暴增、權益來源不明、資本支出急升）與管理層口徑矛盾同時出現，股價已跌破所有長期均線，風險報酬不利於做多。</p>
-<h2>需求面風險</h2>
-<ul>
-<li>管理層口徑自相矛盾：董事長焦佑鈞於 2026-11-07 明確表示記憶體漲價力道已達極限，憂心下一輪景氣反轉來得過晚、恐引發盲目擴產與產能過剩；此說法與 2026-08-06 總經理陳沛銘「2027 年缺貨恐比 2026 年更嚴重」、以及股東會「供不應求延續到 2027 下半年甚至 2028 年」的說法直接矛盾。管理層自己都在上修與下修之間反覆，外部投資人難以信任任何單一前瞻敘述。</li>
-<li>TrendForce（2026-11-25）預估 NAND 合約價 1Q27 即轉跌 0–5%，2Q27 起正式進入降價循環；NAND 是華邦營收組成之一，此為管理層「漲價已達極限」說法的外部佐證。</li>
-<li>DRAM 深度循環性：FY2022 淨利 129.3億 → FY2023 轉為淨損 −11.5億，一年內由盈轉虧。目前 TTM 淨利 732.7億、淨利率 35.4%、ROE 44.4% 皆為歷史異常高點，外推為常態是重大錯誤。</li>
-<li>旺宏 11 月營收月減 5.2%（連續 11 個月年增後首度轉負）、南亞科股價自高點明顯回落，顯示記憶體族群成長二階導數已開始轉弱。</li>
-</ul>
-<h2>margin ／現金流風險</h2>
-<ul>
-<li>FCF/NI TTM 僅 0.82，低於 0.9 健康門檻，Q2'26（0.74）與 Q3'26（0.84）皆未達標，主因應收帳款由 FY2025 的 160.7億 暴增至 Q3'26 的 493.1億，兩季內增至 3.1 倍。這代表帳面獲利尚未轉為現金，客戶付款行為一旦放緩，現金流將明顯轉弱。</li>
-<li>資本支出急遽擴張：Q3'26 單季資本支出 159.5億，為 Q4'25（21.3億）的 7.5 倍，資本支出 / 折舊比達 FY2025 折舊的 2.1 倍，已進入明確擴產階段。若 DRAM／NAND 價格如 TrendForce 預估般在 1Q27 起轉弱，高資本支出將直接壓縮 FCF，且擴產本身正是董事長本人擔心的「產能過剩」風險來源。</li>
-<li>資料品質存疑：info 欄位 freeCashflow（374.1億）與季度加總 FCF（603.8億）相差達 230億；payoutRatio（3.1%）與以股利／EPS 計算的約 16% 不符；trailingEps（16.0）與季度加總（15.65）亦有落差。多重口徑不一致，顯示財報資料需要更嚴謹查證，不宜照單全收使用最樂觀的口徑。</li>
-</ul>
-<h2>資產負債表／稀釋風險</h2>
-<ul>
-<li>權益來源不明：Q1'26 至 Q3'26 股東權益由 1,079.4億 增至 2,173.2億，增加 1,093.8億，但同期淨利合計僅 698.5億，差額約 395億 無法由淨利解釋。可能來源包含增資、可轉債轉換或其他綜合損益（OCI），但 info 顯示流通股數仍維持 45億股未變，資料無法自行驗證，此為未解的重大疑點，若涉及稀釋將直接壓低每股價值。</li>
-<li>公司尚有第四次海外無擔保可轉換公司債 0.75B USD、2027 到期，屆時無論轉換或贖回皆可能再度牽動股本與現金部位。</li>
-</ul>
+<p>華邦電目前的獲利與估值反映的是記憶體價格週期的高點而非常態，管理層已公開示警「漲價已達頂峰」，NAND 現貨與合約價雙雙轉弱，加上擴產 capex 大增侵蝕 FCF，低 P/E 很可能是循環陷阱（value trap），中期趨勢仍為空頭排列。</p>
+<h2>需求 / 市場風險</h2>
+<p>華邦電歷史上毛利率波動極大：2022 年 45.5% → 2023 年崩跌至 29.9%（當年營業虧損 16.1 億、淨損 11.5 億）、2024 年僅 29.4%。目前 Q3'26 毛利率 70.6%、營業利益率 53.5% 是這波記憶體漲價循環推升的結果，TTM 淨利 732.7 億是 FY2025 全年淨利 39.6 億的約 18 倍，獲利基礎極不穩定。更關鍵的是管理層口徑已經轉向：董事長焦佑鈞於 2026-12-04 明確表示「記憶體漲價力道應已達頂峰，毛利率難以無止境攀升」，與 8 月「2027 年缺貨更嚴重」的說法直接矛盾，顯示公司內部對景氣高點的判斷已經鬆動。同時 TrendForce 數據顯示 NAND 現貨價格連續重挫（12/09 單週 -20.46%、12/02 單週 -8.18%），且 4Q NAND 合約價漲幅預測已由 15–20% 下修至 8–13%；DRAM 漲幅也被預期逐季收斂，2027 下半年趨穩、2028 年下跌。這些都是價格上行動能減弱的領先訊號，直接衝擊明年合約價談判。</p>
+<h2>利潤率 / 現金流風險</h2>
+<p>Q3'26 單季 capex 達 160.7 億，為近年新高，加上董事會核准高雄 Module B 擴產案（資本支出約 731.63 億，自 2026/11 起陸續投入，2029 下半年才小量出貨），未來數年將持續壓縮自由現金流。TTM FCF / 淨利僅 0.82，已低於 0.9 的健康線，顯示獲利品質在擴產壓力下開始走弱。另外應收帳款 2025 年底 160.7 億，較 2024 年底 100.4 億大增 60%，遠超過營收 9.6% 的成長幅度，需留意是否有提前認列或客戶付款週期拉長的跡象。公司財務資料本身也存在多處內部矛盾（yf freeCashflow 374.1 億 vs 季度加總 603.8 億、forward P/E 異常為 2.24、股利紀錄與股利率矛盾），增加判讀不確定性。</p>
 <h2>估值風險</h2>
 <ul>
-<li>Bear：假設記憶體下行循環使獲利回歸正常化（TTM EPS 15.65 打五折反映 NAND 轉跌與 DRAM 漲幅收斂），以 trailing P/E 同為 6.4x 計算 → 7.8 × 6.4 ≈ NT$50，較現價 102.5 下跌約 −51%。</li>
-<li>Worst：以 P/B 口徑計算，現價隱含 P/B 2.2x（BVPS 46.04），若重演 FY2023 式虧損情境，市場多給予接近淨值甚至折價，P/B 壓縮至 1.0x → 目標約 NT$46，下跌約 −55%；技術面 52 週低點 $53.70 亦可作為更保守的下檔參考（較現價 −47.6%）。</li>
+<li>Bear：以循環回歸情境估算 — 若獲利回落至 FY2025 水準（淨利率 4.4%），以 TTM 營收 2070.5 億計算，淨利約 91 億，EPS 約 2.02 TWD；套用同業週期性本益比估計低端 15x → 目標價約 $30.3，較現價 $112.5 下跌約 -73%。</li>
+<li>Worst：記憶體股在 2023 年曾出現淨損，本益比失效；本輪股價已在 2026 年創下 52 週低點 $53.70，較現價再跌 -52.3% 並非沒有先例，若 NAND/DRAM 價格轉弱確認，不排除回測此低點。</li>
 </ul>
-<h2>競爭／監管</h2>
-<ul>
-<li>Infineon NOR／F-RAM 收購（1.12B USD）預計 2027 下半年才交割，需多國主管機關核准，時程長且整併風險未知；在此之前無法貢獻營收，卻已鎖定資本與管理資源。</li>
-<li>NAND（旺宏同業數據轉弱）與 DRAM（南亞科高點回落）同業訊號皆顯示族群內部分化，華邦的 specialty DRAM／NOR 優勢能否持續抵禦景氣反轉仍待驗證。</li>
-</ul>
-<h2>技術面</h2>
-<ul>
-<li>現價 102.5 已跌破 MA20（105.80，−3.1%）、MA50（131.98，約 −22%／−22.3%）、MA200（143.01，約 −29%／−28.3%），MA 排列呈空頭結構（MA20 &lt; MA50 &lt; MA200）。</li>
-<li>3 個月報酬 −35.9%、6 個月報酬 −45.8%，顯示中期動能明顯轉弱；RSI14 僅 42.07，MACD 仍在零軸下方（−7.92），雖 histogram 轉正（+0.30）但尚未形成確認的多方訊號。</li>
-<li>關鍵破底價位：若跌破 52 週低點 $53.70 附近區域，將確認長期空頭趨勢延續；短線反彈若無法站回 MA20（105.80）以上，應視為逃命式反彈。</li>
-<li>注意：market.md 標註為 PRICE_DATA_UNAVAILABLE（快取資料、最後一根 K 線不完整），以上技術讀數僅供參考，不可直接作為停損依據。</li>
-</ul>
-<h2>對多方的回應</h2>
-<p>目前尚無前一輪多方報告（round 0 bull）可供逐點反駁；若多方論點聚焦於「11 月營收創新高」「Q3 EPS 7.58／毛利率仍擴張」或「低本益比代表便宜」，反駁重點為：11 月營收創高（305.2億）與 Q3'26 EPS 未達 consensus（7.49 vs 7.74，−3.2%）同時存在，顯示成長动能已出現摩擦；低本益比（trailing 6.4x）正是循環頂部盈餘的典型訊號，FY2022→FY2023 的盈轉虧已有先例；Infineon 收購、股利等多方素材皆屬中長期或未確定時程事件，無法抵銷眼前應收帳款與權益來源的財報品質疑慮。</p>
+<h2>競爭 / 法規風險</h2>
+<p>收購 Infineon NOR Flash / F-RAM 事業（1.12B USD）預計 2027 下半年交割，需多國主管機關核准，整合與監管時程皆存在不確定性，目前尚未查到核准進度。美國 USTR 於 12/07 點名韓國記憶體廠商（三星、SK hynix 合計逾 70% 全球 DRAM 份額），雖非直接針對台灣，但半導體 Section 232 關稅尚未就更廣泛品項定案，仍是尾端風險。華邦電在 DRAM 市場為利基型小廠，缺乏三星 / SK hynix 的規模與定價主導權，景氣反轉時議價能力相對弱。2027 年到期的海外可轉債（約 0.75B USD）再融資安排亦未見公開進度。</p>
+<h2>戰術面（技術面）</h2>
+<p>中期結構仍為空頭：MA20 (106.53) &lt; MA50 (130.68) &lt; MA200 (142.96)，價格仍低於 MA50 約 -13.9%、MA200 約 -21.3%。12/17 單日 +9.8% 的跳空反彈缺乏明確新聞面解釋（news 報告亦查無當日具體上漲原因），在 beta 2.16、ATR14 達現價 8.6%、20 日年化波動率 110.2% 的極端波動環境下，不排除為軋空式反彈而非趨勢反轉，須留意是否出現出貨 / 派發訊號。關鍵破位水準：跌破 MA20 ($106.53) 與 $102.50（12/16 收盤區）將使反彈定性轉弱，再跌破 $96.00、$88.20（11/20 低點，邏輯停損位）則確認中期空頭延續，距現價約 -21.6%。3 個月報酬 -29.5%、6 個月 -42.9%，趨勢未扭轉。</p>
+<h2>對先前多方論點的回應</h2>
+<p>本輪為第一輪辯論，尚無前一輪 bull 報告可直接反駁。先針對最常見的潛在多方論點預先回應：<br />
+- 潛在論點：「P/E 僅 7.2x、EV/EBITDA 僅 4.2x，估值便宜」<br />
+  反駁：這是以週期高點的 TTM 獲利計算的估值，分母（獲利）本身不具持續性，便宜本益比在記憶體股的歷史經驗中常是賣出訊號而非買進訊號（2022 年 P/E 低點後緊接 2023 年淨損即為先例）。<br />
+- 潛在論點：「淨現金 468.5 億、流動比率 2.50，財務體質佳」<br />
+  反駁：淨現金轉正主要來自本輪循環獲利留存，而非結構性改善；一旦進入擴產期（Module B 731.63 億）與景氣反轉，現金部位將快速被 capex 與可能的庫存周轉惡化吃掉。</p>
 <h2>信心</h2>
-<p>7/10。財報品質疑點（應收帳款 3.1 倍、權益來源 395億 缺口、FCF/NI 低於門檻）、管理層口徑自相矛盾、以及股價已全面跌破長期均線三者同時出現，構成紮實的做空／避險理由；信心未達滿分的原因是部分關鍵技術資料（market.md）標註為不可用，且 DRAM／NOR 現貨漲價與 11 月營收創高的多頭動能短期內仍未完全消失。</p>
+<p>6/10。循環見頂的證據（管理層口徑轉變、NAND 現貨與合約價雙弱、歷史毛利率劇烈波動）具體且可追溯，但短線出現放量反彈、RSI 回到中性，若記憶體價格意外延續強勢，空方論點的時機判斷可能偏早。</p>
 <p>BEAR ROUND 1 COMPLETE</p></div>
         </div>
       </div>
@@ -2634,22 +2558,23 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
         <div>
           <h4 class="font-bold text-red-700 mb-2">⚡ 進攻 (Aggressive)</h4>
           <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Aggressive risk view — 2344.TW</h1>
-<h2>Where trader is too cautious</h2>
+<h2>交易者過於保守之處</h2>
 <ul>
-<li>交易員以「PRICE_DATA_UNAVAILABLE」為由全面退場（AVOID／不設價位／不建倉），但這是<strong>資料品質問題</strong>，不是<strong>基本面問題</strong>。11 月營收 305.2億 創單月新高（年增 253.7%），Q3 毛利率 70.6% 已連續四季擴張，淨現金 +468.5億、OCF/NI 1.19 ——這些都是已核實、非快取的硬數據，不受當日 K 線錯誤影響，卻被同一份「資料不足」理由一併凍結。</li>
-<li>investment_plan.md 本身的立場是 NEUTRAL（非 SHORT），且明確列出 Upside trigger（395億 權益缺口若證實為 OCI、12 月營收維持 300億 以上、Micron／TrendForce 確認 DRAM 續漲）。完全不留倉，等於把「等訊號」與「等完美價格資料」綁在一起，會錯過訊號出現當下的進場視窗——尤其 2027-01 上旬營收公布與 2027-02-11 財報兩個催化劑都在數週內，到時再等「乾淨的即時行情」才進場，alpha 已被市場消化。</li>
+<li>trade_proposal.md 以單一根快取 K 線（12/16 Volume=0、OHLC 異常）全面否決建倉，等同把整個方向性判斷綁死在一筆資料瑕疵上。但 investment_plan.md 自己的敘述已給出可用訊號：12/17 放量 1.75x、單日 +9.8%，這是當下即時成交資料，不是那根有問題的快取 bar，不應被一併連坐。</li>
+<li>等「Q3 完整季報的權益變動表」與「TWSE 官方 OHLCV 回補」才評估進場，等於要等到所有不確定性都消失才動手——到那時 1Q27 合約價與 12 月營收很可能已經反映在股價，alpha 已被市場吃掉。技術面的分水嶺 117／128 已經寫在計畫裡，不必等基本面全數落地才能用價格確認。</li>
+<li>基本面的不對稱本來就偏多：P/E 4.5x、EV/EBITDA 4.2x、淨現金 468.5 億（約每股 10 元），空方 30 元目標價本身低於每股淨值，證據強度明顯弱於多方的可驗證數據（NOR 漲價 90–110%、南亞科需求滿足率僅 50–60%）。LOW conviction 的 NEUTRAL 判定，低估了這組風險報酬。</li>
 </ul>
-<h2>Recommended adjustments</h2>
+<h2>建議調整</h2>
 <ul>
-<li>Size：不建倉 → 極小觀察倉（遠低於半倉，建議僅為 investment_plan.md 定義之「觀察倉」上限的一部分）。理由：基本面已有兩項硬數據（營收創高、毛利率擴張）獨立於價格資料缺陷之外，值得用極小部位買一個「資訊選擇權」。</li>
-<li>Stop：目前無可信價位，不建議在資料修復前設硬停損；但可用 investment_plan.md 已引用之 ATR14（約占快取價位 9.5%）與 20 日年化波動率 110.6% 作為部位規模上限的依據——波動度已知，只是絕對價位未知，兩者不應混為一談。</li>
-<li>Entry：資料一旦恢復（取得 2026-12-17 收盤後 TWSE 官方 OHLCV），應立即以極小倉進場測試，而非再等 Crux 2（395億 缺口）完全釐清——等到缺口百分之百釐清，營收與財報催化劑可能已經兌現完畢。</li>
-<li>Consider：若有流動性，可用極小名目金額的價外買權（call，到期涵蓋 2027-02-11 財報）替代現股，用選擇權的有限下檔鎖定「資料風險」，同時保留財報超預期的上檔曝險。</li>
+<li>Size：觀察倉（遠低於半倉）→ 半倉試單。以當前波動度（ATR14≈9.5% of price）而言，半倉仍在可承受範圍，且能在上檔觸發（站穩 117 突破 128）後自然加碼到接近全倉。</li>
+<li>Stop：不要用 102.5 當停損——那幾乎等於當前價位，ATR 9.70 點的波動一根長紅長黑就洗出場。改用 88.2（約低一個 ATR 以上）作為核心部位停損，給波動留出呼吸空間。</li>
+<li>Entry：不須等待「資料來源恢復 + Q3 權益變動表釐清」兩項條件都滿足才進場；12/17 的放量突破本身就是進場理由，可現在以半倉試單進場，待觸發訊號確認後加碼。</li>
+<li>Consider：用選擇權做槓桿變體——買進 2027-02（Q4 財報前到期）call spread，例如 Buy 110 / Sell 128 call spread，用有限權利金鎖定上檔（117/128 分水嶺）re-rate 的爆發力，同時避開「資料不足」疑慮對正股停損的干擾。</li>
 </ul>
-<h2>Asymmetry argument</h2>
-<p>以 ATR14 ≈ 9.5% 快取波動度估算，極小觀察倉在最壞情境（資料恢復後立即出現一個 ATR 的逆向跳空）之絕對虧損遠低於正常部位；而上檔若 Crux 2 解除、Q4 EPS 貼近 consensus 10.38，investment_plan.md 已列出轉 LONG（MEDIUM）情境，潛在重估空間明顯大於極小倉所承擔之下檔。用「觀察倉」規模換取「不缺席催化劑視窗」的不對稱，是划算的。</p>
-<h2>What I'd push for</h2>
-<p>在價格資料修復後第一時間，以遠小於半倉的極小部位進場（或改用到期涵蓋 2027-02-11 財報的價外買權），把「資料不完整」限制在部位規模上而非完全退出場外；同時持續追蹤 395億 權益缺口與 12 月營收，一旦任一 Upside trigger 確認即按 investment_plan.md 的 MEDIUM 信心框架加碼，而非從零開始重建部位。</p>
+<h2>不對稱性論證</h2>
+<p>以每股計：Entry ≈102.5，Stop=88.2 → 最大損失 14.3 元/股；Target 1=117、Target 2=128 → 實際上檔 14.5～25.5 元/股，R:R 約 1～1.8；若 1Q27 合約價確認且 P/E 向多方論點的 10–15x re-rate，上檔可看到 150 元以上，B/A 可達 3x 以上。1 張（1000 股）部位最大損失約 14,300 元，換取的是一個被淨現金與低 P/E 保護、且有明確催化劑（Micron 指引、TrendForce 1Q27 合約價、12 月營收）的不對稱機會。</p>
+<h2>我會力推的方向</h2>
+<p>現在就以半倉試單進場，停損設在 88.2 而非 102.5，並搭配 2027-02 到期的 call spread 做槓桿加碼，不等資料源與季報完全釐清——12/17 的放量突破與已公開的基本面數據已足夠支撐一個風險可控、報酬不對稱的起始部位，待 117/128 確認後再加碼到近全倉。</p>
 <p>AGGRESSIVE VIEW COMPLETE</p></div>
         </div>
         <div>
@@ -2657,27 +2582,27 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
           <div class="agent-prose text-sm bg-blue-50 p-3 rounded border border-blue-200"><h1>Conservative risk view — 2344.TW</h1>
 <h2>Where trader is too aggressive</h2>
 <ul>
-<li>trade_proposal.md 已採 AVOID／HOLD、不設任何價位，方向正確；但「既有持股可考慮降至中性權重」這句仍留有模糊空間。保守立場認為：在 market.md 明確標註 PRICE_DATA_UNAVAILABLE——最後一根 K 線（2026-12-16）Volume 為 0、Open=High=Close=102.5、Low=88.8，結構不完整，且 Yahoo Finance、TWSE、cnyes 即時來源全數連線被拒——任何規模的部位調整（無論新倉或既有倉）都缺乏可驗證的參考價，連「降一級」這種相對判斷都站不住腳，因為分母（現價）本身不可信。</li>
-<li>investment_plan.md Crux 2 指出 Q1'26–Q3'26 權益增加約 395億 TWD 無法由同期淨利（約 698.5億 vs 權益增加 1,093.8億）解釋，且 news.md 以 Q3 淨利反推股數約 46.7億股，高於 info 的 45億股，暗示可能已有可轉債轉換或增資稀釋。這是尚未經季報權益變動表核實的財報品質紅旗，任何以目前 EPS／P/E（6.4x trailing、2.0x forward）支持的「便宜」論述，在股數分母可能被低估的情況下都可能高估每股價值。</li>
-<li>fundamentals.md 另列多項口徑不一致（info freeCashflow 374.1億 vs 季度加總 603.8億；payoutRatio 3.1% vs 計算約 16%；trailingEps 16.0 vs 季度加總 15.65），顯示資料來源本身品質不穩，疊加價格資料不可用，形成雙重不確定性。</li>
+<li>trade_proposal.md 本身已判定 AVOID，方向正確，但 investment_plan.md 的 sizing guidance 仍留了一個口子：「最多以試單規模（遠低於半倉）布局，並以 102.5 或 88.2 作為邏輯停損」。在 ATR14 約 9.70（現價約 9.5%）、20 日年化波動率 110.6%、beta 2.16 的條件下，任何「試單」都承擔遠高於一般持股的波動暴險，不應該把「遠低於半倉」當作風險已控制的理由——半倉的零頭乘以極端波動度，絕對金額風險仍可能偏大。</li>
+<li>102.5／88.2 這兩個停損參考點本身是從 PRICE_DATA_UNAVAILABLE 的 2026-12-16 快取 K 線（Volume=0、O=H=C=102.5、Low=88.8）推導而來，trade_proposal.md 自己也承認「不以快取數值推導結論」。拿不可信的價位當停損邏輯，等於停損本身帶有未知誤差，比停損設得過寬更危險——因為你可能根本不知道真正的風險邊界在哪。</li>
+<li>Investment_plan 已指出 TTM 淨利是 FY2025 的 18 倍、2023 年曾虧損，高度循環性的盈餘配上低 P/E 容易誤導成「便宜」；管理層口徑從「2027 更缺貨」轉向「漲價已達頂峰」，加上 NAND 現貨兩週跌 27%，都是尚未被價格充分反映的領先風險訊號。</li>
 </ul>
 <h2>Tail scenarios</h2>
 <ul>
-<li>Scenario A：395億 權益缺口經季報證實為大幅可轉債轉換或增資稀釋 → EPS 與每股淨值需重新計算，目前以 trailing EPS 15.65–16.0 算出的 6.4–6.6x P/E 及淨值可能同步下修，估值吸引力錯覺破滅（investment_plan.md Downside trigger 已列此情境，但未給出具體跌幅，依規則不推測價位）。</li>
-<li>Scenario B：TrendForce 將 1Q27 DRAM 合約價下修至持平或下跌，疊加 Q3'26 EPS 已未達 consensus（7.49 vs 7.74，−3.2%）、董事長 2026-11-07 表態「漲價已達極限」→ Q4'26 consensus EPS 10.38（較 Q3 高 39%）落空風險高，循環頂部提前確認（fundamentals.md 已示警 FY2022→FY2023 淨利可自 129.3億 翻轉為 −11.5億 的先例）。</li>
-<li>Scenario C：價格資料來源持續無法連線，2026-12-17 實際收盤與快取 bar 的落差若顯著大於預期，現有「快取參考數值」（ATR14≈9.70、20 日年化波動率 110.6%）可能嚴重低估或高估真實波動，任何依此估算的停損或倉位規模都會失真。</li>
+<li>Scenario A（機率約 30%）：12 月營收月減 + TrendForce 1Q27 NOR／利基 DRAM 合約價下修至持平或下跌 → 跌破 102.5，若快速測試 88.2，以約 102.5 進場估算，損失約 (102.5−88.2)=14.3，占比約 14%。</li>
+<li>Scenario B（機率約 15%）：Fed 偏鷹派立場延續（12/09 已升息）疊加高 beta（2.16）股估值倍數壓縮，與基本面無關的系統性賣壓同步放大跌幅，使停損被跳空穿越（gap through），實際成交價劣於 88.2，滑價風險未被計入。</li>
+<li>Scenario C（機率約 10%）：Q3 權益增加 395 億缺口證實為可轉債轉換或增資稀釋 EPS，而非 OCI，稀釋後每股淨值與 EPS 同步下修，引發估值重定錨，與技術停損脫鉤的基本面型賣壓。</li>
 </ul>
 <h2>Recommended adjustments</h2>
 <ul>
-<li>Size：不論現有規模為何，皆應降至「觀察倉／近乎零」，而非僅「中性權重」。investment_plan.md 已建議「遠低於半倉」，保守立場要求更明確：在 Crux 2（395億 缺口）與價格資料完整性兩項前提皆未解決前，不應持有任何方向性曝險。</li>
-<li>Stop：無法設定，亦不應設定——任何基於快取價 102.5 或 MA 數值算出的停損，等同在不存在的價格基礎上建立假性安全感。</li>
-<li>Entry：等待（1）2026-12-17 收盤後取得官方 TWSE OHLCV 並重新執行 ta snapshot／levels；（2）Q3'26 完整季報權益變動表與 MOPS 流通股數確認稀釋情況，兩者缺一不可。</li>
-<li>Consider：若持有既有部位，可評估以台股指數期貨或同業（如旺宏）空頭部位作臨時對沖，降低在資料空窗期的方向性曝險，而非等待「價位恢復」才動作。</li>
+<li>Size：維持 AVOID／不建倉的結論，若既有持股，應降至中性權重或更低，不建議用「試單規模」搶反彈。</li>
+<li>Stop：在官方（TWSE）即時 OHLCV 資料確認前，不採用 102.5／88.2 作為可執行停損；待資料修復後，應以新收盤結構重新計算，且停損應較快取推導值更緊。</li>
+<li>Entry：等待兩項確認（價格資料完整性、Q3 權益變動稀釋釐清）後，分批試單進場，不一次到半倉。</li>
+<li>Consider：若必須參與產業曝險，可用 SOX 指數或南亞科等同業做對沖，分散單一個股資料不透明與高 beta 的集中風險。</li>
 </ul>
 <h2>Position-level $ risk</h2>
-<p>無法計算。entry、stop 與 shares 數均未提供（trade_proposal.md 明確表示「不適用（無新倉）」且不設價位）。在現價本身被標註不可驗證的情況下，任何 $ 損失試算都只是對不存在資料的幻覺運算，不具參考價值。此為可接受的風險揭露方式——寧可不給數字，也不要給錯誤的假確定性。</p>
+<p>若以約 102.5 試單進場並以 88.2 為停損，每股風險 14.3，占比約 14%，對照 110.6% 的年化波動度並不寬裕；但因停損基礎資料本身不可信，實際風險可能顯著更高，不可接受。</p>
 <h2>What I'd push for</h2>
-<p>堅決支持 AVOID／不建倉的結論，並進一步主張既有持股應視為「資料空窗期的強制去風險」情境，優先降至接近零曝險而非僅「中性權重」，因為 395億 權益缺口與 PRICE_DATA_UNAVAILABLE 是兩個獨立但同樣致命的不確定性來源，任何疊加其上的部位規模（即使很小）都是在對兩個未知數同時下注；唯有等 TWSE 官方價格與 Q3'26 季報權益變動表／MOPS 股數雙重確認後，才具備重新評估的最低前提。</p>
+<p>在價格資料來源恢復官方驗證、且 Q3 權益增加 395 億的稀釋性質釐清之前，不建立任何新部位；既有持股應降至中性或更低權重，不用「觀察倉」當作風險已控管的藉口，待兩項確認訊號出現後再以分批小額方式重新評估進場。</p>
 <p>CONSERVATIVE VIEW COMPLETE</p></div>
         </div>
         <div>
@@ -2685,33 +2610,32 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
           <div class="agent-prose text-sm bg-slate-100 p-3 rounded border border-slate-300"><h1>Neutral risk view — 2344.TW</h1>
 <h2>Points of agreement (both sides)</h2>
 <ul>
-<li>方向一致：不建立新方向性部位（AVOID），既有持股應降低曝險，與 trade_proposal.md 的 HOLD／降至中性權重結論不衝突。</li>
-<li>皆同意目前<strong>無法設定任何停損價</strong>：market.md 標註 PRICE_DATA_UNAVAILABLE（2026-12-16 K 線 Volume=0、OHLC 結構不完整，即時來源全數連線被拒），任何以快取價 102.5 或快取 ATR 推出的停損都缺乏可驗證基礎。</li>
-<li>皆同意 Crux 2（約 395億 TWD 權益增加無法由淨利解釋，可能涉及可轉債轉換或增資稀釋）是尚未解決的硬性紅旗，影響每股估值可信度。</li>
-<li>時間軸一致：數週至一季，驗證點落在 2026-12 下旬（TrendForce／Micron）、2027-01 上旬（12月營收）、2027-02-11（Q4 財報）。</li>
+<li>兩方都同意現在不應建立正常規模部位，分歧只在於「是否留一個極小觀察倉」的程度差異。</li>
+<li>都認可下一步決定權在外部催化劑：Micron 財報指引、TrendForce 1Q27 NOR／利基 DRAM 合約價更新、2027-01 上旬 12 月營收。</li>
+<li>都承認目前的判斷基礎存在雜訊（aggressive 強調資料待修復、conservative 質疑快取 K 線），但實際上 trade_proposal.md 已採用 12-16／12-17 真實收盤與開盤區間設定 102.50／117／128／88.20，並非仍卡在資料缺失階段。</li>
 </ul>
 <h2>Aggressive overreach</h2>
 <ul>
-<li>Where：建議「資料恢復即以極小倉立即進場」，並用快取 ATR14（9.5%／9.70）作為部位規模依據。</li>
-<li>Why：ATR 本身是從同一組被標註不可信的價格序列算出，用不可信的分母去校準「極小倉」規模，邏輯上與其自己承認的「資料缺陷」矛盾。此外，三個催化劑（12月下旬、1月上旬、2/11）皆非近一兩日事件，「等資料恢復」不等於「錯過視窗」，alpha 流失的急迫性被誇大。</li>
+<li>Where：主張問題只是「資料品質問題」，建議資料恢復後立即用極小倉或價外買權進場測試。</li>
+<li>Why：market.md 與 trade_proposal.md 顯示 12/17 已有真實成交（放量 1.75 倍、+9.8% 收 112.50），R:R 本身可被計算且未達標準——Target1（117）僅 +4.0%，停損 102.50 為 -8.9%，R:R 遠低於 1.5 門檻。問題核心不是資料不足，而是風險報酬比本身不理想；用「資訊選擇權」包裝提前進場，忽略了結構性缺陷，且買權流動性未經驗證，屬過度樂觀的反射性論述。</li>
 </ul>
 <h2>Conservative overreach</h2>
 <ul>
-<li>Where：主張既有持股應「降至近乎零」而非「中性權重」，並建議以台指期或同業（旺宏）空頭部位對沖。</li>
-<li>Why：trade_proposal.md 已明確「無新倉」，既有持股規模調整本就是 investment_plan.md 的既定指引，保守方要求「更極端」缺乏新增證據支撐，屬於對同一事實的重複加碼表態。同時，建議用期貨或同業放空作對沖，等同引入新的方向性曝險與基差風險，其定價與規模同樣依賴目前不可信的市場資料，違背保守方自己主張的「無可驗證價格即不應承擔曝險」原則。</li>
+<li>Where：以「快取 K 線不可信」全盤否定 102.50／88.20 可作為停損依據，並列出 30%／15%／10% 的情境機率與滑價風險。</li>
+<li>Why：conservative 引用的「Volume=0, O=H=C=102.5」描述的是舊版資料狀態，與 trade_proposal.md 目前已更新、基於真實收盤／開盤區間的停損邏輯不符，屬於用過時前提強化保守結論；所列情境機率缺乏量化依據，有誇大尾部風險之嫌，建議用 SOX／南亞科避險對「0% 新倉」情境而言也屬過度動作。</li>
 </ul>
 <h2>Balanced adjustment proposal</h2>
 <ul>
-<li>Size：不建立任何新倉；既有持股降至中性權重（非零、非維持原倉），待 Crux 2 與價格資料雙重確認後再重新評估加碼或續減。</li>
-<li>Stop：目前不設定；待 2026-12-17 收盤後取得 TWSE 官方 OHLCV、重新執行 ta snapshot／levels 後，以當時重新計算之 ATR 設定初始停損，不沿用今日快取值。</li>
-<li>Entry：兩項前提缺一不可才可重新建倉——（1）價格資料完整性確認，（2）Q3'26 季報權益變動表／MOPS 股數確認稀釋情況。不支持「資料一恢復即進場」的提前進場主張。</li>
-<li>Hedge：暫不執行期貨或同業放空對沖，因其定價基礎同樣受限；待資料恢復後再評估是否需要。</li>
-<li>Time horizon：數週至一季，與 investment_plan.md 催化劑日曆一致。</li>
+<li>Size：維持 0% NAV 新倉（與 trade_proposal.md 一致）；僅於觸發轉 LONG 或轉 SHORT 條件後，以分批試單介入，首批不超過最終目標部位的 1/4，且遠低於半倉。</li>
+<li>Stop：採用已確認的真實價位 102.50（非快取推導），不需等待資料「完全修復」才可執行；跌破後快速測試 88.20 則確認中期空頭延續。</li>
+<li>Entry：等待收盤站穩 117 並突破 128，或等待 12 月營收／TrendForce 數據轉空後確認跌破 102.50，兩種觸發皆需放量驗證，不宜在單日爆量原因不明時搶進。</li>
+<li>Hedge：僅既有持股需要考慮以南亞科或 SOX 做部分對沖；新倉者不建議，避免增加不必要的交易成本與追蹤誤差。</li>
+<li>Time horizon：weeks 至 1 季，與催化劑日曆（Micron、TrendForce、12 月營收、Q4 財報）一致。</li>
 </ul>
 <h2>Net $ risk if stop hits</h2>
-<p>無法計算（= 0% of NAV）：trade_proposal.md 明確「不適用（無新倉）」，未提供 entry、stop 或 shares 數。</p>
+<p>現階段 0% NAV 新倉 → $0 風險。若日後依觸發條件以約 1/4 位階（估計曝險約 NAV 的 0.5–0.75%，依實際配置而定）於 112.50 附近進場，停損 102.50，每股風險約 8.9%，換算該筆曝險虧損約為 NAV 的 0.04–0.07%。</p>
 <h2>Net $ upside at T1 / T2</h2>
-<p>無法計算：同上，目前無新倉亦未設定 Target 1／Target 2 價位。</p>
+<p>以同一試單部位估算：T1=117（+4.0% from 112.50）、T2=128（+13.8% from 112.50），對應虧損基準之 R:R 分別約 0.45 與 1.55——僅在價格站穩 117 並確認突破 128 路徑時，風險報酬比才達到可接受水準，支持「不預設全倉、等待確認再分批介入」的結論。</p>
 <p>NEUTRAL VIEW COMPLETE</p></div>
         </div>
       </div>
@@ -4207,8 +4131,8 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
       <h3 class="text-lg font-bold mb-2">最終決策 (Final decision)</h3>
       <div class="agent-prose text-sm bg-slate-50 p-4 rounded border border-slate-200">
         <p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
-<h1>Final Decision — 3260.TW 威剛 as of 2026-12-17 (Phase-1-only stub)</h1>
-<p>本標的未通過 positive-pick 篩選門檻（5 項訊號中需 ≥3 項通過），僅完成 Phase 1（基本面、技術面、新聞、情緒）分析，未進入 Phase 2-4（辯論、交易員、風險委員會、投資組合經理）。</p>
+<h1>Final Decision — 3260.TW 威剛 as of 2026-12-17 (Phase-1-only stub, 重新掃描)</h1>
+<p>本標的於今日稍早的 price-missing 偵測後重新掃描 Phase 1（基本面、技術面、新聞、情緒），fundamentals/sentiment 改用新鮮資料，但 yf 基本面端點（financials、balance_sheet、cashflow、insider、inst_holders）仍回傳空值，資料缺口依然存在。未通過 positive-pick 篩選門檻（5 項訊號中需 ≥3 項通過），未進入 Phase 2-4。</p>
 <h2>Positive-pick 評分表</h2>
 <table>
 <thead>
@@ -4224,40 +4148,40 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
 <td>1. 基本面 (Fundamentals)</td>
 <td>營收 YoY &gt;15% 且 FCF/NI &gt; -1</td>
 <td>✗ 未通過</td>
-<td>yf 所有財報端點（info、financials、balance_sheet、cashflow、insider、inst_holders）皆為空值或遭 proxy 403 阻擋，無法計算營收成長率或 FCF/NI，資料缺口視為未通過，而非假設通過</td>
+<td>yf financials/cashflow 仍回傳空陣列，無法計算營收 YoY 或 FCF/NI，資料缺口視為未通過</td>
 </tr>
 <tr>
 <td>2. 技術面 (Market)</td>
 <td>RSI14&lt;72 且 MACD hist 非深度負值 且 price&gt;MA50</td>
 <td>✗ 未通過</td>
-<td>收盤 $290.50 &lt; MA50 $305.40（-4.9%），雖 RSI14=53.28 中性、MACD hist +3.47 為正，但 price&gt;MA50 條件未滿足</td>
+<td>收盤 $290.50，RSI14=53.28（符合）、MACD hist +3.47（符合），但 price 仍低於 MA50 $305.40（-4.9%）</td>
 </tr>
 <tr>
 <td>3. 新聞面 (News)</td>
 <td>淨標題情緒偏多</td>
 <td>✗ 未通過</td>
-<td>報告淨判讀為「混合偏空、幅度中等」——法說示警 Q4 配貨保守、NAND 現貨單週重挫 20.46%、TrendForce 下修 Q4 NAND 漲幅預估，抵銷 11 月營收年增的正向訊號</td>
+<td>多個來源數字互相衝突（11 月營收、12 月股價），TrendForce 12 月 DRAM 合約價報告未找到，無法確認淨正面</td>
 </tr>
 <tr>
 <td>4. 情緒面 (Sentiment)</td>
 <td>分析師共識 ≥60% BUY 或法人買超淨額為正</td>
 <td>✗ 未通過</td>
-<td>yf rec_summary 完全無法取得（DATA_UNAVAILABLE），僅能從新聞報導拼湊 4-5 家個別券商評等（且目標價 11 月已從 556 下修至 360，降幅約 35%），無完整分布可判定是否達 60% 門檻</td>
+<td>yf rec_summary/insider/major_holders/inst_holders 仍全數不可用；WebSearch 聚合樣本僅 2–3 筆、評等不一，最新一筆為「中立」，無法形成可靠分布</td>
 </tr>
 <tr>
 <td>5. 估值面 (Valuation)</td>
 <td>Forward P/E &lt;35x 或明確 EPS 成長催化劑</td>
 <td>✗ 未通過</td>
-<td>基本面資料全缺，無法計算 forward P/E；法人下修 2027 年 EPS 預估（由 132.12 降至 89.79），不構成「明確 EPS 成長催化劑」</td>
+<td>基本面資料全缺，無法計算 forward P/E；法人下修 2027 年 EPS 預估（132.12 → 89.79），不構成成長催化劑</td>
 </tr>
 </tbody>
 </table>
 <p><strong>總分：0/5（門檻為 ≥3/5）→ 未通過，列為 Phase-1-only stub</strong></p>
 <h2>結論</h2>
-<p>3260.TW 本次掃描因上游資料來源（Yahoo/TWSE/cnyes 即時端點）大面積被代理阻擋，基本面與情緒面資料幾乎全數缺失（DATA_UNAVAILABLE），無法建立足夠證據支持進入完整五階段分析。技術面雖出現放量反彈（12/16 單日 +9.8%，量能約為前 10 日均量的 5.1 倍），但價格仍在 MA50 下方、中期空頭結構未反轉。新聞面則顯示短期基本面轉弱訊號（Q4 配貨保守、NAND 現貨價重挫）。</p>
-<p>依規則，本標的不進入 Phase 2-4（無 bull/bear 辯論、無 trader 提案、無 risk debate、無 portfolio-manager 決策），僅維持 Phase 1 報告供後續追蹤。</p>
-<p>本報告不構成交易建議。</p>
-<p>FINAL DECISION COMPLETE</p>
+<p>重新掃描後價格資料正常（非 PRICE_DATA_UNAVAILABLE），但基本面與情緒面的 yf 端點持續失效，加上技術面價格仍在 MA50 下方、新聞來源衝突，整體 0/5 訊號通過，維持 Phase-1-only 觀察，不進入 Phase 2-4。</p>
+<h2>Monitoring trigger</h2>
+<p>追蹤能否收復 MA50（$305.40）之上、yf 基本面端點是否恢復、TrendForce 12 月 DRAM 合約價報告發布後的方向確認。</p>
+<p>FINAL DECISION COMPLETE (STUB)</p>
       </div>
     </div>
 
@@ -4280,47 +4204,52 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
         <div>
           <h4 class="font-bold text-slate-700 mb-2">基本面 (Fundamentals)</h4>
-          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Fundamentals — 3260.TW 威剛 (ADATA Technology) as of 2026-12-17</h1>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Fundamentals — 3260.TW (威剛 ADATA) as of 2026-12-17</h1>
+<p><strong>狀態：DATA_UNAVAILABLE</strong></p>
 <h2>Executive summary</h2>
-<p>本次無法判定 3260.TW 的財務健康度與估值吸引力。yfinance 的 info、財報（年度與季度）、資產負債表、現金流量表、內部人交易、股東結構與財報日期端點全部回傳空值或連線被 proxy 以 HTTP 403 拒絕；repo 內的 yf 快取與前一份（2026-12-11）基本面報告亦為空資料，無法替代。目前僅能取得價格資料：2026-12-16 收盤 290.5 TWD，前收 264.5 TWD，單日上漲約 +9.8%，當日區間 257.0–290.5 TWD，來源為 cnyes 快取。本報告不對公司基本面做任何結論，待資料端點恢復後需重跑。</p>
+<p>本次重掃（RE-SCAN）仍無法取得 3260.TW 的財務基本面資料。Yahoo Finance 相關端點（info、financials、balance_sheet、cashflow、insider、major_holders、inst_holders、rec_summary 等）全數遭 agent proxy 以 HTTP 403 阻擋，快取檔 <code>prices/yf/3260.TW.json</code> 內所有財報、內部人、持股與分析師欄位皆為空陣列或 null。因此無法判斷財務健康度與估值是否具吸引力，本報告不產生任何數字推估。僅能提供價格面背景（收盤 313.0 TWD），供下游參考。</p>
 <h2>Revenue &amp; profitability</h2>
 <ul>
-<li>營收、毛利、營業利益、淨利、ROE、ROIC：n/a（financials / quarterly_fin 回傳空陣列）。</li>
-<li>3–5 年 CAGR、YoY 趨勢、產品或地區別營收組合：n/a。info.longBusinessSummary 未取得，無法確認業務組成（memory module / 儲存產品比重無從驗證）。</li>
-<li>無法驗證的項目不做推論。</li>
+<li>營收、毛利、營業利益、淨利、ROE、ROIC 均無資料（financials / quarterly_fin 回傳空陣列）。</li>
+<li>無法計算 3-5 年 CAGR、YoY 趨勢、毛利率/營益率/淨利率走勢。</li>
+<li>產業段落（segment mix）需要 info.longBusinessSummary，但 info 端點同樣失效，無法取得。</li>
 </ul>
 <h2>Cashflow &amp; balance sheet</h2>
 <ul>
-<li>經營現金流、資本支出、FCF、FCF margin、FCF / NI：n/a（cashflow / quarterly_cf 回傳空陣列）。</li>
-<li>淨負債、現金部位、流動比率、負債權益比：n/a（balance_sheet / quarterly_bs 回傳空陣列）。</li>
-<li>無季度或年度財報，無法做 Q-on-Q 或 Y-on-Y 比較。</li>
+<li>cashflow / quarterly_cf 回傳空陣列，FCF、FCF/NI 無法計算。</li>
+<li>balance_sheet / quarterly_bs 回傳空陣列，淨負債、流動比率、負債權益比、現金部位均無法計算。</li>
+<li>注意：實際數字需以台灣財報（公開資訊觀測站）取得，但本工具鏈不允許直接抓取財經頁面，故不採用。</li>
 </ul>
 <h2>Capital allocation &amp; insider signal</h2>
 <ul>
-<li>資本支出趨勢、庫藏股、股利與配息覆蓋率：n/a。</li>
-<li>內部人交易（近 6 個月）：insider 端點回傳空陣列，無法判定淨買或淨賣，也無法計算相對市值的規模。空資料不代表沒有交易。</li>
-<li>大股東與機構持股：major_holders 回傳 CONNECT tunnel 403 錯誤，inst_holders 回傳空陣列，n/a。</li>
+<li>insider 回傳空陣列（最近 6 個月內部人交易無資料），無法判斷淨買賣方向與規模。</li>
+<li>major_holders、inst_holders 回傳空陣列，無股權集中度與法人持股資料。</li>
+<li>資本支出、買回、股利覆蓋率均無資料。</li>
 </ul>
 <h2>Valuation</h2>
 <ul>
-<li>市值、流通股數（shares）：null，無法計算市值。</li>
-<li>Trailing / Forward P/E、EV/EBITDA、P/FCF、P/S：n/a，無法與產業中位數比較。</li>
-<li>50 日 / 200 日均線：fast_info 回傳 null，無法判斷股價相對均線位置。</li>
-<li>52 週高低點：NaN，無法判斷股價在年度區間的位置。</li>
-<li>本地價格資料（cnyes 快取，與 repo prices/3260.TW.csv 一致）：</li>
-<li>2026-12-15 收盤 264.5 TWD</li>
-<li>2026-12-16 收盤 290.5 TWD（+9.8%），當日最高 290.5、最低 257.0，成交量 20,416 股（單位依 csv 原值）。</li>
-<li>單日量價明顯放大（前一交易日量 4,848），成因需以新聞或公告確認，本基本面報告無法解釋。</li>
+<li>info 端點無 P/E、forward P/E、市值、EV/EBITDA、P/FCF、P/S 資料，全部列為 n/a。</li>
+<li>價格面（非基本面）：fast_info（cnyes feed）顯示 last_price 313.0 TWD，previous_close 290.5 TWD，day_high 315.0，day_low 295.5。本地價格 CSV（<code>prices/3260.TW.csv</code>，2026-12-17 收盤 313，當日量 20152）顯示當日 +7.7%（相對 290.5）。</li>
+<li>近 5 個交易日收盤（CSV）：12-11 256.5、12-14 250.5、12-15 264.5、12-16 290.5、12-17 313。</li>
+<li>估值相對 tw_memory 同業中位數無法比較（缺基本面，無法估算）。</li>
 </ul>
 <h2>Key catalysts</h2>
 <ul>
-<li>下次財報日與 EPS surprise 歷史：earnings_dates 回傳空陣列，n/a。</li>
-<li>近期法說、財測指引、營收月報：無資料，n/a。</li>
-<li>股價層面：2026-12-10 至 12-16 間價格由 276.0 跌至 250.5（12-14），再反彈至 290.5（12-16），12-16 單日放量上漲為最近的價格事件。</li>
-<li>資料時點：本報告以 2026-12-17 為 as-of，但最新可得價格僅到 2026-12-16（快取 cached_at 2026-12-16 17:01 UTC）。2026-12-17 之後的資料視為未知，不納入本報告。</li>
+<li>earnings_dates 回傳失敗（ConnectionError / 403），下次財報日期與歷史 EPS surprise 無資料，標示 n/a。</li>
+<li>分析師評等（rec_summary / recommendations）無資料。</li>
+<li>近兩日價格動能（12-16 自 264.5 上漲至 290.5，約 +9.8%；12-17 再漲 +7.7%）屬技術面範疇，本報告不做判斷，請參考 <code>technical</code> 相關報告。</li>
+<li>產業面催化劑（DRAM / NAND 報價、記憶體週期）不在本報告範圍內，請參考同日 <code>news.md</code> 與 <code>market.md</code>。</li>
+</ul>
+<h2>資料取得紀錄</h2>
+<ul>
+<li>執行 <code>pipeline/tools/yf 3260.TW &lt;kind&gt;</code>，13 個端點重試一次（yf.py 無 <code>fresh</code> 旗標，live 失敗時自動退回快取）。</li>
+<li>live 呼叫結果：fast_info 回傳快取（source: cache, cached_at 2026-12-17T12:49:02+00:00）；其餘端點多數回傳 ConnectionError（curl 7，CONNECT tunnel failed, response 403），proxy 訊息指出 query2.finance.yahoo.com、guce.yahoo.com、fc.yahoo.com、finance.yahoo.com 被此 session 網路設定禁止。</li>
+<li>快取 <code>prices/yf/3260.TW.json</code>（refreshed 2026-12-17T12:50:08+00:00）：所有財務與股權欄位為空，<code>_misses</code> 為空陣列，info 僅含 trailingPegRatio: null。</li>
+<li>未使用任何 WebFetch 或繞過 proxy 的手段。</li>
+<li>資料時效：本報告 as-of 2026-12-17，無超出日期的資料。</li>
 </ul>
 <h2>Metrics table</h2>
-<p>單位：股價為 TWD；市值與財報金額若取得應以「億 TWD」表示（本次無金額資料，故無金額欄位）。Sector median 為估計值，本次皆為 n/a。</p>
+<p>單位說明：本表無任何可量化的財務金額，故不涉及 億 / B 換算；待資料恢復後，TWD 金額將以億元表示，USD 以 B/M 表示，兩者不混用。</p>
 <table>
 <thead>
 <tr>
@@ -4333,141 +4262,154 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
 </thead>
 <tbody>
 <tr>
-<td>收盤價 (TWD)</td>
-<td>290.5 (2026-12-16)</td>
-<td>n/a（前收 264.5，單日 +9.8%）</td>
+<td>營收（TWD 億）</td>
 <td>n/a</td>
-<td>僅供參考</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
-<td>日內區間 (TWD)</td>
-<td>257.0–290.5</td>
+<td>毛利率</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>僅供參考</td>
+<td>n/a</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
-<td>市值 (億 TWD)</td>
+<td>營業利益率</td>
 <td>n/a</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>無法判定</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
-<td>營收 (億 TWD)</td>
+<td>淨利率</td>
 <td>n/a</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>無法判定</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
-<td>毛利率 / 營益率 / 淨利率</td>
+<td>ROE</td>
 <td>n/a</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>無法判定</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
-<td>ROE / ROIC</td>
+<td>ROIC</td>
 <td>n/a</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>無法判定</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
-<td>FCF / FCF margin</td>
+<td>FCF margin</td>
 <td>n/a</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>無法判定</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
 <td>FCF / NI</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>n/a</td>
-<td>無法判定</td>
+<td>&gt;0.9 健康</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
-<td>淨負債 (億 TWD)</td>
+<td>淨負債（TWD 億）</td>
 <td>n/a</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>無法判定</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
 <td>流動比率</td>
 <td>n/a</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>無法判定</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
 <td>負債權益比</td>
 <td>n/a</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>無法判定</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
-<td>Trailing / Forward P/E</td>
+<td>資本支出（TWD 億）</td>
 <td>n/a</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>無法判定</td>
+<td>DATA_UNAVAILABLE</td>
+</tr>
+<tr>
+<td>內部人淨買賣（6 個月）</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>DATA_UNAVAILABLE</td>
+</tr>
+<tr>
+<td>Trailing P/E</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>DATA_UNAVAILABLE</td>
+</tr>
+<tr>
+<td>Forward P/E</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
 <td>EV/EBITDA</td>
 <td>n/a</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>無法判定</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
-<td>P/FCF / P/S</td>
+<td>P/FCF</td>
 <td>n/a</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>無法判定</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
-<td>股利殖利率 / 配息覆蓋</td>
+<td>P/S</td>
 <td>n/a</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>無法判定</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 <tr>
-<td>內部人淨買賣（6 個月）</td>
-<td>n/a（空資料）</td>
+<td>收盤價（TWD，價格面）</td>
+<td>313.0</td>
+<td>前收 290.5（+7.7%）</td>
 <td>n/a</td>
-<td>n/a</td>
-<td>無法判定</td>
-</tr>
-<tr>
-<td>50日 / 200日均線</td>
-<td>n/a</td>
-<td>n/a</td>
-<td>n/a</td>
-<td>無法判定</td>
+<td>價格資料有效（cnyes / CSV）</td>
 </tr>
 <tr>
 <td>下次財報日</td>
 <td>n/a</td>
 <td>n/a</td>
 <td>n/a</td>
-<td>無法判定</td>
+<td>DATA_UNAVAILABLE</td>
 </tr>
 </tbody>
 </table>
 <h2>Red flags</h2>
 <ul>
-<li>資料缺口：全部財務報表、估值、內部人與股東端點無資料，是本報告最大限制，無法確認公司財務健康度或估值水準。</li>
-<li>資料來源受阻：Yahoo Finance 相關主機（query1/query2、guce、fc、finance）與 ws.api.cnyes.com 被 proxy 以 403 拒絕。依 proxy 規範不應繞行，需由網路政策或工具端修復後重跑。</li>
-<li>快取無法替代：repo 內 prices/yf/3260.TW.json 與前一份報告的基本面欄位皆為空，不能用於回填。</li>
-<li>單日 +9.8% 的價格變動未經官方公告核對，且來源為 cnyes 快取。</li>
-<li>空資料不等於無交易或無持股，內部人與機構持股空值不可當作正面或負面訊號。</li>
-<li>本報告未產生任何交易建議，交易判斷留待 trader。</li>
+<li>基本面資料完全缺失（yfinance 財報、資產負債、現金流、內部人、股權、分析師皆無），無法排除財務風險。</li>
+<li>無法確認 P/E、EV/EBITDA 等估值指標，估值是否具吸引力無從判斷。</li>
+<li>下次財報日未知，無法評估財報事件風險。</li>
+<li>近兩日股價大幅上漲（12-16 收 290.5、12-17 收 313），在缺乏基本面支撐的情況下，單純依價格動能解讀需審慎。</li>
+<li>本報告僅為資料缺口紀錄，不構成任何交易建議；交易決策由 trader 負責。</li>
 </ul>
 <p>FUNDAMENTALS REPORT COMPLETE</p></div>
         </div>
@@ -4672,99 +4614,153 @@ conviction = LOW，ATR $29.32（9.8%），20 日年化波動率 112.5%（極高�
         </div>
         <div>
           <h4 class="font-bold text-slate-700 mb-2">情緒 (Sentiment)</h4>
-          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Sentiment — 3260.TW 威剛 as of 2026-12-17</h1>
-<p><strong>資料狀況</strong>：yf 工具全數回傳空值，原因是 Yahoo 相關網域（query2.finance.yahoo.com、fc.yahoo.com、guce.yahoo.com）被代理 403 政策阻擋，依規定不重試。rec_summary、recommendations、insider、inst_holders 均為 DATA_UNAVAILABLE。Reddit 與 StockTwits 依指示視為 DATA_UNAVAILABLE。改以 WebSearch 取得新聞、PTT 與投顧報導摘要。搜尋結果未出現 2026 年 12 月的資料，最新一筆為 2026 年 11 月。</p>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Sentiment — 3260.TW 威剛 (ADATA) as of 2026-12-17</h1>
+<p>本次為 Phase 1 重掃。yf 工具在本 session 因 Yahoo 相關網域遭代理 403 阻擋，rec_summary、insider、major_holders、inst_holders、recommendations 均無資料，無法取得結構化數據。Reddit 與 StockTwits 亦無法存取（StockTwits 網域無法解析）。以下內容以 WebSearch 結果為主，資料來源多為聚合網站與新聞，時間點不一致，可信度低。</p>
 <h2>Analyst consensus</h2>
-<p>無法取得完整 buy/hold/sell 分布（rec_summary DATA_UNAVAILABLE），因此無法填寫 N 家買進 / N 家持有 / N 家賣出。以下為新聞報導中可見的個別評等：</p>
+<p>目前可查到的評等樣本極少，無法形成可靠的買進/持有/賣出分布。能辨識的評等如下：<br />
+- 本土投顧記憶體產業報告（2026/12/01）：威剛列「中立」，該報告指 2027 年 DRAM 供需仍緊，但報價漲幅會逐季收斂。同報告對南亞科、華邦電、群聯亦維持「中立」。<br />
+- 玉山投顧：維持「增持」，目標價 420 元，預估 2027 年 EPS 84.15 元。<br />
+- 另一家投顧預估明年 EPS 可能由今年 132.12 元降至 89.79 元，獲利預期分歧明顯。<br />
+- 2026/05 前後有法人給「買進」、目標價 556 元；Investing.com 聚合頁顯示單一分析師「買進」、平均目標價 455 元（資料日期不明，頁面標示 2026/07 前後）。<br />
+- 較舊的 Fintel/Nasdaq 資料（2025 年底）平均目標價 255 元；另一聚合頁列 194 元，判斷為過時資料。</p>
+<p>近期調整方向：目標價區間由 255 元一路上修至 420–556 元，但最新一筆研究報告評等已從較積極的觀點回到「中立」，且獲利預估出現分歧。整體上，分析師面的訊號偏向「目標價仍高於股價、但評等趨於保守」。</p>
+<h2>Retail social</h2>
+<ul>
+<li>Reddit：無法存取（WebFetch 遭拒），未取得 r/wallstreetbets、r/stocks 任何討論串。</li>
+<li>StockTwits / X：StockTwits 網域無法解析，未取得訊息流與多空標籤。X 與論壇部分未搜尋到可辨識的近期討論。</li>
+<li>聲量：無法量化。本次搜尋未找到具代表性的 2026/12 散戶討論，無法判斷聲量相對平常的高低。</li>
+<li>散戶傾向：無法判定（資料不足）。</li>
+<li>可參考的市場側訊號：股價由 2026/08 約 393.5 元，到 11/12 收 293.5 元（跌 3.45%）；另一聚合頁顯示 276.5 元，但日期不明，兩者之間的價格路徑無法確認。股價區間（52 週）顯示約 176 至 525 元，波動大。</li>
+<li>基本面背景（新聞）：2026 年第一季合併營收約 261 億元，毛利率 55.7%；5 月營收 129.4 億元，連續 3 個月創高，前五個月累計達 2025 全年的 93%。</li>
+<li>主題：記憶體報價循環與 2027 年獲利能見度（分析師爭論焦點）、高毛利能否延續、報價漲幅收斂的時點。</li>
+</ul>
+<h2>Insider activity</h2>
+<p>Net 6mo: 無資料（yf insider 不可用，且未在搜尋中找到 2026 年下半年董監持股申報結果）。<br />
+已知資訊：董事長陳立白、總經理陳玲娟（公司基本資料頁）。內部人買賣方向無法判定，不應由此推論內部人情緒。<br />
+建議後續以 MOPS（公開資訊觀測站）「董監持股」與「內部人持股轉讓事前申報表」核對。</p>
+<h2>Ownership shifts</h2>
+<ul>
+<li>外資持股比例約 17.53%（單一頁面數據，日期不明）。</li>
+<li>機構持股的季度趨勢無資料（inst_holders 與 major_holders 不可用）。</li>
+<li>結論：所有權變化無法判定。</li>
+</ul>
+<h2>Net sentiment score</h2>
+<p>Composite: neutral（信心：低）</p>
+<p>依據：<br />
+- 分析師面：評等樣本少，最新一筆為「中立」，較早的目標價偏高（買進/增持），整體偏中性偏正面，但獲利預估分歧。<br />
+- 散戶面：無資料。<br />
+- 內部人面：無資料。<br />
+- 資料完整度不足，綜合分數主要反映分析師面的有限訊號。</p>
+<p>Divergence flag: 無法判定。散戶端沒有可用資料，無法確認散戶傾向是否與分析師傾向相反。若日後取得 Reddit 或 StockTwits 資料，應重新評估。</p>
+<h2>Data gaps and caveats</h2>
+<ol>
+<li>yf 全部端點因 Yahoo 網域遭代理 403 阻擋，無法取得 rec_summary 等結構化數據（已依指示重試，仍失敗）。</li>
+<li>Reddit WebFetch 遭拒；StockTwits 網域無法解析（需由使用者在 session 網路設定中允許 api.stocktwits.com）。</li>
+<li>搜尋結果的股價（276.5、293.5、393.5 元）與目標價（194、255、316、420、455、556 元）日期不一，不宜直接比較。</li>
+<li>Investing.com 頁面顯示的單季 EPS 38.01 元與 dividend yield 41.14% 明顯異常，未採用。</li>
+</ol>
+<h2>指標表</h2>
 <table>
 <thead>
 <tr>
-<th>日期（約）</th>
-<th>機構類型</th>
-<th>評等</th>
-<th>目標價（TWD）</th>
-<th>備註</th>
+<th>指標</th>
+<th>數值</th>
+<th>單位 / 備註</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>2026-11</td>
-<td>本土民營金控旗下投顧</td>
-<td>增加持股</td>
-<td>360</td>
-<td>當日收盤 293.5，潛在漲幅約 22.7%。預估 2026 EPS 132.12、2027 EPS 89.79</td>
+<td>分析師評等分布</td>
+<td>無法形成可靠分布</td>
+<td>樣本 2–3 筆，依來源不一</td>
 </tr>
 <tr>
-<td>2026-07</td>
-<td>外資/法人彙整（Investing.com）</td>
-<td>買入</td>
-<td>平均 455（僅 1 家計入）</td>
-<td>樣本數極少</td>
+<td>最新評等（本土投顧）</td>
+<td>中立</td>
+<td>2026/12/01</td>
 </tr>
 <tr>
-<td>2026-07</td>
-<td>經濟日報引述法人</td>
-<td>看好</td>
-<td>850</td>
-<td>預估今年 EPS 上看 143，認為下半年 NAND 缺貨仍有紅利</td>
+<td>玉山投顧目標價</td>
+<td>420</td>
+<td>NT$ / 股，評等增持</td>
 </tr>
 <tr>
-<td>2026-05</td>
-<td>官股金控旗下投顧</td>
-<td>買進</td>
-<td>556</td>
-<td>認為未來一年維持賣方市場</td>
+<td>聚合平均目標價</td>
+<td>455</td>
+<td>NT$ / 股，單一分析師，日期不明</td>
 </tr>
 <tr>
-<td>2025-11</td>
-<td>本土法人</td>
-<td>由買進降為區間操作</td>
-<td>由 297.5 降至 200（報導記載不一）</td>
-<td>認為短線報價漲幅趨緩</td>
+<td>2026 年目標價區間</td>
+<td>194–556</td>
+<td>NT$ / 股，資料不一致</td>
+</tr>
+<tr>
+<td>2027 年 EPS 預估（玉山）</td>
+<td>84.15</td>
+<td>NT$ / 股</td>
+</tr>
+<tr>
+<td>2027 年 EPS 預估（另一家）</td>
+<td>89.79</td>
+<td>NT$ / 股，較今年 132.12 下滑</td>
+</tr>
+<tr>
+<td>2026 Q1 合併營收</td>
+<td>261</td>
+<td>億 NT$</td>
+</tr>
+<tr>
+<td>2026 Q1 毛利率</td>
+<td>55.7</td>
+<td>%</td>
+</tr>
+<tr>
+<td>2026 5 月營收</td>
+<td>129.4</td>
+<td>億 NT$，連續 3 個月創高</td>
+</tr>
+<tr>
+<td>近期股價（11/12 收盤）</td>
+<td>293.5</td>
+<td>NT$ / 股，跌 3.45%</td>
+</tr>
+<tr>
+<td>52 週股價區間（聚合）</td>
+<td>176–525</td>
+<td>NT$ / 股</td>
+</tr>
+<tr>
+<td>外資持股比例</td>
+<td>約 17.53</td>
+<td>%，日期不明</td>
+</tr>
+<tr>
+<td>內部人 6 個月淨買賣</td>
+<td>無資料</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Reddit 聲量 / 傾向</td>
+<td>無資料</td>
+<td>來源遭拒</td>
+</tr>
+<tr>
+<td>StockTwits 多空</td>
+<td>無資料</td>
+<td>網域無法解析</td>
+</tr>
+<tr>
+<td>綜合情緒</td>
+<td>中性</td>
+<td>信心：低</td>
+</tr>
+<tr>
+<td>背離旗標</td>
+<td>無法判定</td>
+<td>散戶端無資料</td>
 </tr>
 </tbody>
 </table>
-<p><strong>近期動向</strong>：目標價從 2026 年 5 月的 556 下修至 11 月的 360，降幅約 35%。下修理由是對 2027 年毛利率與獲利轉趨保守。2025 年 11 月曾有一次降評，之後在記憶體報價循環中被上修。</p>
-<p><strong>財務背景（新聞報導，已交叉檢核）</strong>：3 月單月合併營收 105.4 億（年增 181.5%）。7 月單月營收約 183.8 億（PTT 轉貼之公告值 18,379,079 仟元，換算為億）。第二季單季稅後淨利 107.7 億。上半年獲利約 200 億。</p>
-<h2>Retail social</h2>
-<ul>
-<li><strong>Reddit</strong>：DATA_UNAVAILABLE（依指示）。</li>
-<li><strong>StockTwits</strong>：DATA_UNAVAILABLE（依指示）。</li>
-<li><strong>PTT Stock 板</strong>：有一篇 2026 年 8 月左右的串文轉貼 7 月營收公告（年增 331%，原因為記憶體售價上漲）。回文意見分歧，有人看空、有人表示已買進。依標題與內文摘要判斷，樂觀與悲觀各占一部分，無法量化比例。</li>
-<li><strong>CMoney 股市討論區</strong>：有討論頁面，但搜尋未取得可辨識日期的內容，僅列為參考。</li>
-<li><strong>X / 新聞聲量</strong>：新聞與媒體報導量在 2026 年 3 月與 7 月前後明顯偏多（記憶體超級週期議題），12 月資料不足。聲量相對一般水準約屬偏高，但為定性判斷，無精確次數。</li>
-<li><strong>Themes</strong>：</li>
-<li>記憶體報價循環（DRAM、NAND 合約價是否續漲）</li>
-<li>營收創高但股價回落的背離（報導指出，1 月營收創新高時股價由約 390 跌至約 306，跌幅約 21%）</li>
-<li>注意股處置（櫃買中心因 6 個營業日累計跌幅 24.42% 列為注意股，確切日期未確認）</li>
-<li>2027 年獲利能見度（投顧下修 EPS 與毛利率預期）</li>
-</ul>
-<p><strong>Retail tilt</strong>：混合偏空（低信心）。依據是討論分歧，加上股價自高點回落與注意股訊息。</p>
-<h2>Insider activity</h2>
-<p>Net 6mo: DATA_UNAVAILABLE（yf insider 被阻擋，無法取得董監事申報資料）。</p>
-<p>替代訊號（公司層級，非董監事個人申報）：<br />
-- 2026-11-09 董事會通過買回庫藏股，轉讓給員工，買回上限 600 萬股，期間約 115/11/10 至 116/01/08。<br />
-- 截至公告時，庫藏股累積持有約 996 萬股。<br />
-- 公司回購可視為管理層看好的訊號，但屬於公司行為，不能直接等同於董監事買進。</p>
-<h2>Ownership shifts</h2>
-<p>inst_holders 與 major_holders 均為 DATA_UNAVAILABLE，無法判斷機構持股集中度趨勢。</p>
-<h2>Net sentiment score</h2>
-<p><strong>Composite：中性（低信心）</strong></p>
-<ul>
-<li>分析師面：偏多但正在下修。可見目標價皆高於 2026 年 11 月收盤價（293.5），但降幅明顯，且樣本只有 4 到 5 家，缺乏完整分布。</li>
-<li>散戶面：分歧偏空。PTT 意見分歧，股價自高點回落，且出現注意股處置。</li>
-<li>公司行為面：庫藏股買回，偏多訊號。</li>
-<li>內部人面：無資料。</li>
-</ul>
-<p>信心低的原因：yf 全部被阻擋，無 buy/hold/sell 計數與內部人交易資料。Reddit、StockTwits 無資料。最新資料停在 2026 年 11 月，與 as-of 日期 12 月 17 日相隔約一個月。</p>
-<p><strong>Divergence flag：是（暫定，低信心）</strong><br />
-分析師面目標價仍高於現價，屬偏多。散戶與股價走勢偏空、混合。兩者方向相反，但因為分析師樣本少、散戶資料只有 PTT 單一來源，此旗標僅供參考，不宜作為依據。</p>
-<p><strong>資料缺口與待補項目</strong><br />
-1. rec_summary 與 recommendations：需要 Yahoo 以外的來源補齊 buy/hold/sell 計數與近 6 個月升降評紀錄。<br />
-2. insider：需要 MOPS 公開資訊觀測站的董監事持股申報或 TWSE 內部人申報資料。<br />
-3. inst_holders：需要 TWSE 三大法人買賣超或集保股權分散表。<br />
-4. 2026 年 12 月股價與報價：需要 TWSE 行情或 TrendForce 合約價，確認 as-of 當日狀況。</p>
-<p><strong>Note on units</strong>：所有金額以 TWD 億表示，本報告未使用 B 或 M 單位。目標價與股價以 TWD 元表示。</p>
 <p>SENTIMENT REPORT COMPLETE</p></div>
         </div>
       </div>
