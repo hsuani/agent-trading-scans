@@ -1,23 +1,27 @@
-# Final Decision — 2376.TW (技嘉) as of 2026-12-17
+FINAL TRANSACTION PROPOSAL: **HOLD**
 
-**狀態：Phase 1 Only（未達 positive-pick 門檻，未進入 Phase 2-4）**
+# Final Decision — 2376.TW 技嘉 as of 2026-12-17 (Phase-1-only stub, 重新掃描)
 
-## Positive-pick 評分（需 ≥3/5 訊號）
+本標的於今日稍早的 price-missing 偵測後重新掃描 Phase 1 技術面（market.md 改用修復後的 2026-12-17 真實收盤 $239.00，取代先前 2026-12-16 快取 bar）。未通過 positive-pick 篩選門檻（5 項訊號中需 ≥3 項通過），未進入 Phase 2-4。
 
-| 訊號 | 條件 | 結果 |
-|---|---|---|
-| Fundamentals | Revenue YoY >15% AND FCF/NI > -1 | ❌ Q3'26 YoY +94.4% 達標，但 TTM FCF/NI ≈ -3.57，現金流嚴重為負 |
-| Market | RSI14<72 AND MACD hist 未深度負值 AND price>MA50 | ❌ 價格 221.5 低於 MA50 299.56（-26.1%），空頭排列、死亡交叉格局 |
-| News | 淨頭條情緒偏正 | ❌ Mixed 偏空：出口管制疑慮（GB300 機櫃序號追溯至上海資料中心）疊加 NVIDIA 延後 10-Q 揭露審查，12/10 股價重挫約 8% |
-| Sentiment | 分析師共識 ≥60% BUY OR 機構資金淨流入 | ✅（邊緣）分析師 BUY 比例 58–64%（來源不一，部分達標），機構持股趨勢 DATA_UNAVAILABLE |
-| Valuation | Forward P/E <35x OR 明確 EPS 成長催化 | ✅ Forward P/E 5.67x，表面低估 |
+## Positive-pick 評分表
 
-**總計：2/5 — 未達 3/5 門檻，列為一般觀察，不進入 Phase 2-4。**
+| 訊號 | 判定條件 | 結果 | 說明 |
+|---|---|---|---|
+| 1. 基本面 (Fundamentals) | 營收 YoY >15% 且 FCF/NI > -1 | ✓ 通過 | Q3'26 營收 YoY +94.4%；FY2025 FCF/NI 0.30（雖低於 0.9 健康門檻，但仍 > -1） |
+| 2. 技術面 (Market) | RSI14<72 且 MACD hist 非深度負值 且 price>MA50 | ✗ 未通過 | 收盤 $239.00，RSI14=42.30（符合）、MACD hist -0.44 連續收縮（符合「非深度負值」但偏弱）；price 仍低於 MA50 $296.74（-19.5%） |
+| 3. 新聞面 (News) | 淨標題情緒偏多 | ✗ 未通過 | 報告淨判讀為「混合偏空，幅度中等」——11 月營收年增 104.86% 強勁，但 NVIDIA GB300 機櫃序號查核與潛在出口管制罰款疑慮主導近期頭條，抵銷基本面利多 |
+| 4. 情緒面 (Sentiment) | 分析師共識 ≥60% BUY 或法人買超淨額為正 | ✗ 未通過 | yfinance 最新快照 Buy 4/12（約 33%），低於 60% 門檻；資料時效受限（多數評等事件落在 2026 年 5–6 月） |
+| 5. 估值面 (Valuation) | Forward P/E <35x 或明確 EPS 成長催化劑 | ✓ 通過 | Forward P/E 5.67x，遠低於 35x 門檻 |
+
+**總分：2/5（門檻為 ≥3/5）→ 未通過，列為 Phase-1-only stub**
 
 ## 結論
+技嘉基本面與估值面通過（營收高速成長、估值偏低），但技術面價格仍深陷 MA50/MA200 下方、新聞面被出口管制調查疑慮壓制、分析師買進比例不足六成，整體 2/5 訊號通過，不足以支撐本次掃描週期內的新倉。NVIDIA GB300 機櫃序號與合規調查是最大不確定因素。
 
-技嘉 2026 年獲利大幅放大（TTM 歸屬淨利 234.1 億 TWD），估值表面便宜（trailing P/E 6.95x），但現金流與槓桿明顯惡化（TTM FCF -836.5 億 TWD，存貨年增 243%，總負債年增 249%），且近期出現出口管制合規風險新聞（GB300 機櫃序號追溯至上海資料中心、NVIDIA 延後 10-Q 揭露審查），12/10 股價單日重挫約 8%，構成額外治理/法律不確定性。技術面空頭排列。
+本標的不進入 Phase 2-4，維持 Phase-1-only 觀察。
 
-**無即時進出場價位；本次掃描不給 BUY/SELL/HOLD 建議，維持 Phase-1-only 觀察。**
+## Monitoring trigger
+追蹤 NVIDIA 10-Q 延後揭露的審查結果與潛在罰款、能否收復 MA50（$296.74）之上、12 月營收與 Q4/全年財報（約 2027 年 3 月中）。
 
-本報告不構成交易建議。
+FINAL DECISION COMPLETE (STUB)
