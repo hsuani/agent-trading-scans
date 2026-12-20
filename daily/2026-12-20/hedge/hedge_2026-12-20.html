@@ -1,0 +1,3649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trading Scan — HEDGE — 2026-12-20</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .verdict-BUY  { background: #dcfce7; color: #166534; }
+  .verdict-HOLD { background: #fef3c7; color: #92400e; }
+  .verdict-SELL { background: #fee2e2; color: #991b1b; }
+  .verdict-UNKNOWN { background: #f3f4f6; color: #374151; }
+  details > summary { cursor: pointer; }
+  details[open] > summary { margin-bottom: 0.5rem; }
+  .agent-prose h1, .agent-prose h2, .agent-prose h3 { font-weight: 600; margin-top: 1rem; margin-bottom: 0.5rem; }
+  .agent-prose h1 { font-size: 1.5rem; }
+  .agent-prose h2 { font-size: 1.25rem; }
+  .agent-prose h3 { font-size: 1.1rem; }
+  .agent-prose p { margin-bottom: 0.5rem; line-height: 1.5; }
+  .agent-prose ul { list-style-type: disc; margin-left: 1.5rem; margin-bottom: 0.5rem; }
+  .agent-prose ol { list-style-type: decimal; margin-left: 1.5rem; margin-bottom: 0.5rem; }
+  .agent-prose table { border-collapse: collapse; margin: 0.75rem 0; font-size: 0.875rem; }
+  .agent-prose th, .agent-prose td { border: 1px solid #d1d5db; padding: 0.375rem 0.75rem; text-align: left; }
+  .agent-prose th { background: #f9fafb; font-weight: 600; }
+  .agent-prose code { background: #f3f4f6; padding: 0.1rem 0.25rem; border-radius: 0.25rem; font-size: 0.875rem; }
+  .agent-prose pre { background: #1f2937; color: #f9fafb; padding: 0.75rem; border-radius: 0.375rem; overflow-x: auto; font-size: 0.85rem; margin: 0.5rem 0; }
+  .agent-prose strong { font-weight: 600; }
+  nav a { color: #2563eb; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+<header class="bg-slate-900 text-white p-6 shadow-md">
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-3xl font-bold">交易掃描 — HEDGE</h1>
+    <p class="text-slate-300 text-sm mt-1">as of 2026-12-20 · 產生於 2026-12-20 15:53</p>
+  </div>
+</header>
+
+<nav class="bg-slate-100 border-b border-slate-300 p-3 sticky top-0 z-10">
+  <div class="max-w-6xl mx-auto flex flex-wrap gap-3 text-sm">
+    <a href="#sector-overview" class="font-semibold">族群總覽</a>
+    <a href="#ticker-GLD" class="px-2 py-1 rounded verdict-HOLD">GLD</a>
+<a href="#ticker-TLT" class="px-2 py-1 rounded verdict-HOLD">TLT</a>
+<a href="#ticker-UUP" class="px-2 py-1 rounded verdict-HOLD">UUP</a>
+<a href="#ticker-SH" class="px-2 py-1 rounded verdict-HOLD">SH</a>
+    <a href="../HOWTO_READ.html" class="ml-auto text-blue-700 hover:underline" target="_blank">📖 閱讀指南</a>
+  </div>
+</nav>
+
+<main class="max-w-6xl mx-auto p-6">
+
+  <section id="sector-overview" class="mb-10 bg-white rounded-lg shadow p-6">
+    <h2 class="text-2xl font-bold mb-4">族群總覽 (Sector overview)</h2>
+    <div class="agent-prose text-sm">
+      <h1>Sector report — HEDGE as of 2026-12-20</h1>
+<blockquote>
+<p>備註：四檔 ticker 的輸出檔實際位於 <code>daily/2026-12-20/{TICKER}/</code>（無獨立 hedge 子資料夾），已逐一讀取 final_decision.md 與 investment_plan.md 後彙整於此。</p>
+</blockquote>
+<h2>Ranking table</h2>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Ticker</th>
+<th>Verdict</th>
+<th>Conviction</th>
+<th>R:R</th>
+<th>Size</th>
+<th>Horizon</th>
+<th>Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>UUP</td>
+<td>MODIFY（限價單，現價不進場）</td>
+<td>L</td>
+<td>2.0（以區間中位 $29.75 計）</td>
+<td>Small (0.5% NAV)</td>
+<td>數週，掛單有效至 2027-01 下旬 FOMC</td>
+<td>回測 $29.48–$30.01 且非派發量能才成交</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GLD</td>
+<td>REJECT（維持既有避險，不新增）</td>
+<td>M（偏空傾斜）</td>
+<td>無法量化（現貨與 GLD NAV 換算差 8–9%）</td>
+<td>既有基礎水位，無新倉</td>
+<td>戰術數日–2週；結構 1–2 季</td>
+<td>收盤站上 $339 且 PCE 偏弱 →轉多；跌破 $321.76 →轉避</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TLT</td>
+<td>REJECT（維持既有避險，不新增）</td>
+<td>L（偏空傾斜）</td>
+<td>N/A（無交易卡）</td>
+<td>既有基礎/半倉，無新倉</td>
+<td>數週，至 12/23 CFTC、12/30 FOMC 紀要</td>
+<td>收盤站回 $81.17 且淨空縮減 →轉多；跌破 $79.11 →轉避</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SH</td>
+<td>REJECT（純戰術對沖候選，非方向性）</td>
+<td>L</td>
+<td>N/A（無交易卡）</td>
+<td>不建倉；若既有多頭需對沖，建議 1/4–1/2 標準對沖比例</td>
+<td>天至數週，終點 2027-01-26/27 FOMC</td>
+<td>站回 MA20 $34.55 且 VIX ≥25 →轉多；跌破 $33.45 →維持避開</td>
+</tr>
+</tbody>
+</table>
+<p>四檔今日皆無「新倉 BUY」，FINAL TRANSACTION PROPOSAL 全為 HOLD（UUP 的 MODIFY 僅代表修改限價單條款，現價仍不可執行）。排序依據：UUP 是唯一有明確方向性 (LONG) 與可計算 R:R 的交易卡，故列首位；其餘三者皆為 REJECT、無交易卡，依 conviction 高低排序 (GLD M &gt; TLT L ≈ SH L，SH 因催化劑空窗最長、結構性耗損最明確而殿後)。</p>
+<h2>共識首選 (Consensus top pick)</h2>
+<p>本輪無真正的共識買點——四檔都處於「觀望、不新增」狀態。若必須選一個方向性最清楚者，是 <strong>UUP</strong>：利差敘事（Fed 12/9 升息至 4.00–4.25%、ECB 週期終點、EUR 連跌 9 週）有日期有來源，趨勢結構完整，空方論點多為「條件式風險」（干預警告、擁擠調查）。但這不是「現在買」，而是「等拉回到 $29.48–$30.01 再買」的限價單，conviction 僅 L。</p>
+<h2>逆勢觀點 (Contrarian pick)</h2>
+<p><strong>GLD</strong> 的逆勢價值在於：三份文件中唯一仍有「結構性買盤」支柱成立（央行連續 7 個月淨買、近 3 個月約 140 噸），且主流论点（利率、趨勢）雖已轉空，但 PCE（12/23）與假期薄量前的死亡交叉可能只是雜訊而非趨勢確認。若 PCE 意外偏弱、美元 COT 淨多頭（16 個月高點 270 億美元）開始回落，GLD 存在由 REJECT 快速轉為 LONG 的不對稱空間——多方此時被低估的機率在於，機構目標下修 (Goldman 下修兩次) 並不等於失去上行催化劑。</p>
+<h2>配對交易構想 (Pairs trade idea)</h2>
+<p>Long UUP（拉回限價成交後）/ Short GLD（或維持現有避險、不補庫存）。兩者的核心分歧 crux 相同——「美元路徑」：UUP 的多方論點（COT 美元淨多頭走高、EUR 走弱）正是 GLD 空方論點引用的同一組數據（美元擁擠多頭 270 億美元、16 個月高點）。若美元強勢延續，對 UUP 是利多、對 GLD 是利空，形成同一總經變數驅動的對沖結構，可用於隔離「美元方向」這個單一因子的相對押注，而非承擔雙邊 beta。</p>
+<h2>全產業觀察 (Sector-wide observations)</h2>
+<ul>
+<li><strong>共同催化劑</strong>：12/9 FOMC 已升息至 4.00–4.25% 且點陣圖指向 2027 續升息，是四檔論點支柱的共同背景；12/23（PCE、CFTC TFF/COT）與 12/30（FOMC 會議紀要）是近期共同驗證點；2027-01-26/27 FOMC 是 UUP、SH 共同的評估終點。</li>
+<li><strong>共同風險</strong>：年底假期流動性偏薄（12/24、12/25、12/31）普遍被列為「不利新倉成交品質」的理由；GLD、TLT、SH 三份文件都指出報價/數據品質問題（快取報價、bid-ask 異常、殖利率欄位矛盾、NAV 時點錯置），顯示本輪避險工具的輸入資料可信度偏低，應優先以官方來源核實再行動。</li>
+<li><strong>擁擠度</strong>：做多美元已是擁擠交易（BofA 調查約 25% 經理人列為最擁擠），UUP 自身論點承認此風險；做空長債同樣擁擠（CFTC 淨空約 14.02 萬口），但回補跡象極弱（僅減 4,150 口），軋空支柱尚未兌現。</li>
+<li><strong>相關性群組</strong>：GLD 與 TLT 同屬「實質利率/Fed 路徑」敏感資產，鷹派意外會同時壓抑兩者（詳見兩者論點支柱皆引用同一批 12/9 FOMC 與點陣圖數據），避免同時加碼兩者造成同因子集中曝險。UUP 與 GLD 呈結構性反向（美元強弱對應金價弱強），可視為一組天然對沖，不宜同向持有。SH 與前三者相關性最低，因其對應的是「AI 融資壓力擴散」這個特定股市因子，而非利率/美元路徑，若要分散總經避險的集中度，SH 是較獨立的第四腿，但其結構性耗損（3 年年化 -9.33%）使其不適合長期持有。</li>
+</ul>
+<h2>行動順序 (Action sequencing)</h2>
+<ol>
+<li><strong>UUP</strong> 先掛限價單 $29.48–$30.01（停損 $28.84）——唯一有可執行交易卡的標的，且需在觸價時二次確認是回測而非派發（量能 &lt; 3.55M）。</li>
+<li><strong>GLD</strong> 其次——設定監控：PCE（12/23）結果與 TIPS 實質殖利率是否站上 3.0%，決定是否啟動重新評估四項條件。</li>
+<li><strong>TLT</strong>／<strong>SH</strong> 最後——兩者皆信心 LOW、無交易卡，僅需被動監控 12/23 CFTC 與 FOMC 紀要（TLT）、VIX 與 MA20（SH），非主動部位。</li>
+</ol>
+<h2>產業風險預算 (Sector risk budget)</h2>
+<p>四檔本輪均無新增方向性曝險，僅 UUP 有 0.5% NAV 的待觸發限價單。鑑於 GLD/TLT 同因子集中風險、UUP/GLD 反向對沖特性，以及 SH 的高耗損成本，建議本避險類別總曝險（含既有基礎避險水位 + 待觸發新倉）上限為 <strong>NAV 的 3–4%</strong>，其中新增/待觸發部位（UUP）不超過 1% NAV，其餘維持既有基礎配置、不追加。</p>
+<p>SECTOR REPORT COMPLETE</p>
+    </div>
+  </section>
+
+  
+<section id="ticker-GLD" class="mb-10 bg-white rounded-lg shadow overflow-hidden">
+
+  <div class="flex items-start justify-between p-6 border-b border-slate-200 verdict-HOLD">
+    <div>
+      <h2 class="text-3xl font-bold">GLD</h2>
+      <p class="text-sm mt-1 opacity-80">SPDR Gold Shares ETF</p>
+    </div>
+    <div class="text-right">
+      <div class="text-4xl font-bold">HOLD</div>
+      <div class="text-sm opacity-80 mt-1">REJECT</div>
+    </div>
+  </div>
+
+  <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">價格 + 技術指標 (2 年)</h3>
+      <div id="chart-GLD" style="height: 380px;"></div>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">最終決策 (Final decision)</h3>
+      <div class="agent-prose text-sm bg-slate-50 p-4 rounded border border-slate-200">
+        <p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Final decision — GLD as of 2026-12-20</h1>
+<h2>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></h2>
+<h2>Verdict</h2>
+<p>REJECT</p>
+<h2>持倉判定 (步驟 0)</h2>
+<p>GLD 不在 <code>pipeline/tools/held_tickers.txt</code> 內,依規則走 A 框架 (新倉)。上游的 trade_proposal、investment_plan 與三份風險意見都以「既有避險部位」為前提,與持倉清單不符。本決策以清單為準:問題是「該不該進」,答案是現在不進。若清單漏列、實際持有 GLD,須更新清單後以 B 框架重跑,本文件不適用。</p>
+<h2>Final trade card</h2>
+<p>REJECT,不出 trade card。</p>
+<p><strong>Dealbreaker:</strong> 多方論點的三根支柱中,利率與趨勢兩根已與預期相反,美元一根尚未轉向;同時上檔無法量化 —— 現貨報價 (約 $3,650–3,780) 與 GLD 反推現貨 (約 $3,350–3,400) 相差 8–9%,換算比例未驗證,R:R 算不出來。在 12/23 PCE 與假期薄量之前,用算不出 R:R 的部位去接空頭排列,不符合進場標準。放空同樣不做:三項空方變數是已公開資訊,不構成新增優勢,且央行買盤提供底部支撐。</p>
+<p><strong>重新評估的條件 (全部成立才重啟):</strong><br />
+1. 連續 2 日收盤站穩 $339 以上。<br />
+2. PCE 低於預期,且 10 年期 TIPS 實質殖利率未站上 3.0%。<br />
+3. CFTC COT 美元投機淨多頭自 270 億美元回落。<br />
+4. 現貨與 GLD NAV 的換算差異已釐清,可算出可信的 R:R。</p>
+<p>屆時規模上限為正常避險配置的 1/3,依 ATR14 ($7.47) 反推,邏輯停損在 $313.96 下方。</p>
+<h2>Risk debate adjudication</h2>
+<ul>
+<li>Aggressive's strongest point: 三項空方變數 (TIPS 實質殖利率 2.95%、美元淨多頭 16 個月高點、MA20&lt;MA50&lt;MA200) 都已發生且有日期可查,不是假設情境。</li>
+<li>Conservative's strongest point: 假期薄量下 PCE 偏熱可能直接跳空穿越 $321.76 測 $313.96,單一價位觸發的風控不可靠。</li>
+<li>Net: I weight conservative more here because 跳空風險對新倉的含義就是不要在事件前建倉。Aggressive 主張立即全額放空,但其 put spread 的權利金與 5–6:1 報酬比是未驗證估計值,且既想利用薄量波動又忽視薄量的假突破風險,自相矛盾。Neutral 的兩段式停損設計合理,但那是持倉管理工具,對未持有的部位無用。</li>
+</ul>
+<h2>論點支柱</h2>
+<p>(評估對象:做多 GLD 作為避險的論點)</p>
+<table>
+<thead>
+<tr>
+<th>支柱</th>
+<th>當初的預期</th>
+<th>現況</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>央行結構性買盤</td>
+<td>月購量維持約 60 噸</td>
+<td>連續 7 個月淨買,近 3 個月約 140 噸</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>升息循環見頂、實質利率回落</td>
+<td>Fed 接近停手</td>
+<td>12/9 點陣圖指向 2027 年續升息,TIPS 實質殖利率 2.95%</td>
+<td>已失效</td>
+</tr>
+<tr>
+<td>美元轉弱</td>
+<td>擁擠多頭回補</td>
+<td>COT 淨多頭 270 億美元 (16 個月高點),12/17 走弱僅單日</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>價格趨勢止穩</td>
+<td>重回均線之上</td>
+<td>死亡交叉成形,3 個月 -16%,12/18 量增價跌</td>
+<td>已失效</td>
+</tr>
+</tbody>
+</table>
+<h2>論點失效條件</h2>
+<p>以下為論點紀律,與價格 Stop 無關。任一發生即不再以做多方向重新評估,直到條件逆轉:<br />
+- 若 10 年期 TIPS 實質殖利率收盤站上 3.0%,利率支柱確定失效 → 取消重新評估,列為迴避。<br />
+- 若 WGC 數據顯示央行月購量連續 2 個月低於 30 噸,或出現單月淨賣出,唯一成立的支柱失效 → 列為迴避。<br />
+- 若 COT 美元淨多頭在 PCE 後續創新高 (超過 270 億美元),美元支柱失效 → 重新評估時程延後至少一個月。</p>
+<p>反向 (代表本次 REJECT 判斷錯了):上述「重新評估的條件」四項全數成立。</p>
+<h2>Monitoring trigger</h2>
+<p>If 12/23 PCE 公布後 GLD 收盤跌破 $321.76 或站上 $339, re-evaluate —— 前者確認迴避,後者啟動重新評估條件的逐項檢查。PCE 日期來源為單一頁面標題,須先確認。</p>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2026-12-23 — 美國 PCE 與 GDP (日期待確認)</li>
+<li>2026-12-24 至 2027-01-02 — 假期流動性偏薄期</li>
+<li>2026-12-31 — 年底再平衡</li>
+<li>2027 年 1 月初 — WGC 央行購金月度數據</li>
+<li>每週五 — CFTC COT 美元淨部位</li>
+</ul>
+<p>FINAL DECISION COMPLETE</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="px-6 pb-6">
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">投資計劃 (Research manager)</summary>
+      <div class="agent-prose p-4 text-sm"><h1>Investment plan — GLD as of 2026-12-20</h1>
+<h2>Directional stance</h2>
+<p>NEUTRAL — conviction MEDIUM（偏空傾斜：維持既有避險部位，暫不加碼新部位）</p>
+<h2>Crux of debate</h2>
+<ol>
+<li>Crux 1：升息循環是否見頂？多方依據 Warsh「移除第二劑寬鬆」的措辭推論升息接近尾聲，但 12/9 點陣圖明確指向 2027 年續升息，10 年期 TIPS 實質殖利率升至 2.95%（12/3）。PCE（12/23，日期待確認）是第一個檢驗點。</li>
+<li>Crux 2：美元路徑。COT 顯示投機美元淨多頭達 16 個月高點 270 億美元，12/17 美元走弱帶動金價 +1.3% 僅是單日事件。美元若轉弱且持續，多方論點成立；否則不成立。</li>
+<li>Crux 3：上檔空間的計算是否可靠。多方以 NAV/現貨比 0.0986 換算機構目標，但 news.md 指出現貨報價（約 $3,650–3,780）與 GLD 反推現貨（約 $3,350–3,400）相差 8–9%，這個比例本身就未經驗證。</li>
+</ol>
+<h2>Where the bull is right</h2>
+<ul>
+<li>央行連續 7 個月淨買金（3 個月約 140 噸）是有日期、有來源的結構性買盤，提供底部支撐。</li>
+<li>MACD 柱狀體已轉正、RSI 42.5 未超賣，下跌動能較 3 個月 -16% 的速度明顯放緩（1m 僅 -2.1%）。</li>
+<li>以 $313.96 下方作為邏輯停損，下檔距離約 -6%，風險範圍清楚。</li>
+<li>beta 0.53、AUM 121.2B USD、折價 -0.41%，作為股市尾部風險（AI 資金面疑慮、VIX 26）的避險工具，流動性與結構都沒有問題。</li>
+</ul>
+<h2>Where the bear is right</h2>
+<ul>
+<li>三項核心空方變數（升息、實質利率上升、美元多頭擁擠）都發生在近兩週內，有日期也有來源，屬於可證偽的主張。</li>
+<li>技術結構：MA20 &lt; MA50 &lt; MA200 空頭排列，死亡交叉已成形；柱狀體連續縮小（1.15→0.83），12/18 為量增價跌（1.12 倍均量）。</li>
+<li>機構目標方向是下修（Goldman 兩度下修，UBS 時程後延），「下修後仍有上檔」不等於動能支持。</li>
+<li>資金流向、持有人資料全數缺失，多方「賣壓趨緩」只靠單一持倉資料點（+2.85 噸），證據力薄弱。</li>
+<li>費用率 0.40% 高於 GLDM/IAU，對長期避險持有者是實際成本（短期影響可忽略，空方誇大了這一點）。</li>
+</ul>
+<h2>Net verdict (3-5 sentences)</h2>
+<p>空方的證據品質較高：論點有日期、有來源，而且與技術面方向一致。多方的上檔情境有兩個明顯缺陷。第一，Goldman 的 2026 年底目標 $4,150 距今僅 11 天，不能當作「保守情境」；第二，換算比例 0.0986 若改用報導中的現貨價，上檔空間會從 +22.6% 縮到約 +12%，R:R 因此明顯縮水。不過，央行買盤、動能鈍化，加上股市尾部風險下的避險價值都是真實的，空方也承認證據不足以支持積極放空。GLD 本質上是避險工具，結論是維持避險配置，但在趨勢確認前不擴大部位。</p>
+<h2>What would change the verdict</h2>
+<ul>
+<li>上行觸發：收盤站穩 $339，並突破 BB 上軌 $351.89；PCE 低於預期，且美元連續走弱（COT 美元淨多頭回落）→ 上調為 LONG（低至中度信心）。</li>
+<li>下行觸發：收盤跌破 $321.76（BB 下軌），或 PCE 偏熱推升 TIPS 實質殖利率突破 3.0% → 轉為 SHORT_OR_AVOID，避險部位改用停損管理。</li>
+<li>關鍵監控數據：12/23 PCE、10 年期 TIPS 實質殖利率、CFTC COT 美元淨部位、2027 年 1 月初 WGC 央行購金數據（央行月購量能否維持 Goldman 假設的約 60 噸）。</li>
+</ul>
+<h2>Position-sizing guidance (qualitative, not advice)</h2>
+<p>NEUTRAL、中等信心：既有避險部位維持核心水位，不追加；新建部位頂多小量試單（約正常避險配置的三分之一至一半），停損設在 $313.96 下方，並依 ATR14（$7.47，約 2.2%）反推規模。若出現上行觸發，可分批補回正常避險權重；在下行觸發出現前，不建議主動放空避險資產。</p>
+<h2>Time horizon</h2>
+<p>戰術面：數日至 2 週（PCE、假期流動性偏薄期間、年底再平衡）。避險配置與結構性論點：1–2 個季度（央行購金數據、2027 年 Fed 路徑）。</p>
+<p>INVESTMENT PLAN COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">交易提案 (Trader)</summary>
+      <div class="agent-prose p-4 text-sm"><p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Trade proposal — GLD as of 2026-12-20</h1>
+<h2>Direction</h2>
+<p>HOLD（維持既有避險部位，不新增部位；偏空傾斜但證據尚不足以轉為 SHORT）</p>
+<h2>Setup</h2>
+<p>本次不建立新部位，故不設定新的 Entry/Stop/Target 區間。既有避險部位沿用 investment_plan.md 已定義的監控水位：<br />
+- 下行觸發（轉為 SHORT_OR_AVOID／既有部位改停損管理）：收盤跌破 $321.76（BB 下軌）或進一步失守 $313.96（52w 低點、邏輯停損位，距現價 333.99 約 -6.0%）。<br />
+- 上行觸發（可分批補回正常避險權重，上調為低至中信心 LONG）：收盤站穩 $339 以上，並突破 $351.89（BB 上軌）。<br />
+- R:R 暫不計算：目前無新進場價位，且 news.md 已指出「現貨黃金報價（約 $3,650–3,780）與 GLD 由 NAV 反推之現貨價（約 $3,350–3,400）相差 8–9%」，上檔目標換算比例本身未經驗證，若在此基礎上硬算 R:R 會是偽精確，故不捏造數字。</p>
+<h2>Sizing</h2>
+<p>既有避險部位維持核心水位，不追加。若出現上行觸發，新建部位規模建議不超過正常避險配置的 1/3–1/2（小量試單）；在下行觸發出現前不建議主動放空避險資產。<br />
+- 信心：中（MEDIUM），但方向為 NEUTRAL。<br />
+- ATR14 = $7.47（約佔價格 2.2%），20 日年化波動率 31.5%，屬中等波動；若未來建立新部位，應以 ATR 反推規模而非固定股數。</p>
+<h2>Time horizon</h2>
+<p>戰術面：數日至 2 週（12/23 PCE、年底假期流動性偏薄、年底再平衡）。結構面：1–2 個季度（央行購金數據、2027 年 Fed 升息路徑）。</p>
+<h2>Trigger</h2>
+<p>不進場（既有部位維持）。等待以下任一條件出現才調整：<br />
+- 轉 LONG：收盤站穩 $339 以上且突破 $351.89，並需 PCE 數據偏弱、美元連續走弱（COT 美元淨多頭回落）配合確認，避免單日反彈（如 12/17 +1.3%）誤判為趨勢反轉。<br />
+- 轉 SHORT_OR_AVOID：收盤跌破 $321.76，或 PCE 偏熱推升 10 年期 TIPS 實質殖利率突破 3.0%（12/3 已達 2.95%）。</p>
+<h2>Invalidation</h2>
+<p>維持 HOLD 的前提是：(1) 價格持續在 $332–340 區間整理，未單方向突破；(2) 10 年期 TIPS 實質殖利率未站上 3.0%；(3) 央行購金節奏未明顯放緩。若三者任一明顯轉向（尤其跌破 $321.76 或殖利率破 3.0%），須重新評估為 SHORT_OR_AVOID 並對既有避險部位設定主動停損；若站穩 $339 且美元確認走弱，則重新評估為 LONG。</p>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2026-12-23（週三）— 美國 PCE 通膨與 GDP 數據（日期待確認，來源為單一市場頁面標題），為本輪最重要的短期驗證點。</li>
+<li>2026-12-24 至 2027-01-02 — 假期流動性偏薄期，波動可能被放大。</li>
+<li>2026-12-31 — 年底再平衡／季末結算，可能帶動資金流向變化。</li>
+<li>2027 年 1 月初 — WGC 央行購金月度數據，檢驗 Goldman 假設的月購量約 60 噸是否維持。</li>
+<li>持續監控：CFTC COT 美元淨部位（目前 16 個月高點 270 億美元）。</li>
+</ul>
+<p>TRADE PROPOSAL COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 1 — 四 Analyst 報告</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">基本面 (Fundamentals)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Fundamentals — GLD as of 2026-12-20</h1>
+<h2>Executive summary</h2>
+<p>GLD 是持有實物黃金的信託 ETF，沒有營收、獲利或資產負債表可分析，財務健全度的判讀不適用；本次僅能取得 info 與 fast_info 快取資料，財報、持有人、內部人與資金流向工具皆因 Yahoo 端點遭 proxy 封鎖而無資料。估值面以 NAV 衡量，收盤價 333.99 USD 相對 NAV 335.36 USD 僅小幅折價 0.41%，費用率 0.40%，AUM 約 121.2B USD，規模與流動性充足。價格動能偏弱（YTD -15.51%，低於 50 日均線 6.1%、200 日均線 15.1%），但仍距 52 週低點 313.96 約 6.4%。</p>
+<h2>資料來源與缺漏說明</h2>
+<ul>
+<li>取得成功：<code>info</code>、<code>fast_info</code>（資料來源標記為 cache，cached_at 約 2026-12-20 11:57–12:01 UTC）。</li>
+<li>取得失敗（回傳空陣列或 403）：<code>financials</code>、<code>quarterly_fin</code>、<code>balance_sheet</code>、<code>quarterly_bs</code>、<code>cashflow</code>、<code>quarterly_cf</code>、<code>earnings_dates</code>、<code>insider</code>、<code>major_holders</code>、<code>inst_holders</code>。proxy 紀錄顯示 query2.finance.yahoo.com、finance.yahoo.com、guce.yahoo.com、fc.yahoo.com 被本 session 網路政策拒絕（HTTP 403）。依 proxy 說明不重複嘗試政策拒絕的連線，故以下相關欄位一律標 n/a。</li>
+<li>時間戳：info 的 regularMarketTime（1797627600）換算約為 2026-12-17 16:00 ET 收盤。2026-12-20 為週日，若 12/18 為交易日，則 12/18 收盤未反映在本次資料中，價格可能落後一個交易日。無資料落在 as-of 日之後的情況。</li>
+<li>價格來源不一致：fast_info 的 last_price 為 334.08，該數值與 info 的 bid（334.08）相同，非成交價；本報告以 info 的 regularMarketPrice 333.99 為準。</li>
+</ul>
+<h2>Revenue &amp; profitability</h2>
+<p>本節不適用。GLD 為被動持有實物黃金的信託，無營收、毛利、營業利益或淨利的報表。info 回報 epsTrailingTwelveMonths = -9.394，屬信託會計認列的數字，不代表營運獲利能力，不應用於 P/E 判斷。ROE、ROIC 皆 n/a。<br />
+- 資產規模（替代指標）：totalAssets = 121,222,176,768 USD，約 121.2B USD；netAssets 同值。<br />
+- 3 年平均年化報酬 21.96%，5 年平均年化報酬 15.11%（info 的 threeYearAverageReturn、fiveYearAverageReturn），反映金價長期走勢。<br />
+- 歷史 AUM 趨勢（多年度）：n/a，本次無資料。</p>
+<h2>Cashflow &amp; balance sheet</h2>
+<p>本節不適用。無現金流量表與資產負債表資料（financials 與 cashflow 工具皆失敗）。<br />
+- 信託本身無負債、無股息、無資本支出，這些指標對本標的沒有意義。<br />
+- 持有資產為實物黃金，資產負債表上的價值認列方式無法從本次資料確認。info 的 bookValue = 170.017 與 NAV 335.36 差距極大，推測為成本基礎認列（未經驗證），故 priceToBook = 1.96 不應解讀為溢價 96%。<br />
+- 淨債務、流動比率、負債權益比：n/a。</p>
+<h2>Capital allocation &amp; insider signal</h2>
+<ul>
+<li>股利：trailingAnnualDividendRate = 0.0，殖利率 0%，信託不配息，無股息覆蓋率概念。</li>
+<li>買回與增發：信託以申購（Baskets 創建）與贖回運作，份額變動即資金流入流出。info 的 sharesOutstanding 欄位與 AUM 不一致（見下方紅旗），無法從本次資料判斷淨申購或淨贖回。</li>
+<li>內部人交易：insider 工具回傳空陣列，n/a。GLD 為信託而非營運公司，一般不存在可比的內部人買賣訊號。</li>
+<li>大股東與機構持股：major_holders 與 inst_holders 皆失敗，n/a。</li>
+<li>資金流向（fund flow）：本次無資料，n/a。目前無法判斷近期是淨流入或淨流出。</li>
+</ul>
+<h2>Valuation</h2>
+<ul>
+<li>價格與 NAV：收盤 regularMarketPrice 333.99 USD，navPrice 335.36 USD，折價 -0.41%。對被動持有實物黃金的 ETF 而言，折溢價在 ±0.5% 內屬正常套利範圍，表示估值層面無明顯偏離。</li>
+<li>費用率：netExpenseRatio = 0.40%。以 AUM 121.2B USD 估算，年化管理費約 0.49B USD（約 485M USD），為持有成本的主要拖累。</li>
+<li>市場估值指標：trailing P/E、forward P/E、EV/EBITDA、P/FCF、P/S 皆不適用於信託。priceToBook = 1.96 因 bookValue 基準不明，不採用。</li>
+<li>技術位置：現價 333.99 低於 50 日均線 355.66（-6.1%）與 200 日均線 393.46（-15.1%）；距 52 週高點 509.7 為 -34.5%，距 52 週低點 313.96 為 +6.4%；創歷史高點（allTimeHigh）為 509.7。</li>
+<li>波動與市場敏感度：beta3Year = 0.53，代表相對股市的低相關性；這是 ETF 相對股市的 beta，不代表對金價的敏感度。</li>
+<li>流動性：當日成交量 9,554,287；averageVolume（3 個月）9,260,723；10 日均量 8,562,030。當日量約為 3 個月均量的 1.03 倍，流動性正常。買賣價差：bid 334.08、ask 335.19，約 0.33%（盤後快照）。</li>
+</ul>
+<h2>Key catalysts</h2>
+<ul>
+<li>財報：不適用。GLD 無財報公告，earnings_dates 工具失敗，無法列出下次日期。</li>
+<li>金價驅動：標的價格完全由現貨黃金價格與 NAV 決定，主要催化劑為金價走勢及影響金價的總體因素（實質利率、美元、央行買盤等）。本次無法從工具取得即時新聞或指引，此處僅列出一般性影響因子，未驗證具體數據。</li>
+<li>費用與結構：sponsor 費用率、持有實物變動等由信託文件規範，本次無資料更新。</li>
+<li>資金面：申購贖回的淨流向為重要觀察點，但本次無資料。</li>
+</ul>
+<h2>Metrics table</h2>
+<p>單位：價格與 NAV 為 USD；AUM 為 B USD；管理費估算為 M USD。</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Latest</th>
+<th>YoY</th>
+<th>Sector median (estimate)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收盤價 (USD)</td>
+<td>333.99</td>
+<td>1Y -18.19%</td>
+<td>n/a</td>
+<td>動能偏弱</td>
+</tr>
+<tr>
+<td>NAV (USD)</td>
+<td>335.36</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>—</td>
+</tr>
+<tr>
+<td>折溢價</td>
+<td>-0.41%</td>
+<td>n/a</td>
+<td>約 0%（估計，正常套利區間）</td>
+<td>接近平價</td>
+</tr>
+<tr>
+<td>AUM (B USD)</td>
+<td>121.2</td>
+<td>n/a（無歷史）</td>
+<td>n/a</td>
+<td>規模大，流動性足</td>
+</tr>
+<tr>
+<td>費用率</td>
+<td>0.40%</td>
+<td>n/a</td>
+<td>約 0.10–0.25%（估計，依一般低費率黃金 ETF 知識，未由工具驗證）</td>
+<td>偏高</td>
+</tr>
+<tr>
+<td>年化管理費估算 (M USD)</td>
+<td>約 485</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>持有成本拖累</td>
+</tr>
+<tr>
+<td>YTD 報酬</td>
+<td>-15.51%</td>
+<td>—</td>
+<td>n/a</td>
+<td>偏弱</td>
+</tr>
+<tr>
+<td>3 個月報酬</td>
+<td>-20.02%</td>
+<td>—</td>
+<td>n/a</td>
+<td>偏弱</td>
+</tr>
+<tr>
+<td>距 50 日均線</td>
+<td>-6.1%</td>
+<td>—</td>
+<td>n/a</td>
+<td>短期偏弱</td>
+</tr>
+<tr>
+<td>距 200 日均線</td>
+<td>-15.1%</td>
+<td>—</td>
+<td>n/a</td>
+<td>中期偏弱</td>
+</tr>
+<tr>
+<td>距 52 週低點 / 高點</td>
+<td>+6.4% / -34.5%</td>
+<td>—</td>
+<td>n/a</td>
+<td>區間中下段</td>
+</tr>
+<tr>
+<td>3Y 平均年化報酬</td>
+<td>21.96%</td>
+<td>—</td>
+<td>n/a</td>
+<td>長期強</td>
+</tr>
+<tr>
+<td>5Y 平均年化報酬</td>
+<td>15.11%</td>
+<td>—</td>
+<td>n/a</td>
+<td>長期強</td>
+</tr>
+<tr>
+<td>Beta (3Y)</td>
+<td>0.53</td>
+<td>—</td>
+<td>n/a</td>
+<td>與股市低相關</td>
+</tr>
+<tr>
+<td>殖利率</td>
+<td>0%</td>
+<td>—</td>
+<td>n/a</td>
+<td>不配息，不適用</td>
+</tr>
+<tr>
+<td>日成交量 / 3M 均量</td>
+<td>9.55M / 9.26M（約 1.03x）</td>
+<td>—</td>
+<td>n/a</td>
+<td>流動性正常</td>
+</tr>
+<tr>
+<td>買賣價差（盤後）</td>
+<td>約 0.33%</td>
+<td>—</td>
+<td>n/a</td>
+<td>正常</td>
+</tr>
+<tr>
+<td>持倉集中度</td>
+<td>100% 實物黃金（單一資產）</td>
+<td>—</td>
+<td>n/a</td>
+<td>單一資產高集中</td>
+</tr>
+<tr>
+<td>股數（implied，netAssets / NAV）</td>
+<td>約 361.5M</td>
+<td>—</td>
+<td>n/a</td>
+<td>與 sharesOutstanding 不符</td>
+</tr>
+<tr>
+<td>sharesOutstanding（工具欄位）</td>
+<td>260.3M</td>
+<td>—</td>
+<td>n/a</td>
+<td>不採用，見紅旗</td>
+</tr>
+<tr>
+<td>資金流向</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>無資料</td>
+</tr>
+<tr>
+<td>內部人交易 / 機構持股</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>無資料</td>
+</tr>
+<tr>
+<td>營收 / 獲利 / 現金流 / 負債</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>不適用（信託）</td>
+</tr>
+<tr>
+<td>EPS TTM / P/B</td>
+<td>-9.39 / 1.96</td>
+<td>—</td>
+<td>n/a</td>
+<td>不適用（會計基準不明）</td>
+</tr>
+</tbody>
+</table>
+<h2>Red flags</h2>
+<ul>
+<li>單一資產集中：持倉為 100% 實物黃金，組合無分散，報酬與風險完全由金價決定。</li>
+<li>股數欄位不一致：sharesOutstanding = 260.3M，但 netAssets / navPrice = 121.22B / 335.36 ≈ 361.5M。以 260.3M 計算的市值約 86.9B USD，與 AUM 不符；本報告以 AUM 與 NAV 為主，市值數字僅作參考。</li>
+<li>價格時效：價格與 NAV 資料對應 12/17 收盤，12/20 為週日，12/18 收盤未反映。另 fast_info 的 last_price（334.08）為 bid，與官方收盤 333.99 不同。</li>
+<li>資金面與持有人資料全部缺失：無法判斷近期淨申購或淨贖回，也無法確認大型持有人變動。</li>
+<li>動能偏弱：YTD -15.5%、3 個月 -20.0%，價格低於 50 日與 200 日均線，並遠低於 52 週高點 509.7。</li>
+<li>費用率偏高（相對低費率同類，估計）：0.40% 的年費會持續侵蝕報酬。</li>
+<li>財務指標不適用：EPS 為負、P/B 基準不明，不應用於估值判斷。</li>
+</ul>
+<p>FUNDAMENTALS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">技術面 (Market / Technical)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Technical — GLD as of 2026-12-20</h1>
+<blockquote>
+<p>資料來源說明: 2026-12-20 為週日，最後一個交易日為 2026-12-18（週五）。<code>ta</code> snapshot 與 series 的最新一根 K 線皆為 2026-12-18，兩者一致。<code>yf</code> 的 Yahoo 端點被代理拒絕（HTTP 403），<code>fast_info</code> 的 50d/200d MA 與 52w 欄位為 null，僅能取得快取報價 334.08（feed: cnyes, source: cache, cached_at 2026-12-20T11:57:24Z），其日內高低 335.53 / 332.18 與 12-18 K 線一致。下列價格以 12-18 日線收盤 $333.99 為準。52w 高點 $509.7 的日期不在 <code>ta levels</code> 範圍內，無法標註日期。</p>
+</blockquote>
+<h2>Snapshot</h2>
+<p>Price $333.99（2026-12-18 收盤）, MA20 $336.82, MA50 $355.66, MA200 $393.46, RSI14=42.53, MACD hist=+0.83</p>
+<h2>Trend</h2>
+<p>價格位於 MA20 下方 0.84%、MA50 下方 6.1%、MA200 下方 15.1%。三條均線依序為 MA20 &lt; MA50 &lt; MA200，且全部朝下，屬於典型的空頭排列。MA50 已位於 MA200 之下，即死亡交叉狀態已存在（實際成形日期未由工具提供），不屬於「接近交叉」的情境。</p>
+<p>趨勢為下跌，強度中等偏強。自 52w 高點 $509.7 起跌幅 34.5%，但距 52w 低點 $313.96 已反彈 6.4%。近期價格在 $333–340 區間震盪：12-15 收 $339.13、12-16 收 $335.09、12-17 收 $339.19、12-18 收 $333.99。價格在 MA20 附近做整理，尚未站穩 MA20 之上。</p>
+<h2>Momentum</h2>
+<p>MACD 線 -4.76 仍在訊號線 -5.58 之上，但 MACD 線與訊號線皆為負值，屬於零軸下方的弱勢結構。柱狀體為 +0.83，為正值，但較 12-17 的 +1.15 與 12-16 的 +1.13 縮小，動能有轉弱跡象。RSI14 為 42.5，處於中性偏弱區間，未超賣也未超買。</p>
+<p>報酬率: 1m -2.1%、3m -16.2%、6m -13.2%、12m -16.4%。中期動能仍由空方主導，近一個月跌幅已明顯收斂。</p>
+<h2>Key levels</h2>
+<ul>
+<li>Resistance: $336.82 (MA20 / BB 中軸，動態壓力), $351.89 (BB 上軌，動態壓力), $363.60 (前支撐，2026-07-17 local low，現已跌破、轉為上方壓力), $380.18 (2026-11-09 local high), $429.42 (2026-08-24 local high)</li>
+<li>Support:    $332.18 (2026-12-18 日內低點), $321.76 (BB 下軌，動態支撐), $313.96 (2026-11-25 local low，亦為 52w 低點)</li>
+<li>Stop-loss suggestion (logical, not advice): below $313.96 (最近未被跌破的關鍵支撐；距現價約 -6.0%)</li>
+</ul>
+<h2>Volatility profile</h2>
+<p>ATR14 $7.47，約佔價格 2.2%，代表單日典型波動約 ±$7.47。20 日年化波動率 31.5%，換算日標準差約 $6.6（333.99 × 31.5% / √252）。以 ATR 估算停損距離時，約 1.5 ATR 為 $11，對應約 $323，位於 BB 下軌與 $321.76 附近。波動率屬中等水準，部位規模應以 ATR 反推，避免以固定股數承擔過大單日波動。</p>
+<h2>Setup</h2>
+<p>中性偏空。結構上是從 2026-08 的 $429 高點逐步下移（高點依序為 $429.42、$380.18），之後在 2026-11-25 觸及 $313.96 低點並反彈。目前價格在 $332–340 窗口內整理，位於 MA20 與 BB 中軸附近，尚未突破 $336.82 至 $339 區間上緣，也未跌破 $332.18 的日內低點。</p>
+<p>型態描述: 中期下跌趨勢中出現反彈後的橫向整理，上方壓力由 $336.82 與 $363.60 組成。若收盤站穩 $339 以上並突破 $351.89 BB 上軌，可視為整理結束的訊號；若跌破 $332.18 並失守 $321.76，空方結構將延續並測試 $313.96。</p>
+<h2>Indicators table</h2>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Value</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price (2026-12-18 收盤)</td>
+<td>$333.99</td>
+<td>較前日 $339.19 下跌 1.5%</td>
+</tr>
+<tr>
+<td>MA20</td>
+<td>$336.82</td>
+<td>價格低 0.8%，緊貼均線</td>
+</tr>
+<tr>
+<td>MA50</td>
+<td>$355.66</td>
+<td>價格低 6.1%，中期偏弱</td>
+</tr>
+<tr>
+<td>MA200</td>
+<td>$393.46</td>
+<td>價格低 15.1%，長期空頭</td>
+</tr>
+<tr>
+<td>MA 排列</td>
+<td>MA20 &lt; MA50 &lt; MA200</td>
+<td>空頭排列，均線皆向下</td>
+</tr>
+<tr>
+<td>RSI14</td>
+<td>42.53</td>
+<td>中性偏弱，未超賣</td>
+</tr>
+<tr>
+<td>MACD (線/訊號)</td>
+<td>-4.76 / -5.58</td>
+<td>零軸下方，MACD 在訊號線上方</td>
+</tr>
+<tr>
+<td>MACD hist</td>
+<td>+0.83</td>
+<td>轉正但較前日縮小，動能減弱</td>
+</tr>
+<tr>
+<td>BB %B</td>
+<td>0.41</td>
+<td>位於中軸與下軌之間偏中間</td>
+</tr>
+<tr>
+<td>BB 上軌 / 下軌</td>
+<td>$351.89 / $321.76</td>
+<td>通道寬度中等</td>
+</tr>
+<tr>
+<td>ATR14</td>
+<td>$7.47</td>
+<td>約 2.2% 日內波動</td>
+</tr>
+<tr>
+<td>20d 年化波動率</td>
+<td>31.5%</td>
+<td>中等波動</td>
+</tr>
+<tr>
+<td>1m / 3m 報酬率</td>
+<td>-2.1% / -16.2%</td>
+<td>中期下跌</td>
+</tr>
+<tr>
+<td>6m / 12m 報酬率</td>
+<td>-13.2% / -16.4%</td>
+<td>中期下跌</td>
+</tr>
+<tr>
+<td>距 52w 高點</td>
+<td>-34.5%</td>
+<td>深度修正</td>
+</tr>
+<tr>
+<td>距 52w 低點</td>
+<td>+6.4%</td>
+<td>接近低點區域</td>
+</tr>
+<tr>
+<td>成交量 (12-18)</td>
+<td>9.59M</td>
+<td>為 10 日均量 8.56M 的 1.12 倍，下跌日量增</td>
+</tr>
+</tbody>
+</table>
+<p>MARKET REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">新聞 (News)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>News — GLD as of 2026-12-20</h1>
+<p>資料限制: <code>pipeline/tools/yf GLD news</code> 因 proxy 對 Yahoo 端點回 403 失敗, 本報告的新聞全部來自 WebSearch。多數來源為二線財經站或評論, 數字彼此有衝突 (見文末)。GLD 本身無公司層面新聞 (SPDR Gold Shares, 信託持有金條, 無管理層或營運事件), 因此以總經驅動因子 (金價現貨、實質利率、美元、VIX、央行買盤) 為主。</p>
+<p>GLD 市場參考 (來自 yf info 快取, 價格時間戳 2026-12-18 16:00 ET 收盤): 收盤 333.99 USD, 前收 339.19, 單日 -1.53%; NAV 335.36; 50 日均線 355.66; 200 日均線 393.46; 52 週區間 313.96–509.7; 年初至今約 -15.5%。</p>
+<h2>Top company-specific headlines (last 14d)</h2>
+<ul>
+<li>無。GLD 為被動持有金條的信託, 無財報、併購、管理層或訴訟事件可追蹤。下方以標的驅動因子代替。</li>
+</ul>
+<h2>Sector macro (金價驅動因子)</h2>
+<ul>
+<li>2026-12-09 — FOMC 升息 25bp 至 4.00%–4.25%, 全票通過; Warsh 表示此舉是「移除第二劑寬鬆」; 最終點陣圖指向 2027 年仍有升息。Impact on 黃金: 偏空。實質利率與持有金條的機會成本上升, 是 GLD 最直接的負面變數。來源: federalreserve.gov FOMC press conference transcript (FOMCpresconf20261209.pdf); centralbanking.com ("Fed delivers 25bp hike at final meeting of 2026")。注意: 本次決議的完整聲明文字未取得, 利率區間以 Fed 逐字稿與 Central Banking 報導為準。</li>
+<li>2026-12-03 — 10 年期 TIPS 實質殖利率升至 2.95% (11/27 為 2.79%), 資料引用 H.15 release。Impact on 黃金: 偏空。實質利率升高會壓抑無息資產的吸引力。來源: goldsilver.com (引用 Fed H.15)。</li>
+<li>2026-12-17 — 現貨金價當日反彈約 1.3%, 報導指美元走弱是主因。Impact on 黃金: 偏多。美元轉弱是近期少數的正向推力。來源: nationthailand.com ("Spot gold rebounds 1.3% on Dec 17 as US dollar weakens")。</li>
+<li>2026-12 (週次不明, 約 12/4–12/11) — CFTC COT 顯示投機客美元淨多頭增加 114 億美元至 16 個月高點 270 億美元, 市場持續偏好美元。Impact on 黃金: 偏空 (美元強勢)。來源: StoneX COT 摘要 (stonex.com)。</li>
+<li>2026-12-08 (報導日) — 央行買盤: 過去三個月 (截至 10 月) 約 140 噸淨買入, 為連續第 7 個月淨買。Impact on 黃金: 偏多, 提供價格底部支撐。中國與波蘭為主要買方; 高金價可能減緩採購。來源: businesstoday.in (引用 Emkay 數據); WGC 2025 全年淨買 328 噸 (kitco.com, 2026-02-04)。</li>
+<li>2026-12-10 至 12-11 — VIX 單日劇烈波動: 12/10 收 26.23, 12/11 收 23.25 (單日 -11.36%), 波動源於 AI 相關資金面疑慮衝擊科技股。Impact on 黃金: 中性偏多 (避險需求與股市賣壓並存, 但流動性拋售時黃金也可能被迫賣出)。來源: 247wallst.com (2026-12-11 VIX Today)。注意: 12/1–12/4 的 VIX 收盤價各家不一致 (19.26 / 18.46 / 21.67), 未採用。</li>
+<li>undated (Warsh 近期發言) — Warsh 表示美元走強有助壓抑通膨, 美元隨即下跌, 金價走強。Impact on 黃金: 偏多 (美元路徑優先於利率路徑)。來源: forex.com ("Gold Bulls Seize on Warsh Remarks as Dollar Dumps")。日期未能確認, 僅作背景。</li>
+<li>背景 (2026-09, 非近期) — Standard Chartered 與 Saxo 認為金價與實質利率的關係正在弱化, 近期 ETF 資金流由財政擔憂驅動, 美元可能比實質利率更重要。Impact on 黃金: 降低實質利率單一變數的解釋力。來源: kitco.com (2026-09-21, 2026-09-22)。</li>
+</ul>
+<h2>Peer signals</h2>
+<ul>
+<li>GLDM / IAU (同類現貨金 ETF) — 未取得當日資料, 無法比較資金流。</li>
+<li>SLV / 白銀 — 來源 goldsilver.com 有「白銀年初至今漲逾 120%」的標題, 但無可驗證的數字與日期, 未採用。</li>
+<li>金礦股 (GDX/GDXJ) — 未取得資料。</li>
+<li>央行 (非 ETF 同業) — 見上方央行買盤, 是 GLD 以外最重要的結構性需求來源。</li>
+</ul>
+<h2>Forward calendar (next 14d)</h2>
+<ul>
+<li>2026-12-23 (週三) — 美國 PCE 通膨與 GDP 數據 (來源: kalshi 市場頁面標題「gold at 9:30am ET US PCE inflation GDP」, 日期待確認)。預期影響: PCE 若高於預期, 會強化「Fed 續升息」路徑, 偏空實質利率; 若偏弱, 可能推升金價。</li>
+<li>2026-12-24 至 2027-01-02 — 假期流動性偏薄, 聖誕與跨年前後的交易量較低, 價格波動可能被放大。</li>
+<li>2026-12-31 — 年底再平衡與季末結算, 可能帶動 GLD 資金流出入。</li>
+<li>下一次 FOMC 會議日期未在查詢結果中確認, 多數情況不在 14 天窗口內。2027 年 1 月的就業報告約為 1/8, 超出窗口。</li>
+</ul>
+<h2>Net read</h2>
+<p>本週期的新聞訊號以偏空為主, 幅度中等。主要負面來自 12 月 9 日 FOMC 升息並釋出偏鷹的點陣圖, 加上 10 年期 TIPS 實質殖利率升至 2.95%, 以及 COT 顯示美元多頭持倉升至 16 個月高點。正面因素包括央行連續 7 個月淨買入提供的結構性底部、12 月 17 日美元轉弱帶動的反彈, 以及 VIX 劇烈波動帶來的避險需求。GLD 收盤 333.99 仍低於 50 日與 200 日均線, 技術面與新聞面方向一致偏弱。整體淨標題傾向: 偏空, 中等幅度, 但支撐因素並非可忽略。</p>
+<h2>資料衝突與品質備註</h2>
+<ul>
+<li>金價現貨水準來源衝突: MeltValue 給 12/18 收盤 3,657.89 USD/oz, Nation Thailand 給 12/17 為 3,706.70, Kitco 快照為 12/17 3,675.80; 但 GLD 收盤 333.99 與 NAV 335.36 反推現貨約 3,350–3,400 USD/oz。兩組數字相差約 8–9%, 本報告無法確認哪組正確, 故不引用任何單一現貨數字作為結論依據。以 GLD 自身價格與 NAV 為內部一致的參考。</li>
+<li>2026-12-09 FOMC 的利率區間在不同來源有 3.75%–4.00%、3.50%–3.75% 等歧異, 疑為較早會議的資料, 本報告採用 4.00%–4.25%。</li>
+<li>未引用非本日期 (daily/<date>/) 的舊報告數字, 所有數字均來自本次查詢。</li>
+<li>來源多為二線站, 若後續決策需要, 應以 Fed、CFTC、Cboe、WGC 原始資料覆核。</li>
+</ul>
+<p>NEWS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">情緒 (Sentiment)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Sentiment — GLD as of 2026-12-20</h1>
+<blockquote>
+<p>資料限制：GLD 是 ETF，無個股分析師評級與內部人交易（依指示略過 insider / major_holders）。<code>yf recommendations</code> 與 <code>yf rec_summary</code> 回傳空值（Yahoo 端點遭 proxy 403），Reddit 與 StockTwits 無法取得。本報告以 WebSearch 的新聞與機構金價預測為主，屬於 Phase-1 定性判讀，信心偏低。</p>
+</blockquote>
+<h2>Analyst consensus</h2>
+<p>ETF 本身無買 / 持有 / 賣評級，故無法給出 N buy / N hold / N sell。改以主要機構對金價的預測變動代替（標的為現貨金價 $/oz，GLD 約為現貨的 1/10 比例縮放，非直接對應）：</p>
+<table>
+<thead>
+<tr>
+<th>機構</th>
+<th>近期動作（報導日期）</th>
+<th>目標 / 立場</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UBS</td>
+<td>2026-12-01 報導；2027 展望升為 "Attractive"</td>
+<td>2026 年底目標報導不一：$4,250（Kitco）或 $4,500（其他來源）；2027 年底 $5,000（由 mid-2027 順延）</td>
+</tr>
+<tr>
+<td>Goldman Sachs</td>
+<td>2026-11 連續兩次下修</td>
+<td>2027 年底由 $5,400 降至 $4,800 再降至 $4,650；2026 年底由 $4,650 降至 $4,150；基準情境假設央行每月約買 60 噸</td>
+</tr>
+<tr>
+<td>Morgan Stanley</td>
+<td>無新下修報導</td>
+<td>Q4 2026 $5,250，為報導中最偏多的大型機構</td>
+</tr>
+<tr>
+<td>J.P. Morgan</td>
+<td>舊預測（2025 年底）</td>
+<td>Q4 2026 平均 $5,055（舊資料，時效性不足）</td>
+</tr>
+<tr>
+<td>BofA</td>
+<td>2026-07 下修 2026 均價預測</td>
+<td>長期仍看多（時效性不足）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>動作整體偏向下修：Goldman 兩度下修，UBS 將復甦時程後延。</li>
+<li>價格背景：2026-12-10 現貨約 $3,777/oz，年初至今下跌近 13%（單一來源）。</li>
+<li>數字衝突：同批報導中現貨價有 $3,692（gold.org LBMA PM）與「低於 $4,000」兩種說法，未能確認即時價，本報告不採信任一單價。</li>
+</ul>
+<h2>Retail social</h2>
+<ul>
+<li>Reddit（r/wallstreetbets、r/stocks）：無法存取，未取得 2026-12 的討論串。唯一可得的 Reddit 相關資料為 2026-03 的文章，指出散戶資金由 GLD 轉向實體金幣；該時點未涵蓋本次日期。</li>
+<li>StockTwits：API 解析失敗（api.stocktwits.com 不在允許網域內）。可得的最近一則新聞摘要（2026-12-07）標示 GLD 散戶情緒為「neutral」；另一則較晚的貼文標示為「bearish」，同一篇引述另一用戶 "time to buy GLD" 的看多呼聲，顯示內部分歧。</li>
+<li>X / 新聞聚合：AltIndex 的 GLD 社群情緒分數為 78/100 偏多，但其逐月序列終止於 2026-06（分數 58），不代表 12 月讀數。</li>
+<li>搜尋量：無法量化提及次數，僅能定性判斷為中等偏低、無明顯爆量訊號。</li>
+<li>散戶論點：</li>
+<li>看多：金價在 Fed 議息日單日反彈（GLD 約 +2.35%）、央行持續買入、GLD 持倉 1,032.72 噸（12-03，較前期小幅增加）。</li>
+<li>看空：利率升息預期壓制金價、GLD 年初至今下跌（Zacks 引述約 16%，時點為 11 月底）、距 52 週低點 $313.96 不遠。</li>
+<li>Themes：利率與 Fed 路徑、央行購金、實體金 vs ETF 的資金流向、「低點是否已到」。</li>
+</ul>
+<h2>Insider activity</h2>
+<p>不適用（ETF，依指示略過）。</p>
+<h2>Ownership shifts</h2>
+<p>不適用（依指示略過 major_holders）。替代參考：GLD 持倉噸數 12-03 為 1,032.72 噸，較前一觀察點增加 2.85 噸，顯示資金流出已趨緩（來源為單一新聞摘要，未經交叉驗證）。</p>
+<h2>Net sentiment score</h2>
+<ul>
+<li>分析師（機構金價預測）：偏空至中性。大型機構近期多為下修，但仍有 Morgan Stanley、UBS 長期看多，分歧明顯。</li>
+<li>散戶：中性偏分歧。聚合指標偏多，但時效性不足；最新可得的 StockTwits 讀數為 neutral，且有 bearish 與 buy 並存。</li>
+<li>綜合：<strong>中性（neutral）</strong>，信心 <strong>低</strong>。主因為資料缺口大（無即時 Reddit、StockTwits、Yahoo 評級），且機構價格預測來源時點與數字互相衝突。</li>
+</ul>
+<p>Divergence flag: <strong>是（弱）</strong>。機構近期偏向下修（偏空），而散戶聚合指標偏多（AltIndex 78），但該聚合數字時效性不足，且最新即時讀數為 neutral。若取得 12 月 Reddit / StockTwits 原始資料，需重新確認此分歧。</p>
+<h2>資料來源</h2>
+<ul>
+<li>yf recommendations / rec_summary：空值（Yahoo 端點 403）</li>
+<li>Reddit r/wallstreetbets、r/stocks：無法存取</li>
+<li>StockTwits API：DNS 解析失敗，需於 session 網路設定允許 api.stocktwits.com</li>
+<li>WebSearch：UBS 與 Goldman 下修新聞（Kitco 2026-12-01、Investinglive）、Money Metals 2026-12-04、AltIndex GLD 情緒頁、247wallst（2026-03）、Trading News GLD 持倉報導</li>
+</ul>
+<p>SENTIMENT REPORT COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 2 — Bull vs Bear 辯論</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-green-700 mb-2">🐂 多方 (Bull)</h4>
+          <div class="agent-prose text-sm bg-green-50 p-3 rounded border border-green-200"><h1>Bull case round 1 — GLD</h1>
+<h2>Thesis（一句話）</h2>
+<p>在升息循環末端、AI 相關股市波動加劇、央行連續 7 個月淨買金的總經背景下，GLD 在 52 週低點附近折價反彈整理，是風險報酬不對稱（下檔約 -6% vs 上檔潛在 +22%~+55%）且成本合理的避險部位，當前價格並未反映升息見頂後的金價回升空間。</p>
+<h2>總經驅動因子（取代成長動能）</h2>
+<ul>
+<li>央行結構性買盤：過去三個月（至 10 月）淨買入約 140 噸，連續第 7 個月淨買，中國與波蘭為主要買方，提供價格底部支撐（news.md）。</li>
+<li>2026-12-17 現貨金價單日反彈約 1.3%，主因美元走弱；Warsh 發言顯示「美元路徑優先於利率路徑」的敘事正在成形（news.md）。</li>
+<li>Standard Chartered／Saxo 指出金價與實質利率的連動正在弱化，財政擔憂與美元可能比實質利率更重要——降低「升息=金價必跌」的單一因果論（news.md）。</li>
+<li>GLD 持倉噸數（12-03）為 1,032.72 噸，較前期小幅增加，顯示賣壓已趨緩（sentiment.md）。</li>
+<li>VIX 於 12/10-12/11 劇烈波動（26.23→23.25），反映 AI 資金面疑慮衝擊科技股，強化黃金作為股市尾部風險避險工具的需求（news.md）。</li>
+</ul>
+<h2>避險屬性（護城河對應）</h2>
+<p>GLD 的「護城河」不是企業優勢，而是結構性避險特性：beta（3Y）僅 0.53，與股市低相關；AUM 121.2B USD、當日量 9.55M 約為 3 個月均量的 1.03 倍，流動性充足，可大額進出不致顯著衝擊價差（買賣價差約 0.33%）；折價僅 -0.41%，在正常套利區間內，顯示沒有結構性錯價風險，是目前規模最大、流動性最佳的實物金避險工具（fundamentals.md）。</p>
+<h2>上檔情境（以機構金價目標反推 GLD，依 NAV/現貨比例約 0.0986 換算）</h2>
+<ul>
+<li>保守情境（Goldman，已兩度下修後的 2026 年底目標 $4,150/oz）：GLD 約 $409，較現價 333.99 +22.6%。</li>
+<li>基準情境（UBS 2027 年底目標 $5,000/oz）：GLD 約 $493，+47.6%。</li>
+<li>樂觀情境（Morgan Stanley Q4 2026 目標 $5,250/oz，機構中最偏多）：GLD 約 $517.7，+55.0%，接近歷史高點 509.7。<br />
+關鍵論點：即便採用機構中最保守、且已連兩次下修的 Goldman 目標，反推 GLD 仍有超過 20% 上檔空間，顯示當前 333.99 的價位尚未反映升息見頂後的修復空間。</li>
+</ul>
+<h2>催化劑（已排日期）</h2>
+<ul>
+<li>2026-12-23（週三）— 美國 PCE 通膨與 GDP 數據公布，若通膨不如預期強勁，將壓低實質利率路徑預期，利多金價（news.md）。</li>
+<li>2026-12-24 至 2027-01-02 — 假期流動性偏薄，美元或股市若出現意外波動，金價反應可能被放大，提供短線交易機會。</li>
+<li>2026-12-31 — 年底再平衡與季末結算，資金流向觀察點。</li>
+<li>2027 年 1 月初 — WGC 月度央行購金數據預期更新，檢驗 7 個月淨買趨勢是否延續，為結構性需求的下一個驗證點。</li>
+</ul>
+<h2>戰術面（技術面）</h2>
+<p>RSI14 為 42.53，中性偏弱但未超賣，距超賣區仍有空間；MACD 柱狀體連續轉正（+0.83），雖較前日縮小，但顯示空頭動能正在鈍化；價格距 52 週低點僅 +6.4%，在 $332–340 區間整理，貼近 MA20（$336.82），屬深跌（-34.5% from ATH）後的打底格局。以 $313.96（52 週低點）下方為邏輯停損，下檔風險約 -6%，對應上述 +22.6%~+55.0% 的上檔情境，風險報酬比具吸引力（約 1:3.8 至 1:9）。若收盤站穩 $339 並突破 BB 上軌 $351.89，可視為整理結束、趨勢轉強的確認訊號（market.md）。</p>
+<h2>對預期空方論點的反駁（本輪無前期熊方報告，以下反駁 Phase-1 報告中可預見的空方論點）</h2>
+<ul>
+<li>空方論點：「YTD -15.5%、價格低於 50 日與 200 日均線，MA50 已死亡交叉 MA200，空頭排列明確。」<br />
+  反駁：短期均線排列反映的是過去三個月的修正，而非未來方向；RSI 未超賣、MACD 柱狀體已連日轉正，顯示下跌動能正在鈍化；3 年與 5 年平均年化報酬分別仍有 21.96% 與 15.11%，顯示本次拉回是長期多頭格局中的修正，而非結構性反轉（fundamentals.md, market.md）。</li>
+<li>空方論點：「Fed 於 12/9 升息至 4.00%-4.25%，點陣圖偏鷹，10 年期 TIPS 實質殖利率升至 2.95%，對無息資產黃金是典型利空。」<br />
+  反駁：Warsh 稱此次升息是「移除第二劑寬鬆」，暗示升息循環已接近尾聲；12/17 美元走弱帶動金價單日反彈 1.3%，顯示市場開始交易「升息見頂」而非「持續升息」；且 Standard Chartered／Saxo 指出美元路徑比實質利率路徑更具解釋力，削弱「升息必然壓制金價」的單一邏輯（news.md）。</li>
+<li>空方論點：「費用率 0.40% 偏高，持續侵蝕報酬，屬於結構性拖累。」<br />
+  反駁：年化 0.40% 換算至數週至數月的催化劑時間窗口僅約 0.03%-0.1%，相對於 +22.6%~+55.0% 的上檔情境可忽略不計；且 AUM 121.2B USD 的規模優勢換來的流動性與套利效率，彌補了略高於同類低費 ETF 的成本差。</li>
+<li>空方論點：「資金流向與持有人資料全缺，無法確認需求是否穩固。」<br />
+  反駁：僅有的持倉數據（12-03，1,032.72 噸，較前期增加 2.85 噸）顯示賣壓已趨緩，與央行連續 7 個月淨買形成的結構性底部需求相互印證（sentiment.md, news.md）。</li>
+<li>空方論點：「機構已連續下修金價目標（Goldman 兩度下修）。」<br />
+  反駁：下修後的 Goldman 目標仍隱含 GLD 從現價 +22.6% 的上檔空間，顯示「下修」只是降低樂觀幅度，而非轉為看空；機構間分歧（Morgan Stanley 最看多 $5,250 vs Goldman 保守 $4,150）本身即是不對稱的上檔機會所在。</li>
+</ul>
+<h2>Confidence</h2>
+<p>6/10。總經背景（央行買盤、升息接近尾聲敘事、VIX 避險需求）與技術面動能鈍化訊號（RSI 中性、MACD 轉正）支持布局，但短期均線排列仍偏空、資金流向資料缺口大、機構目標分歧明顯，建議以技術面支撐（$313.96 下方停損）控制下檔風險後進場，而非滿倉追價。</p>
+<p>BULL ROUND 1 COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">🐻 空方 (Bear)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Bear case round 1 — GLD</h1>
+<h2>Thesis (1 sentence)</h2>
+<p>作為「避險部位」，GLD 目前的定價並未反映實質利率上行、美元轉強與機構目標下修三重逆風，持有此部位的邊際成本（0.40% 費用率 + 空頭排列的動能）已高於其當前避險效益，應減碼或暫緩加碼。</p>
+<h2>Demand / market risks</h2>
+<p>GLD 的需求面完全由總體因子驅動，而近期因子組合偏空：2026-12-09 FOMC 升息 25bp 至 4.00%–4.25%，點陣圖指向 2027 年仍將續升，Warsh 明確稱此舉為「移除第二劑寬鬆」；同時 10 年期 TIPS 實質殖利率由 11/27 的 2.79% 升至 12/3 的 2.95%，直接推升持有無息黃金的機會成本。CFTC COT 顯示投機客美元淨多頭增加 114 億美元至 16 個月高點 270 億美元，美元強勢結構尚未反轉。這三項是黃金最核心的空頭變數，且全部發生在最近兩週內，並非舊聞。央行買盤（過去三個月約 140 噸淨買）雖提供底部支撐，但高金價已被多方報導指出可能減緩央行採購速度，結構性買盤的邊際貢獻正在遞減。GLD 自身持倉（12-03 為 1,032.72 噸）僅小幅增加 2.85 噸，顯示資金流入動能疲弱，並非強勁回補，只是「流出趨緩」而非「轉強」。</p>
+<h2>Margin / cashflow risks（持有成本與資金流風險）</h2>
+<p>GLD 無營收與毛利可言，但有明確的「持有成本拖累」：淨費用率 0.40%，以 AUM 121.2B USD 估算，年化管理費約 485M USD，長期複利侵蝕報酬，且相對同類低費率黃金 ETF（估計約 0.10–0.25%）明顯偏高——這代表若只是為了取得金價曝險，GLD 並非成本最優的工具，資金有理由長期流向費率更低的 GLDM/IAU，形成結構性的份額遷移風險。此外，資金流向（申購贖回）、大股東與機構持股資料本次全數缺失（Yahoo 端點遭 proxy 封鎖），意味著市場看不到「資金是否正在流出」的即時訊號，任何「資金流強勁回補」的多頭論述目前都無法被驗證，風險應從保守角度評估。</p>
+<h2>Valuation risk</h2>
+<p>GLD 無 P/E 可用，估值錨點應以「NAV + 實質利率敏感度」取代。現價 333.99 相對 NAV 335.36 折價僅 -0.41%，處於正常套利區間，代表目前完全沒有「折價提供安全邊際」的結構性優勢，下檔保護為零。<br />
+- Bear：若實質利率續升並疊加美元走強（COT 顯示的趨勢方向），技術面支撐 $321.76（BB 下軌）失守後，價格可能回測 52 週低點 $313.96，較現價 -6.0%。<br />
+- Worst：若跌破 $313.96 且無新的央行買盤或避險需求承接，缺乏下方結構支撐，不排除擴大跌向整數關卡 $300 附近，較現價約 -10.2%；同時機構目標面亦出現降溫訊號——Goldman Sachs 近期連兩次下修金價預測（2027 年底目標由 $5,400 下修至 $4,800 再下修至 $4,650；2026 年底由 $4,650 下修至 $4,150），顯示大型機構對金價動能的信心正在減弱，即使其絕對目標仍高於現價所隱含的金價水準，下修方向本身即是風險訊號。</p>
+<h2>Competitive / regulatory</h2>
+<p>作為避險工具，GLD 面臨兩種替代性威脅：其一為更低費率的同類 ETF（IAU、GLDM），長期資金有誘因遷移；其二為實體金（金幣/金條），2026-03 的報導已指出散戶資金曾由 GLD 轉向實體金，顯示替代需求並非假設性風險。監管面雖無迫在眉睫的事件，但信託結構仍存在託管、交割與創贖機制的尾部風險，本次因資料缺口無法進一步驗證持倉稽核細節。</p>
+<h2>Tactical (technical)</h2>
+<p>價格 $333.99 已形成 MA20 &lt; MA50 &lt; MA200 的空頭排列，死亡交叉已成形（非即將發生）。MACD 線 -4.76、訊號線 -5.58 皆位於零軸下方，為弱勢結構；雖 MACD 柱狀體為 +0.83，但已較前兩日的 +1.15、+1.13 縮小，動能轉弱跡象明顯，屬潛在的反彈力竭訊號而非反轉確認。12-18 下跌日成交量 9.59M，為 10 日均量 8.56M 的 1.12 倍，量增價跌，有分配（distribution）意味。關鍵破位水位為 $332.18（日內低點）與 $321.76（BB 下軌），若雙雙失守，下看 $313.96（52 週低點，-6.0%）。RSI14 為 42.5，中性偏弱但未超賣，尚有下跌空間，不構成強力反彈的技術基礎。</p>
+<h2>Rebuttal to bull round 0</h2>
+<p>目前尚無 bull round 0 報告可供直接反駁，以下針對最可能的多頭論點預先反制：<br />
+- 可能的 Bull 論點：「央行連續 7 個月淨買入提供結構性底部，黃金長期看多」。<br />
+  反駁：央行買盤規模（約 140 噸/3 個月）相對 GLD 121.2B USD 的 AUM 與全球金市規模而言，邊際影響有限，且高金價已被指出可能減緩採購速度；此論點無法抵銷近兩週內升息、實質利率上升、美元走強三項更直接的逆風。<br />
+- 可能的 Bull 論點：「距 52 週低點僅 6.4%，下檔有限，風險報酬佳」。<br />
+  反駁：技術結構為空頭排列加死亡交叉，且折溢價已無安全邊際，「距低點近」不等於「不會再破底」，12-18 當日已是量增價跌的分配訊號。</p>
+<h2>Confidence</h2>
+<p>6/10。總經逆風（升息、實質利率、美元）方向明確且時間點新，技術面空頭排列清晰，是本案核心支撐；信心未達更高，因本次資金流向、機構持股、央行買盤速度等關鍵驗證資料大量缺失（Yahoo 端點遭封鎖），且央行結構性買盤與美元走弱反彈（12-17 單日 +1.3%）仍是真實存在的多頭緩衝因子，短期下殺的確定性不足以支持更高信心。</p>
+<p>BEAR ROUND 1 COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 4 — 風險辯論 (Risk debate)</summary>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">⚡ 進攻 (Aggressive)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Aggressive risk view — GLD</h1>
+<h2>Where trader is too cautious</h2>
+<ul>
+<li>三個空方變數（TIPS 實質殖利率 2.95%、COT 美元淨多頭 16 個月高點、MA20&lt;MA50&lt;MA200 死亡交叉已成形）全部已經發生且有日期佐證，不是假設性情境。等到「收盤跌破 $321.76」才行動，等於要等價格再跌 3.6%（約 $12）才承認已經確認的空方結構，alpha 被等待成本吃掉。</li>
+<li>新建部位上限訂在「正常避險配置的 1/3–1/2」，但這是三項獨立證據同向收斂的高信心設置，不是單一指標猜測，用小量試單規模明顯低估了訊號品質。</li>
+<li>完全沒有考慮用選擇權捕捉 12/23 PCE 催化劑視窗＋年底流動性稀薄放大波動的不對稱機會，只用現貨部位思維，錯失用有限成本博取槓桿報酬的空間。</li>
+</ul>
+<h2>Recommended adjustments</h2>
+<ul>
+<li>Size：小量試單（1/3–1/2）→ 標準避險配置全額，一旦任一行情日收盤跌破 $332.18（日內低點，較 BB 下軌更早的確認點），即可將新空頭/避險權重一次到位，不必分批。</li>
+<li>Stop（若提前進場）：建議以 $339（近期高點與空方失敗水位）為停損，而非被動等待 $321.76 再反應；風險約 $5/股（1.5%），目標 $313.96，R:R 約 1:2.4，優於目前「不設新部位」的零曝險。</li>
+<li>Entry：現在就進場（小規模戰術空頭或減碼避險），而非等待雙重確認（價格+美元+殖利率）全部到齊才動作——三者已有兩項到位，等第三項等於放棄先行者優勢。</li>
+<li>Consider：買進 GLD put spread 捕捉 PCE 催化劑的不對稱報酬，例如 long $330 put / short $310 put，到期約 2027-01-16（涵蓋 PCE 與 WGC 央行購金數據），最大損失鎖定在權利金（估計值，需以實際報價確認，本次工具無選擇權鏈資料）。</li>
+</ul>
+<h2>Asymmetry argument</h2>
+<p>以現貨部位估算：若提前進場，Worst case max loss ≈ $5/股（停損 $339 vs 進場 $333.99）；Realistic upside 至 $313.96 ≈ $20/股。Ratio ≈ 4:1。若改用 put spread，Worst case max loss = 權利金（估計每口約 $300–400，需驗證），Realistic upside 若觸及 $310（價差上限）約 $1,700–2,000/口，Ratio 可達 5–6:1，且不受標的被巨幅反彈軋空的尾部風險影響。</p>
+<h2>What I'd push for</h2>
+<p>不等待最後一道確認訊號，現在就以標準配置規模啟動戰術性避險加碼或小部位空頭，停損設在 $339 而非被動等 BB 下軌，同時用一筆有限成本的 put spread 押注 PCE 催化劑視窗，把目前「零曝險、全等待」的立場轉為「有限下行風險、鎖定不對稱報酬」的主動部位。</p>
+<p>AGGRESSIVE VIEW COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-blue-700 mb-2">🛡️ 保守 (Conservative)</h4>
+          <div class="agent-prose text-sm bg-blue-50 p-3 rounded border border-blue-200"><h1>Conservative risk view — GLD</h1>
+<h2>Where trader is too aggressive</h2>
+<ul>
+<li>HOLD 並非零風險：既有避險部位要等收盤<strong>跌破 $321.76</strong>（距現價 333.99 僅 -3.7%）才轉為停損管理，中間留了一段被動緩衝區，PCE（12/23）若意外偏熱，很可能在假期流動性薄的環境下直接跳空穿越 $321.76，一步到位測 $313.96（-6.0%），讓「階梯式」風控形同虛設。</li>
+<li>技術結構已是 MA20&lt;MA50&lt;MA200 空頭排列、死亡交叉成形、柱狀體連續縮小，這比「整理」更像趨勢延續；但計畫對上行觸發（站穩 $339 + 突破 $351.89）給的信心卻是「可分批補回正常避險權重」，等於在下跌趨勢未證偽前就預留追多空間，R:R 未隨阻力結構（$351.89→$363.60→$380.18→$429.42）重新檢驗。</li>
+<li>三項空方變數（12/9 FOMC 鷹派點陣圖、TIPS 實質殖利率 2.95% 逼近 3.0%、COT 美元淨多頭 16 個月高點）都在近兩週內同向發生且有日期可查，計畫雖承認但仍維持「中性」框架，對下行風險的權重略顯不足。</li>
+</ul>
+<h2>Tail scenarios</h2>
+<ul>
+<li>Scenario A（機率中等）：12/23 PCE 偏熱 → TIPS 實質殖利率站上 3.0%、美元續強 → GLD 跳空跌破 $321.76 直測 $313.96，以現價計損失 $20.03/股（-6.0%）。</li>
+<li>Scenario B（機率中低）：假期流動性薄 + 年底再平衡資金流出黃金 ETF → 技術性破底至 52 週低點以下，情境價 $300，損失 $33.99/股（-10.2%）。</li>
+<li>Scenario C（機率低但傷害大）：股市尾部風險觸發全面去槓桿賣壓（VIX 再衝高），黃金與風險資產短期同步被拋售，避險功能失效於最需要時，疊加美元空頭回補，GLD 單日跌幅可能超過 ATR 的 2 倍（約 -4.5%）。</li>
+</ul>
+<h2>Recommended adjustments</h2>
+<ul>
+<li>Size：既有部位維持核心水位可接受，但不應視為「零動作」；新建部位沿用計畫建議的 1/3–1/2 試單即可，不需更大。</li>
+<li>Stop：在 $321.76 之前增設軟性預警位 $328（略低於日內低點 $332.18，約 -1.8%），觸發即先減碼而非全等到 $321.76 才行動，降低跳空缺口風險。</li>
+<li>Entry：若未來轉多，不追價首日突破，須收盤確認 2 日以上 + 美元 COT 淨多頭回落配合，並分批（1/3–1/3–1/3）進場。</li>
+<li>Consider：檢視組合中是否已有其他通膨/美元避險部位（如 TIPS、commodities），避免黃金單一資產佔避險配置比重過高，可用 DXY 多頭或短天期 TIPS 分散。</li>
+</ul>
+<h2>Position-level $ risk</h2>
+<p>以現價 $333.99、邏輯停損 $313.96 計：每股損失 $20.03（-6.0%）。若避險部位佔 NAV 10%，觸及此停損對 NAV 的衝擊約 0.6%；但 Scenario B 情境（跳空至 $300）同權重下衝擊擴大至約 1.0% NAV。在「避險」定位下尚可接受，但若此部位實際權重高於 10%，應重新檢視集中度。</p>
+<h2>What I'd push for</h2>
+<p>維持 HOLD，但把被動的單一硬停損（$321.76）改為兩段式：$328 先減碼一半、$321.76 清剩餘避險部位並停止監控升級，徹底排除假期薄量下的跳空風險；同時在上行觸發成立前，明確禁止任何「分批補回」動作先行啟動，必須等 2 日收盤確認加美元 COT 數據配合後才分批建倉，避免在死亡交叉未解除前過早加碼多頭曝險。</p>
+<p>CONSERVATIVE VIEW COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">⚖️ 中立 (Neutral)</h4>
+          <div class="agent-prose text-sm bg-slate-100 p-3 rounded border border-slate-300"><h1>Neutral risk view — GLD</h1>
+<h2>Points of agreement (both sides)</h2>
+<ul>
+<li>雙方都認為現行計畫「單一停損觸發於 $321.76」風控過於粗糙：ATR14 $7.47（約2.2%）加上假期流動性偏薄，PCE（12/23）若意外偏熱，跳空穿越單一停損線而直測 $313.96 的風險是真實的。</li>
+<li>雙方都不滿足於「零曝險、全等待」的被動姿態，認為應對既有避險部位做更主動的管理，而非放任既有觸發條件單獨決定進出。</li>
+<li>雙方都同意若新建部位，規模應從小量開始（1/3–1/2 試單），只是 aggressive 後來自行推翻此點（見下）。</li>
+</ul>
+<h2>Aggressive overreach</h2>
+<ul>
+<li>Where：主張「現在就進場」並放棄等待收盤+美元+殖利率三重確認，直接以標準配置全額建立空頭/避險部位。</li>
+<li>Why：三項空方變數雖已發生，但都是「已知已被市場消化」的資訊，並非新增 edge；在假期薄量期間放棄收盤確認等於承擔其自己也承認的跳空風險，邏輯自相矛盾——既想利用薄量波動的不對稱報酬，又忽視薄量帶來的假突破/洗盤風險。put spread 的具體權利金與比例（5–6:1）屬未驗證估計值，不應作為決策依據。</li>
+</ul>
+<h2>Conservative overreach</h2>
+<ul>
+<li>Where：要求在上行觸發成立前「明確禁止」任何分批補回動作，必須等 2 日收盤確認 + 美元 COT 配合。</li>
+<li>Why：這項禁令與原計畫既有的上行觸發條件（收盤站穩 $339 且突破 $351.89，並需 PCE/美元配合）內容幾乎重疊，屬於重複強調而非實質新增風控，略顯反射性謹慎而非基於新證據。Scenario C（跨資產去槓桿）機率已被自己評為「低但傷害大」，用於推翻既有框架的證據力不足。</li>
+</ul>
+<h2>Balanced adjustment proposal</h2>
+<ul>
+<li>Size：不新增部位；若未來新建，維持 1/3–1/2 試單，不採納 aggressive 全額即刻進場。</li>
+<li>Stop：採納 conservative 的兩段式停損——$328（軟性預警，先減碼一半）、$321.76（清剩餘避險部位），比原單一觸發點更能分散跳空缺口風險。</li>
+<li>Entry：維持原計畫雙重確認（收盤價+美元 COT+殖利率），拒絕 aggressive 的零確認即刻進場；若要搶先布局，限額不超過正常配置 1/4，且仍需收盤（非盤中）跌破 $332.18 作為早期預警。</li>
+<li>Hedge：可小額嘗試 put spread 捕捉 PCE 催化劑視窗，但需先取得實際選擇權報價驗證權利金與 R:R，規模鎖定在可承受的有限成本內；同時採納 conservative 建議，檢視是否以 DXY/短天期 TIPS 分散避險集中度。</li>
+<li>Time horizon：維持計畫原訂——戰術面數日至 2 週，結構面 1–2 個季度。</li>
+</ul>
+<h2>Net $ risk if stop hits</h2>
+<p>以現價 $333.99、假設避險部位佔 NAV 10%（未知實際權重，示意用途）：兩段式停損下，$328 先減碼一半鎖定約 $6/股損失（-1.8%，對應 NAV 約0.3%）；若續跌至 $313.96 清剩餘部位，追加約 $20/股損失於剩餘一半部位（對應 NAV 約0.3%）。合計與原單一停損（約0.6% NAV）總損失相近，但風險分散在時間上，降低單日跳空一次性吃滿損失的機率。</p>
+<h2>Net $ upside at T1 / T2</h2>
+<p>T1（$339，上行確認觸發點）：每股約 +$5.01（+1.5%），僅屬信心升級訊號而非目標；T2（$351.89，BB 上軌，分批補回正常避險權重起點）：每股約 +$17.90（+5.4%）。若採小額 put spread 捕捉 PCE 視窗，潛在報酬需待實際選擇權報價確認後才能量化，目前僅能視為有限成本的不對稱嘗試，不應以未驗證估計值（5–6:1）作為部位依據。</p>
+<p>NEUTRAL VIEW COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <script>
+    (function() {
+      var d = {};
+      if (!d.dates) return;
+      var traces = [
+        {x: d.dates, y: d.close, name: 'Close',  line: {color: '#1f2937', width: 2}},
+        {x: d.dates, y: d.ma20,  name: 'MA20',   line: {color: '#0ea5e9', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma50,  name: 'MA50',   line: {color: '#f59e0b', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma200, name: 'MA200',  line: {color: '#ef4444', width: 1, dash: 'dash'}}
+      ];
+      var layout = {
+        margin: {l: 50, r: 20, t: 10, b: 40},
+        legend: {orientation: 'h', y: -0.15},
+        xaxis: {showgrid: false},
+        yaxis: {title: '價格 ($)'}
+      };
+      Plotly.newPlot('chart-GLD', traces, layout, {displayModeBar: false, responsive: true});
+    })();
+  </script>
+
+</section>
+
+
+<section id="ticker-TLT" class="mb-10 bg-white rounded-lg shadow overflow-hidden">
+
+  <div class="flex items-start justify-between p-6 border-b border-slate-200 verdict-HOLD">
+    <div>
+      <h2 class="text-3xl font-bold">TLT</h2>
+      <p class="text-sm mt-1 opacity-80">iShares 20+ Year Treasury ETF</p>
+    </div>
+    <div class="text-right">
+      <div class="text-4xl font-bold">HOLD</div>
+      <div class="text-sm opacity-80 mt-1">REJECT</div>
+    </div>
+  </div>
+
+  <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">價格 + 技術指標 (2 年)</h3>
+      <div id="chart-TLT" style="height: 380px;"></div>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">最終決策 (Final decision)</h3>
+      <div class="agent-prose text-sm bg-slate-50 p-4 rounded border border-slate-200">
+        <p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Final decision — TLT as of 2026-12-20</h1>
+<h2>Verdict</h2>
+<p>REJECT</p>
+<h2>持倉狀態判定（步驟 0）</h2>
+<p>TLT <strong>不在</strong> <code>pipeline/tools/held_tickers.txt</code> 內，依規則走 A 框架（新倉）。但 trade_proposal、investment_plan 與三份風險意見全都以「既有避險部位（基礎水位/半倉）」為前提撰寫，與持倉清單矛盾，且沒有任何文件揭露股數或占 NAV 比例。本決策只回答「現在該不該新建 TLT 部位」，答案是不該。若帳上實際有 TLT，請先更新 held_tickers.txt 再以 B 框架重跑；在那之前，本文件不構成對任何既有部位的續抱背書。</p>
+<h2>Dealbreaker</h2>
+<ol>
+<li>研究結論為 NEUTRAL、conviction LOW，略偏空；交易員本身未提出 entry / stop / target，沒有可核准的交易。</li>
+<li>執行層資料不可用：報價為快取（最新 bar 12/18 收盤 $80.34），bid $82.92 / ask $82.97 與成交價相差約 3%；殖利率欄位 2.68% 與 4.8% 互相矛盾；12/9 FOMC 決議方向（升息或降息）未經官方聲明核實。</li>
+<li>技術結構偏空：價格低於 MA20 / MA50 / MA200，MA50 低於 MA200 約 3.1%，MACD 為負，BB %B 0.26。</li>
+<li>年底流動性偏低（12/24、12/31 提前收盤），不利新倉成交品質。</li>
+</ol>
+<h2>Final trade card</h2>
+<p>不適用（REJECT，無部位、無價位）。</p>
+<h2>Risk debate adjudication</h2>
+<ul>
+<li>Aggressive's strongest point: 技術結構本身一致且有清楚的結構價位（$79.62 / $79.11 / $76.43，上方 $81.17），存續期間約 16 年帶來的凸性是真實的不對稱。</li>
+<li>Conservative's strongest point: 12/17–18 TLT 連跌而 30Y 殖利率幾乎未動（約 5.254% → 5.24%），避險有效性未獲證實；且部位規模未揭露是治理缺口。</li>
+<li>Net: I weight neutral more here because 進場價與停損觸發價都建立在已確認異常的報價上，這是執行層問題而非基本面雜訊；在 conviction LOW 下開 Medium 戰術空單，是用部位規模覆蓋研究的保留態度。保守方的單日相關性門檻則雜訊過大，機率賦值亦無來源。</li>
+</ul>
+<h2>論點支柱（新建多方避險部位所需）</h2>
+<table>
+<thead>
+<tr>
+<th>支柱</th>
+<th>當初的預期</th>
+<th>現況</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>股市下跌時的避險有效性</td>
+<td>SPX 下跌日 TLT 上漲</td>
+<td>12/17–18 TLT 連跌至 $80.34，30Y 殖利率幾乎持平</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>通膨降溫帶動長端殖利率下行</td>
+<td>headline 與 core CPI 同步放緩</td>
+<td>11 月 headline 月減 0.1%，core 月增 0.2%；Waller 稱 2027 需再升 2–3 次</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>長債空頭擁擠提供軋空上行</td>
+<td>淨空明顯回補</td>
+<td>淨空約 14.02 萬口，僅減少 4,150 口</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>技術結構止穩</td>
+<td>收盤站上 MA20</td>
+<td>低於 MA20 $81.12、MA50 $80.74、MA200 $83.35</td>
+<td>已失效</td>
+</tr>
+</tbody>
+</table>
+<p>沒有任何一根支柱成立，不足以支撐新倉。</p>
+<h2>論點失效條件</h2>
+<p>以下為論點紀律，與價格 Stop 無關；任一發生即不再考慮多方避險部位，改評估 SPX put 等替代工具。<br />
+- 若 30Y 殖利率以 Treasury 官方數據收盤高於 5.30%，通膨降溫支柱失效 → 不進場<br />
+- 若連續 2 個收盤日 SPX 下跌且 TLT 同步下跌，避險有效性支柱失效 → 不進場，改用其他避險工具<br />
+- 若 12/23 CFTC TFF 顯示長債淨空較 14.02 萬口增加，軋空支柱失效 → 不進場<br />
+- 若 TLT 收盤跌破 $79.11，技術支柱確認失效 → 不進場</p>
+<h2>Monitoring trigger</h2>
+<p>If 以即時報價核實後 TLT 收盤站上 $81.17，且 12/23 CFTC 淨空明顯縮減或 12/30 會議紀要語氣不如點陣圖鷹派，re-evaluate 新倉（屆時須附股數與占 NAV 百分比）。重新評估的前置條件：FOMC 12/9 決議以 Fed 官方聲明核實、殖利率欄位矛盾排除。</p>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2026-12-23 — CFTC TFF 報告</li>
+<li>2026-12-24 — 美債市場提前收盤</li>
+<li>2026-12-25 — 聖誕節休市</li>
+<li>2026-12-30 — FOMC 12/9–10 會議紀要（日期須核實）</li>
+<li>2026-12-31 — 年底提前收盤</li>
+<li>2027-01-08 前後 — 12 月就業報告（須核實）</li>
+<li>2027-01 中 — 12 月 CPI（須核實）</li>
+</ul>
+<p>FINAL DECISION COMPLETE</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="px-6 pb-6">
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">投資計劃 (Research manager)</summary>
+      <div class="agent-prose p-4 text-sm"><h1>Investment plan — TLT as of 2026-12-20</h1>
+<h2>Directional stance</h2>
+<p>NEUTRAL — conviction LOW（略偏空：維持既有避險部位，暫不加碼）</p>
+<h2>Crux of debate</h2>
+<ol>
+<li>Crux 1：Fed 2027 升息路徑是否已被充分定價。12/9 升息 25bp 至 4.00–4.25%、點陣圖中位數約 2 次升息，但事件本身有來源矛盾（EY 頁面寫降息，疑為 2025 年混淆），尚未以 Fed 官方聲明核實。12/30 會議紀要與 1 月 CPI 將決定「已知的已知」是否還有鷹派增量。</li>
+<li>Crux 2：CFTC 長債淨空約 14.02 萬口（12/16）是軋空燃料，還是趨勢確認。雙方引用同一數據卻得出相反結論；該數據本身並無方向性，須看 12/23 報告的變化方向（淨空減少 4,150 口為初步跡象，但幅度很小）。</li>
+<li>Crux 3：TLT 在股市拋售時的避險有效性。多方稱 12/16–18 避險買盤「已實證」，但 market.md 顯示 TLT 在 12/17–18 連跌至 80.34，且 30Y 殖利率 12/15 約 5.254%、12/18 約 5.24%，幾乎沒有變化。避險功能的證據力比多方宣稱的弱。</li>
+</ol>
+<h2>Where the bull is right</h2>
+<ul>
+<li>費用率 0.15%、AUM 約 491 億 USD、日均量約 4,150 萬股，作為避險工具，成本與流動性條件確實優良。</li>
+<li>11 月 headline CPI 月減 0.1%（低於預期），12 月中旬油價走跌，通膨降溫若延續，長天期公債的凸性報酬可觀。</li>
+<li>空頭部位擁擠是真實的尾部上行風險；存續期間約 16 年，殖利率每下行 25bp，價格約漲 4%。</li>
+</ul>
+<h2>Where the bear is right</h2>
+<ul>
+<li>政策路徑仍偏鷹（Waller 表態 2027 年需再升 2–3 次），core CPI 月增 0.2% 具黏性，單月 headline 降溫不足以讓 Fed 轉向。</li>
+<li>技術結構偏空：價格低於 MA20/50/200，MA50 低於 MA200 約 3.1%，MACD 為負，BB %B 為 0.26；12/17 下跌日量能 53.0M 為近期高點。</li>
+<li>2022 式股債同跌情境下避險失效，是 TLT 作為避險部位的核心風險；而 Crux 3 的數據並不能排除此風險。</li>
+<li>多方樂觀情境（30Y 回落至 4.50%）沒有提出任何日期化的觸發依據，屬假設而非證據。</li>
+</ul>
+<h2>Net verdict (3-5 sentences)</h2>
+<p>空方的論據較多以日期化、可證偽的事實為基礎（FOMC 決議、點陣圖、技術破位），多方則較依賴情境假設與對擁擠部位的反向解讀。不過空方的尾部情境同樣只是存續期間的機械推算，並未提出新的供給面證據，且雙方都受數據品質問題拖累：報價時間戳不一致、bid/ask 與成交價相差 3%、殖利率欄位 2.68% 與 4.8% 互相矛盾、FOMC 來源互相衝突。整體而言，空方略佔上風，但差距仍在雜訊範圍內，因此判定為 NEUTRAL。作為避險工具，現階段不宜在下降趨勢中加碼，應等待 12/23 至 12/30 的數據驗證。</p>
+<h2>What would change the verdict</h2>
+<ul>
+<li>Upside trigger：收盤站回 MA20 81.12 及 81.17 之上，且 12/23 CFTC 顯示長債淨空明顯縮減，或 12/30 會議紀要語氣不如點陣圖鷹派 → 轉為 LONG（避險加碼），conviction LOW 至 MEDIUM。</li>
+<li>Downside trigger：收盤跌破 79.11，或 30Y 殖利率重回 5.30% 以上，或出現股債同跌（SPX 下跌且 TLT 同步下跌）→ 轉為 SHORT_OR_AVOID，並重新評估改用其他避險工具。</li>
+<li>Key data point to monitor：30Y 殖利率收盤值（以 Treasury 官方數據核對）、12/23 CFTC TFF 報告、12/30 FOMC 會議紀要，以及股市下跌日 TLT 與 SPX 的相關性。</li>
+</ul>
+<h2>Position-sizing guidance (qualitative, not advice)</h2>
+<p>低信心 NEUTRAL：既有避險部位維持在基礎水位或半倉，不新增部位。若觸發 Upside trigger，可分批回補至標準避險水位；若觸發 Downside trigger，則降至最低水位。部位以 ATR14（0.77 USD）衡量風險，不因低波動而放大部位。交易前須以即時報價核對，原因是快取報價存在異常。</p>
+<h2>Time horizon</h2>
+<p>數週：以 12/23 CFTC、12/30 會議紀要及 2027 年 1 月上旬就業與 CPI 數據作為重新評估節點；年底流動性偏低（12/24、12/31 提前收盤），期間避免追價。</p>
+<p>INVESTMENT PLAN COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">交易提案 (Trader)</summary>
+      <div class="agent-prose p-4 text-sm"><p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Trade proposal — TLT as of 2026-12-20</h1>
+<h2>Direction</h2>
+<p>HOLD（維持既有避險部位，不新增、不減碼）</p>
+<h2>Setup</h2>
+<p>不提供新的 entry / stop / target 價位。理由如下：<br />
+1. investment_plan.md 判定為 NEUTRAL，conviction LOW（略偏空但雜訊範圍內），研究結論本身即不建議在此刻建立新方向性部位。<br />
+2. market.md 明確標註價格資料為快取、落後報告日兩個交易日（最新 bar 為 2026-12-18 收盤 $80.34），且 fundamentals.md 指出 bid $82.92 / ask $82.97 與最新成交價相差約 3%，報價存在明顯異常，不足以作為進場依據。<br />
+3. news.md / sentiment.md 均指出 12/9 FOMC 決議版本未經官方聲明核實（EY 來源與 Truist/Newsquawk 來源矛盾），殖利率資料亦有欄位互相矛盾（30Y 2.68% vs 4.8% 殖利率欄位不一致）。在關鍵事實尚未核實前，不宜以此類數據反推可執行的量化停損/停利。</p>
+<p>若未來價格與事實核實後重新評估，可參考 market.md 已標註的結構性價位作為觀察錨點（非本次交易指令）：<br />
+- 上方關鍵位：$81.12（MA20）、$81.17（局部低點）<br />
+- 下方關鍵位：$79.62、$79.11（前次支撐）、$76.43（52 週低點）<br />
+- ATR14 = $0.77（約 0.95%，低波動）</p>
+<h2>Sizing</h2>
+<p>不變動既有避險部位規模。既有部位維持在基礎水位或半倉，不新增、不加碼。conviction LOW，且波動度偏低（20 日年化波動 13.2%，ATR14 $0.77），不構成放大部位的理由；同時技術結構偏空（價格低於 MA20/50/200，MACD 負值，BB %B 0.26）亦不構成加碼避險部位的理由。</p>
+<h2>Time horizon</h2>
+<p>數週（1–4 週）。以 12/23 CFTC TFF 報告與 12/30 FOMC 會議紀要作為下一個重新評估節點，年底流動性偏低（12/24、12/31 提前收盤，12/25、1/1 休市），此期間避免追價或調整部位。</p>
+<h2>Trigger（僅供下次重新評估參考，非本次操作指令）</h2>
+<ul>
+<li>轉為 LONG（加碼避險）之條件：收盤站回 $81.12（MA20）及 $81.17 之上，且 12/23 CFTC 報告顯示長債淨空明顯縮減（非僅小幅減少），或 12/30 會議紀要語氣不如點陣圖鷹派。</li>
+<li>轉為 SHORT_OR_AVOID（降低避險部位、考慮改用其他避險工具）之條件：收盤跌破 $79.11，或 30Y 殖利率收盤重回 5.30% 以上（須以 Treasury 官方數據核對，非快取資料），或出現股債同跌（SPX 下跌且 TLT 同步下跌，而非如多方宣稱的避險買盤）。</li>
+<li>在上述任一條件觸發並以即時報價（非快取）核實前，維持 HOLD。</li>
+</ul>
+<h2>Invalidation</h2>
+<p>使本次 HOLD 判斷失效的情況：<br />
+- 若 2022 式股債同跌情境重演（SPX 與 TLT 同步下跌），代表 TLT 作為避險工具的核心假設失效，應重新評估整體避險策略，而非僅調整 TLT 部位大小。<br />
+- 若殖利率資料經核實後與目前判讀方向相反（例如 30Y 實際已大幅走低而非持平），應上調轉 LONG 的機率。<br />
+- 若 FOMC 決議版本經官方核實為降息而非升息（目前 EY 來源存疑），需整體重做方向判斷。</p>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2026-12-23 — CFTC Traders in Financial Futures（TFF）報告公布，觀察長債（30-year）淨空口數變化方向與幅度。</li>
+<li>2026-12-24 — 美債市場提前收盤（SIFMA 慣例），流動性降低。</li>
+<li>2026-12-25 — 聖誕節，美國債市與股市休市。</li>
+<li>2026-12-30 — FOMC 12/9–10 會議紀要公布（推估日期，須核實），關注是否釋出比點陣圖更鷹派或更溫和的語氣。</li>
+<li>2026-12-31 — 年底提前收盤，年底再平衡與資金流動需留意。</li>
+<li>2027-01-08 前後（窗口外，須核實）— 12 月就業報告。</li>
+<li>2027-01 中（窗口外，須核實）— 12 月 CPI 數據。</li>
+</ul>
+<p>TRADE PROPOSAL COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 1 — 四 Analyst 報告</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">基本面 (Fundamentals)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Fundamentals — TLT (iShares 20+ Year Treasury Bond ETF) as of 2026-12-20</h1>
+<h2>Executive summary</h2>
+<p>TLT 是追蹤「剩餘年期 20 年以上美國公債」指數的被動式 ETF，不具公司財報，因此以基金規模、費用率、價格與 NAV 關係、報酬與風險指標取代營收與獲利分析。資料顯示基金規模約 490.6 億 USD（49.06B USD）、費用率 0.15%、最新價 80.34 USD（2026-12-18 收盤），距 52 週高點 90.86 約低 11.6%，1 年報酬約 -8.0%，3 年與 5 年平均年化報酬皆為負值，顯示長天期公債近年承受明顯利率下行風險。估值面不適用 P/E 或 EV/EBITDA，改以 NAV 折溢價（約 -0.26%）判讀，目前價格與 NAV 幾乎一致；持股集中度、存續期間（duration）與資金流向等關鍵欄位在本次工具輸出中缺漏，需在下游研究中標示為資料缺口。</p>
+<h2>Revenue &amp; profitability（基金適用：規模與報酬取代營收獲利）</h2>
+<ul>
+<li>基金類型：ETF，類別 Long Government，發行商 iShares，成立於 2002 年（fundInceptionDate 對應 2002-07）。</li>
+<li>追蹤指數：剩餘年期 &gt; 20 年、面額 ≥ 3 億 USD 之美國公債，排除聯準會持有部分；至少 80% 資產投入指數成分、至少 90% 投入美國公債。</li>
+<li>規模（totalAssets / netAssets）：49.06B USD（yfinance 原始值 49,064,390,656 USD）。</li>
+<li>報酬（yfinance 欄位）：</li>
+<li>年初至今 ytdReturn：-2.89%</li>
+<li>近 3 個月 trailingThreeMonthReturns：-0.52%</li>
+<li>52 週 fiftyTwoWeekChangePercent：-8.04%</li>
+<li>3 年平均年化 threeYearAverageReturn：-2.67%</li>
+<li>5 年平均年化 fiveYearAverageReturn：-8.48%</li>
+<li>價格區間：52 週 76.43 – 90.86 USD；歷史最高 allTimeHigh 179.7 USD（與目前價格相比，屬長期大幅回落）。</li>
+<li>收益率：trailingAnnualDividendRate 2.152 USD，trailingAnnualDividendYield 2.68%（以 2.152 / 80.34 核算一致）。yfinance 另有 yield 欄位 4.8%，與前者不一致，本報告以 2.68% 為準，4.8% 疑為其他定義（如 SEC 30 天殖利率或前瞻值），未經確認。</li>
+<li>持股集中度、存續期間（duration）、信用品質分布：工具未回傳，無法引用數字。依產品定義（20 年以上美債）一般存續期間約在 15 至 17 年區間，屬經驗性描述，非本次資料直接結論。</li>
+</ul>
+<h2>Cashflow &amp; balance sheet（基金適用：NAV 與流動性）</h2>
+<ul>
+<li>財報類 API（financials / cashflow / balance_sheet）對 ETF 回傳空值，本節不適用。</li>
+<li>價格與 NAV：現價 80.34 USD，navPrice 80.55 USD，折價約 -0.26%（80.34 / 80.55 - 1）。折溢價幅度小，代表市價跟隨 NAV 正常。</li>
+<li>流動性：近 3 個月平均成交量 averageDailyVolume3Month 約 4,152 萬股，10 日均量約 3,721 萬股；當日成交量 31.39M 股，低於均量。</li>
+<li>報價異常：bid 82.92 / ask 82.97 與最新價 80.34 差距約 3%，明顯偏離，疑為快取或非同步報價，交易前應以即時報價核對。</li>
+<li>週期內價格位置：現價低於 50 日均線 80.74 與 200 日均線 83.35，兩者皆在價格之上，中期趨勢偏弱。</li>
+<li>每股淨值帳面值 bookValue 148.865 USD 與 priceToBook 0.54 對基金無實質意義（基金資產為債券，帳面值與 NAV 定義不同），不採用。</li>
+<li>槓桿與負債：ETF 本身不以財報方式呈現負債；基金是否使用衍生性商品或借券屬產品細節，工具未提供。</li>
+</ul>
+<h2>Capital allocation &amp; insider signal（基金適用：分配與資金流向）</h2>
+<ul>
+<li>分配政策：trailing 12 月配息 2.152 USD。dividendDate 欄位為 2017 年舊紀錄（1496793600），屬歷史資料，不代表最新配息日。</li>
+<li>資金流（creation/redemption、fund flows）：工具未提供，無法判讀淨申購或淨贖回。</li>
+<li>內部人交易（insider）：ETF 不適用，工具回傳空陣列。</li>
+<li>機構持有（major_holders、inst_holders）：工具回傳空陣列，無法評估持有人集中度。</li>
+<li>股本欄位：sharesOutstanding 回傳 109.7M 股，但 netAssets 49.06B USD 除以 NAV 80.55 約得 6.09 億股，兩者不一致（109.7M × 80.55 ≈ 88.4 億 USD，遠低於 490.6 億）。本報告不採用 sharesOutstanding，規模以 netAssets 為準。</li>
+</ul>
+<h2>Valuation（基金適用：費用率與報酬相對估值）</h2>
+<ul>
+<li>P/E：trailing EPS -12.586 USD、forward EPS -0.02 USD，forwardPE -4017，屬基金分配與淨值變動混計的無意義數值，判定 n/a。</li>
+<li>EV/EBITDA、P/FCF、P/S：不適用於基金，判定 n/a。</li>
+<li>費用率 netExpenseRatio：0.15%。依 iShares 長天期公債 ETF 同類產品常見水準屬偏低，但本次未取得同類基金 median 資料，以下「同類中位數」為估計值，僅供參考。</li>
+<li>Beta（beta3Year）：2.28，為 3 年 Beta。數值偏高，代表相對市場的報酬波動與方向敏感度大，但此 Beta 的參考指數定義未在工具中揭露，須謹慎解讀。</li>
+<li>估值結論：以費用率與 NAV 折溢價看，交易成本與定價結構正常；但以價格位置與長期報酬看，長天期美債在近年利率環境中仍處於弱勢區間。</li>
+</ul>
+<h2>Key catalysts</h2>
+<ul>
+<li>下次財報：不適用。earnings_dates 工具呼叫失敗（yfinance 連線遭代理 403 拒絕），無法取得資料，判定為資料缺口。</li>
+<li>基金面催化劑：</li>
+<li>美國公債殖利率走勢，特別是 20 年以上端點（TLT 為存續期間長的債券，價格對殖利率變動高度敏感）。</li>
+<li>聯準會政策路徑與長債期限溢酬變化。</li>
+<li>財政赤字與公債發行量（供給面）相關消息。</li>
+<li>配息與指數再平衡（月配息節奏與指數成分更新）。</li>
+<li>工具未提供近期指引（guidance），本節無法引用公司級資訊。</li>
+</ul>
+<h2>Metrics table</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Latest</th>
+<th>YoY</th>
+<th>Sector median (estimate)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基金規模 netAssets（B USD）</td>
+<td>49.06</td>
+<td>n/a（無歷史序列）</td>
+<td>n/a</td>
+<td>規模大、流動性足，屬大型 ETF</td>
+</tr>
+<tr>
+<td>費用率 netExpenseRatio</td>
+<td>0.15%</td>
+<td>n/a</td>
+<td>約 0.15%–0.20%（估計）</td>
+<td>偏低，成本合理</td>
+</tr>
+<tr>
+<td>價格 / NAV（USD）</td>
+<td>80.34 / 80.55</td>
+<td>n/a</td>
+<td>折溢價 ±0.5% 內（估計）</td>
+<td>折價 -0.26%，正常</td>
+</tr>
+<tr>
+<td>52 週區間（USD）</td>
+<td>76.43 – 90.86</td>
+<td>52 週變動 -8.04%</td>
+<td>n/a</td>
+<td>接近 52 週低檔附近，弱勢</td>
+</tr>
+<tr>
+<td>年初至今 YTD 報酬</td>
+<td>-2.89%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>負報酬</td>
+</tr>
+<tr>
+<td>3 年平均年化報酬</td>
+<td>-2.67%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>長期偏弱</td>
+</tr>
+<tr>
+<td>5 年平均年化報酬</td>
+<td>-8.48%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>長期明顯承壓</td>
+</tr>
+<tr>
+<td>趨勢位置（vs 50d / 200d MA）</td>
+<td>80.34 vs 80.74 / 83.35</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>價格低於兩線，偏弱</td>
+</tr>
+<tr>
+<td>配息收益率（trailing）</td>
+<td>2.68%（2.152 USD）</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>與 yield 欄位 4.8% 不一致，待核對</td>
+</tr>
+<tr>
+<td>3 年 Beta</td>
+<td>2.28</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>波動敏感度高</td>
+</tr>
+<tr>
+<td>平均日成交量（3 個月）</td>
+<td>約 4,152 萬股</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>流動性充足</td>
+</tr>
+<tr>
+<td>存續期間 duration</td>
+<td>n/a（工具未提供）</td>
+<td>n/a</td>
+<td>長天期公債約 15–17 年（經驗估計）</td>
+<td>資料缺口</td>
+</tr>
+<tr>
+<td>持股集中度 / 資金流</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>資料缺口</td>
+</tr>
+<tr>
+<td>P/E、EV/EBITDA、P/FCF</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>不適用於基金</td>
+</tr>
+</tbody>
+</table>
+<h2>Red flags</h2>
+<ul>
+<li>存續期間（duration）與持股結構工具未提供，利率風險無法量化，需由下游引用外部數據補充。</li>
+<li>報價異常：bid 82.92 / ask 82.97 與 last 80.34 相差約 3%，交易前須以即時報價確認。</li>
+<li>股本資料不一致：sharesOutstanding 109.7M 與 netAssets / NAV 推算的約 6.09 億股不符，規模以 netAssets 為準。</li>
+<li>殖利率資料不一致：yield 4.8% 與 trailingAnnualDividendYield 2.68% 差距大，未查明來源。</li>
+<li>長期報酬持續為負：3 年平均 -2.67%、5 年平均 -8.48%，價格距 ATH 179.7 USD 仍遠，長天期債券的結構性下行壓力需納入考量。</li>
+<li>價格低於 50 日與 200 日均線，中期趨勢偏弱。</li>
+<li>Beta 2.28 偏高，對權益或總體風險情境的敏感度高。</li>
+<li>資料時點：最新價為 2026-12-18 收盤（regularMarketTime 對應週五 16:00 ET），2026-12-20 為週日，市場休市；快取時間 2026-12-20 12:02 UTC，無超出 DATE 的資料。</li>
+<li>工具缺口：earnings_dates、fund flows、holders、insider 等端點因代理網路限制（Yahoo 相關主機 HTTP 403）未能取得，本報告相關段落皆標示為資料缺口。</li>
+</ul>
+<p>FUNDAMENTALS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">技術面 (Market / Technical)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Technical — TLT as of 2026-12-20</h1>
+<blockquote>
+<p>資料來源註記: Yahoo 直連於本環境遭 proxy 403 阻擋, 價格來自 ta 工具快取 (cnyes feed, cached_at 2026-12-20T11:57 UTC)。最新可用 bar 為 2026-12-18 收盤, 落後報告日兩個交易日, 非盤中即時價。</p>
+</blockquote>
+<h2>Snapshot</h2>
+<p>Price $80.34 (2026-12-18 收盤), MA20 $81.12, MA50 $80.74, MA200 $83.35, RSI14=44.78, MACD hist=-0.04</p>
+<h2>Trend</h2>
+<p>價格位於 MA20 (-0.96%)、MA50 (-0.50%) 與 MA200 (-3.60%) 下方, 短中長期均線都在價格上方, 結構偏空。MA50 ($80.74) 已位於 MA200 ($83.35) 之下, 約差 -3.1%, 均線排列為死亡交叉狀態 (非接近交叉)。</p>
+<p>近一年從 52 週高點 $90.86 下跌 11.6%, 距 52 週低點 $76.43 為 +5.1%。近兩個月在 $79–$82.5 之間震盪, 12-10 至 12-16 曾回到 $81.5–$82.3 區間, 12-17 與 12-18 連續走低至 $80.34。趨勢屬弱勢盤整偏下, 強度中性偏弱。</p>
+<h2>Momentum</h2>
+<p>MACD 線 (0.133) 位於 signal 線 (0.169) 之下, histogram -0.036, 動能為負向。RSI14 = 44.8, 位於中性偏弱區 (30–50 之間), 未達超賣。</p>
+<p>多時間框架報酬: 1 個月 +0.15%, 3 個月 -1.78%, 6 個月 -6.68%, 12 個月 -8.50%。近一個月幾乎持平, 中長期報酬為負, 反映長期下行趨勢尚未逆轉。</p>
+<h2>Key levels</h2>
+<ul>
+<li>Resistance: $81.12 (MA20 / BB 中軌), $81.17 (2026-08-18 局部低點, 現位於價格上方), $82.42 (2026-11-06 局部高點), $82.81 (2026-11-25 局部高點), $83.60 (2026-08-28 局部高點, 亦接近 MA200 $83.35)</li>
+<li>Support:    $79.62 (2026-12-03 局部低點), $79.11 (2026-11-13 局部低點), $76.43 (2026-10-07 局部低點, 亦為 52 週低點)</li>
+<li>Stop-loss suggestion (logical, not advice): below $79.11 (last support break 位置於 $79.11 之下, 若跌破 $79.62 後再失守則須重新評估)</li>
+</ul>
+<h2>Volatility profile</h2>
+<p>ATR14 = $0.77 (約 0.95% 價格), 意味日內典型波動約 $0.77。20 日年化波動 13.2%, 換算日標準差約 $0.67。波動屬低檔, 部位大小可依 ATR 設定, 不宜因低波動而放大槓桿。</p>
+<h2>Setup</h2>
+<p>中性偏空 (neutral-to-bearish)。型態為區間震盪後向下破測: 價格跌破 MA20 與 MA50, 並在 $79.6–$81.2 區間內整理。若 $79.62 守不住, 下一個結構支撐為 $79.11, 再往下為 $76.43。上方需站回 $81.17 / MA20 $81.12 才能轉為中性。</p>
+<p>量能: 最新量 31.4M 較 10 日均量 37.2M 低約 16%, 12-17 下跌日量能 53.0M 為近期高點, 12-18 縮量續跌 (量價配合)。</p>
+<h2>Indicators table</h2>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Value</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price (2026-12-18 收盤)</td>
+<td>$80.34</td>
+<td>快取資料, 非盤中即時</td>
+</tr>
+<tr>
+<td>MA20</td>
+<td>$81.12</td>
+<td>價格低於 MA20 (-0.96%)</td>
+</tr>
+<tr>
+<td>MA50</td>
+<td>$80.74</td>
+<td>價格低於 MA50 (-0.50%)</td>
+</tr>
+<tr>
+<td>MA200</td>
+<td>$83.35</td>
+<td>價格低於 MA200 (-3.60%), 長線偏弱</td>
+</tr>
+<tr>
+<td>MA50 vs MA200</td>
+<td>-3.1%</td>
+<td>死亡交叉排列</td>
+</tr>
+<tr>
+<td>RSI14</td>
+<td>44.78</td>
+<td>中性偏弱, 非超賣</td>
+</tr>
+<tr>
+<td>MACD (線 / 訊號)</td>
+<td>0.133 / 0.169</td>
+<td>MACD 位於訊號線下方</td>
+</tr>
+<tr>
+<td>MACD hist</td>
+<td>-0.036</td>
+<td>負向動能</td>
+</tr>
+<tr>
+<td>BB %B</td>
+<td>0.26</td>
+<td>位於中軌與下軌之間, 偏弱</td>
+</tr>
+<tr>
+<td>BB 上軌 / 中軌 / 下軌</td>
+<td>$82.76 / $81.12 / $79.48</td>
+<td>價格靠近下半部</td>
+</tr>
+<tr>
+<td>ATR14</td>
+<td>$0.77 (0.95%)</td>
+<td>低波動</td>
+</tr>
+<tr>
+<td>20d 年化波動</td>
+<td>13.2%</td>
+<td>低波動</td>
+</tr>
+<tr>
+<td>1M 報酬</td>
+<td>+0.15%</td>
+<td>持平</td>
+</tr>
+<tr>
+<td>3M 報酬</td>
+<td>-1.78%</td>
+<td>小幅下跌</td>
+</tr>
+<tr>
+<td>6M 報酬</td>
+<td>-6.68%</td>
+<td>中期偏弱</td>
+</tr>
+<tr>
+<td>12M 報酬</td>
+<td>-8.50%</td>
+<td>長期偏弱</td>
+</tr>
+<tr>
+<td>距 52 週高點</td>
+<td>-11.6% ($90.86)</td>
+<td>遠低於年高</td>
+</tr>
+<tr>
+<td>距 52 週低點</td>
+<td>+5.1% ($76.43)</td>
+<td>接近區間下緣</td>
+</tr>
+<tr>
+<td>成交量 vs 10 日均量</td>
+<td>31.4M vs 37.2M (-16%)</td>
+<td>縮量下跌</td>
+</tr>
+</tbody>
+</table>
+<p>MARKET REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">新聞 (News)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>News — TLT as of 2026-12-20</h1>
+<blockquote>
+<p>資料限制：<code>pipeline/tools/yf TLT news</code> 因代理回傳 403 失敗，無法取得 yfinance 個股新聞清單。TLT 為 ETF，無公司層級事件，本報告以宏觀驅動（Fed、殖利率、通膨）為主，改以 WebSearch 補充。<code>info</code> 指令可正常回傳。<br />
+價格時間戳：<code>info</code> 內 regularMarketTime 對應約 2026-12-15 收盤前後，並非 12-19 收盤，價格可能落後於 DATE，使用時請留意。</p>
+</blockquote>
+<h2>Top company-specific headlines (last 14d)</h2>
+<p>TLT 為指數型 ETF，無公司層級新聞。下列為最相關的基本面資訊（ETF 特性）：<br />
+- 2026-12-20 — 基金資料：AUM 約 49.1B USD；52 週區間 76.43–90.86 USD；最新報價 80.34 USD（距 52 週低點約 +5.1%，距高點約 -11.6%）；YTD 約 -2.9%；費用率 0.15%（iShares 20+ Year Treasury Bond ETF 資料來源：yfinance info）。Impact: bearish（價格位於年內偏低區間）。1 行理由: 價格貼近 30Y 殖利率高檔，反映長天期利率上行。</p>
+<h2>Sector macro</h2>
+<ul>
+<li>2026-12-09 — FOMC 會議決議升息 25bp，聯邦基金目標區間升至 4.00–4.25%，決議為全體一致（Newsquawk, centralbanking.com 摘要）。Impact on 長天期公債: bearish。升息本身已部分預期，但 SEP 點陣圖偏鷹，2027 年中位數顯示約 2 次升息（Greenleaf 摘要），另一來源 Newsquawk 標題為 "median 50bps of hikes"，與 2 次一致。Waller（投票委員）表示 SEP 顯示 2027 年還需再升息 2–3 次，比中位數更鷹。</li>
+<li>2026-12-09 — 市場對 Fed 路徑的解讀分歧。investingLive 標題 "Fed hikes, yields fall and stocks recover late"，顯示 10Y 下跌幅度約為 2Y 的兩倍；Newsquawk 則報導殖利率在決議與點陣圖後轉高，收盤為 bull-flattening。Truist 摘要指殖利率曲線在會後趨平至約 0.15%（最窄自 2024 年 12 月）。Impact on 長天期公債: mixed。方向未定，需以 CME/Treasury 收盤價核對。</li>
+<li>2026-12-10 — 11 月 CPI 公布：headline CPI 月減 0.1%（低於預期 +0.1%），年增 3.7%；core CPI 月增 0.2%，符合預期（babypips 摘要, Benzinga）。Impact on 長天期公債: bullish（headline 降溫），但核心通膨黏性使影響有限。Morningstar 認為 headline 降溫不太可能改變 Fed 態度。</li>
+<li>2026-12-10 — 殖利率對 CPI 反應小幅：10Y 由 4.943% 微升至約 4.956%（Benzinga）。Finimize 引述市場定價 1 月升息機率約 78.1%（單一來源，需存疑）。Impact: bearish。</li>
+<li>2026-12-15 — 11 月 PPI 公布前，殖利率持平（journalarta）；10Y 自 4.899% 回落。Impact: neutral。</li>
+<li>2026-12-16 至 12-18 — 美股大幅拋售推動避險買盤，10Y 約 4.84%、30Y 約 5.24%（journalarta 12-16, 12-18；advisorperspectives 12-15 數據 10Y 4.867%、30Y 5.254%）。Impact: bullish（短期避險），但屬風險情緒驅動，不改變利率基本面。</li>
+<li>2026-12-中旬 — 原油下跌與 AI 相關股價波動推動美債短期反彈，美元連續走強為 2024 年以來最長（Stocktwits "The Weekly Spread"）。Impact: mixed（油價下跌降低通膨預期，利多長債；美元強勢與避險並存）。</li>
+</ul>
+<h2>Peer signals</h2>
+<ul>
+<li>IEF / TLH（中長天期公債 ETF）— 未取得個別新聞或價格資料，無法評估；以 10Y/30Y 殖利率作為代理。</li>
+<li>ZROZ / EDV（長天期零息債）— 未搜尋，無資料。</li>
+<li>同類以殖利率曲線代理：2Y 約 4.72%（12-15），10Y 約 4.84–4.87%，30Y 約 5.24–5.25%，長短端利差約 0.15% 左右（Truist 摘要，日期未確認）。</li>
+</ul>
+<h2>Forward calendar (next 14d)</h2>
+<ul>
+<li>2026-12-20（週日）至 12-21 — 週末，無重大數據。</li>
+<li>2026-12-24 — 美債市場預定提前收盤（SIFMA 慣例，需核實），流動性降低。</li>
+<li>2026-12-25 — 聖誕節，美國債市與股市休市。</li>
+<li>2026-12-30（推估）— FOMC 12/9–10 會議紀要（一般於會後約 3 週公布），可能釋出鷹派細節與 2027 升息路徑討論。Expected impact: 偏鷹，為主要時間點。</li>
+<li>2026-12-31 — 年底，SIFMA 慣例提前收盤，年底再平衡與資金流動。</li>
+<li>2027-01-01 — 元旦休市。</li>
+<li>窗口外（參考）：2027-01-08 前後為 12 月就業報告；2027-01 中為 12 月 CPI；2027 年 1 月 FOMC。以上日期未核實，僅供安排參考。</li>
+</ul>
+<h2>Net read</h2>
+<p>Headline 偏向偏空（bearish），強度中等。Fed 於 12 月升息 25bp，點陣圖與 Waller 的表態指向 2027 年仍有 2–3 次升息，長天期公債的主要壓力來自偏鷹政策路徑與殖利率高檔。11 月 CPI headline 降溫（月減 0.1%、年增 3.7%）提供一定支撐，但 core 仍為 0.2% 月增，市場未因此大幅改變對 Fed 的預期。12 月中旬股市拋售帶來避險買盤，使 10Y 回落至約 4.84%、30Y 約 5.24%，屬短期利多但非基本面改變。資料限制：yfinance 新聞工具失敗、部分 WebSearch 結果混雜 2025 年舊聞（已排除）、Fed 會後殖利率反應與點陣圖數字來源不一致，本報告數字須以 Fed SEP 表格與 Treasury 收盤價核對。本報告不含交易建議。</p>
+<p>NEWS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">情緒 (Sentiment)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Sentiment — TLT as of 2026-12-20</h1>
+<blockquote>
+<p>資料缺口總覽：Yahoo Finance（analyst / insider / holders）、Reddit、StockTwits 均因網路權限被擋，無法取得即時數據。以下以 WebSearch 結果與 CFTC 部位資料為主，信心度偏低。TLT 為 ETF，analyst rating 原則上不適用，insider / holders 依指示略過。</p>
+</blockquote>
+<h2>Analyst consensus</h2>
+<ul>
+<li>無法取得。<code>yf TLT rec_summary</code> 與 <code>yf TLT recommendations</code> 皆回傳空陣列（Yahoo 連線遭 403 拒絕）。</li>
+<li>ETF 不具個股式分析師評級，此欄位不適用，僅作資料缺口紀錄。</li>
+<li>替代參考：WebSearch 找到的文章多為獨立評論（Seeking Alpha、247wallst 等），並非券商評級，不列為 consensus。</li>
+</ul>
+<h2>Retail social</h2>
+<ul>
+<li>Reddit（r/wallstreetbets、r/stocks）：WebFetch 遭拒，無法取樣，無法判斷討論量或多空傾向。</li>
+<li>StockTwits：<code>api.stocktwits.com</code> DNS 無法解析（session 網路未開放），無法取得。</li>
+<li>X / 新聞輿情（WebSearch 替代）：近期 TLT 相關報導偏空，主軸為 Fed 升息預期與高長端殖利率。例如 247wallst 2026-09-27 文章「TLT Is Down More Than Half From Its Peak. Is It a Bargain or a Trap?」，標題即呈現多空分歧。Invezz 2026-09-15 報導 TLT 跌破 80.93 支撐，RSI 約 37，當時技術面偏弱。</li>
+<li>Themes（由搜尋標題與摘要歸納，非社群原文）：</li>
+<li>殖利率高位與 Fed 升息：主要空方邏輯。</li>
+<li>「是否為抄底機會或價值陷阱」：多空分歧焦點。</li>
+<li>2023 年 10 月低點為關鍵支撐：部分分析師視為多方防線，尚未被跌破。</li>
+<li>長債拍賣與 Fedspeak 為短期波動催化劑（Forex.com 報導標題）。</li>
+<li>Buzz volume：無法量化。</li>
+</ul>
+<h2>Insider activity</h2>
+<p>不適用（ETF，依指示略過）。</p>
+<h2>Positioning 補充（rates / bonds 專項）</h2>
+<ul>
+<li>CFTC 長債期貨（30-year）：MeltValue 整理之 12/16 報告顯示 leveraged funds 淨空約 140,211 口，較前期減少 4,150 口。下次公布日為 12/23。</li>
+<li>中期券（2-, 5-, 10-year）：多份報導描述投機客維持大幅淨空；一篇 Hedgeweek 報導指 leveraged funds 連續三週縮減 5 年期淨空，但文中年份不明，可信度待確認。</li>
+<li>Asset managers 在 5 年期淨多頭降至六週低點（同上來源，年份不明）。</li>
+<li>年初至今：Convextrade 資料顯示 ZB 投機淨部位年初約 -6,832 口，年底約 -179,056 口，5 月低點約 -199,251 口。此為期貨合約數據，與 TLT ETF 股價無直接換算關係。</li>
+<li>解讀：長端與中端普遍為淨空，代表市場偏向「利率續升」押注。若利率轉向，空單回補可能推升債價，屬於擁擠交易風險，但這是結構性觀察，不構成方向判斷。</li>
+</ul>
+<h2>Macro event 資料衝突（重要）</h2>
+<ul>
+<li>12/9 FOMC 結果來源互相矛盾：</li>
+<li>Truist（12/9 評論）與 Newsquawk、investingLive 報導：25bp 升息，12-0 全票，dot plot 偏鷹；殖利率先跌後於決議前後反彈，會後 10 年期殖利率領跌，曲線趨平至約 0.15%，為 2024 年 12 月以來最窄。</li>
+<li>EY 頁面稱聯準會降息 25bp 至 3.50%–3.75%，該區間與 2025 年 12 月降息吻合，疑為年份混淆。</li>
+<li>其餘多數搜尋結果為 2025 年 12 月會議，應排除。</li>
+<li>目前傾向採信「12/9 升息」版本，但未經 Fed 官方聲明驗證，須註記為待確認。</li>
+<li>價格面：WebSearch 未取得 12/20 當日報價。可得最近價位為 11/27 收盤約 81.27 美元，12/9 約 80.86 美元（Trefis），皆非 12/20 數據，應以行情資料源確認。</li>
+</ul>
+<h2>Net sentiment score</h2>
+<ul>
+<li>Composite：<strong>中性偏空（信心度：低）</strong></li>
+<li>偏空依據：媒體敘事以 Fed 升息與高殖利率為主，CFTC 長端與中端皆為淨空，反映市場以利率上行為主要押注。</li>
+<li>中性或反向依據：2023 年低點支撐尚存，空單擁擠可能造成反彈風險，FOMC 後殖利率回落訊號（若屬實）。</li>
+<li>信心度低的原因：缺少 analyst、Reddit、StockTwits 三大來源，唯一量化資料為期貨部位且日期與年份存在不確定性。</li>
+<li>Divergence flag：<strong>無法判定</strong>。散戶端無資料，無法與分析師端比較。ETF 不適用分析師評級，故無法構成分析師 vs 散戶的背離判斷。</li>
+<li>待補項目（需權限開放後補抓）：</li>
+<li><code>yf TLT rec_summary</code>（若 Yahoo 網域開放）</li>
+<li>Reddit r/wallstreetbets、r/stocks 搜尋 <code>TLT</code></li>
+<li><code>api.stocktwits.com</code> 串流</li>
+<li>CFTC Traders in Financial Futures 官方報告（12/8 與 12/15 週）原始數據，確認 long bond 與 5 年期淨部位方向</li>
+<li>Fed 官方 12/9 FOMC statement，確認利率決議</li>
+</ul>
+<p>SENTIMENT REPORT COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 2 — Bull vs Bear 辯論</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-green-700 mb-2">🐂 多方 (Bull)</h4>
+          <div class="agent-prose text-sm bg-green-50 p-3 rounded border border-green-200"><h1>Bull case round 1 — TLT</h1>
+<h2>Thesis（一句話）</h2>
+<p>在 Fed 鷹派已被市場定價、期貨空頭部位極度擁擠、且價格已逼近 52 週區間低檔的當下，TLT 作為對沖美股下行與通膨降溫驚喜的工具，風險報酬已明顯偏向有利方向，此刻加碼對沖成本低、潛在凸性報酬高。</p>
+<h2>驅動因素（Growth drivers → 對沖情境驅動因素）</h2>
+<ul>
+<li><strong>CPI 降溫訊號</strong>：11 月 headline CPI 月減 0.1%（低於預期 +0.1%），年增 3.7%；若此降溫趨勢延續，將削弱 Fed 續升理由，對長天期公債構成多頭催化（news.md 2026-12-10）。</li>
+<li><strong>避險買盤已實證</strong>：12/16–12/18 美股拋售期間，10Y 殖利率由高檔回落至約 4.84%、30Y 回落至約 5.24%（news.md），顯示 TLT 的避險功能在真實市場壓力下已發揮作用，並非理論假設。</li>
+<li><strong>擁擠空頭＝軋空燃料</strong>：CFTC 資料顯示 30 年期期貨 leveraged funds 淨空達約 14.02 萬口（12/16 報告），且 ZB 投機淨空部位從年初約 -6,832 口擴大至年底約 -17.9 萬口（sentiment.md）。如此規模的結構性空頭部位，一旦出現降息轉向或避險需求激增，回補力道可放大債價反彈幅度。</li>
+<li><strong>價格已貼近區間低檔</strong>：現價 80.34 距 52 週低點 76.43 僅 +5.1%，距高點 90.86 卻有 -11.6% 空間（fundamentals.md），對沖部位的「進場成本」相對其保護上限已屬低檔區間。</li>
+</ul>
+<h2>護城河（對沖情境：結構性優勢）</h2>
+<p>TLT 的護城河並非公司競爭優勢，而是「流動性 + 低成本 + 高凸性」三者並存：規模 490.6 億美元、日均量約 4,152 萬股確保進出成本低；費用率僅 0.15%，長期持有對沖成本極低；長天期（約 15–17 年存續期間估計）賦予價格對殖利率下行的高度凸性反應，是股票部位組合中少數能在系統性風險事件提供非線性保護的工具。</p>
+<h2>上行情境（Upside scenario，以殖利率敏感度取代 P/E）</h2>
+<ul>
+<li><strong>基本情境</strong>：若 CPI 降溫延續，10Y 殖利率小幅回落約 25bp，以存續期間 ~17 年估算，價格漲幅約 +4.25%，加計 trailing 配息殖利率 2.68%，總報酬約 <strong>+7%</strong>。</li>
+<li><strong>樂觀情境</strong>：若 FOMC 會議紀要（12/30）或後續數據釋出偏鴿訊號，30Y 殖利率自目前約 5.24% 回落至區間上緣 4.50% 附近（降幅約 74bp），價格漲幅約 +12.6%，對應目標價約 <strong>90.5 美元</strong>，恰好貼近 52 週高點 90.86（fundamentals.md），總報酬含息約 <strong>+15%</strong>。</li>
+<li>兩種情境皆建立在「殖利率回落」這一單一變數上，凸性使上行空間明顯大於下行（擁擠空頭回補時尤甚）。</li>
+</ul>
+<h2>催化劑（Catalysts，附日期）</h2>
+<ul>
+<li><strong>2026-12-30</strong> — FOMC 12/9–10 會議紀要公布，市場將檢視鷹派細節是否已被充分反映，若語氣不如預期鷹派，可觸發空單回補。</li>
+<li><strong>2026-12-23</strong> — 下一期 CFTC Traders in Financial Futures 報告公布，驗證長債空頭部位是否持續擴大或開始縮減。</li>
+<li><strong>2027 年 1 月上旬</strong> — 12 月非農就業與 CPI 數據，為降溫趨勢是否延續的關鍵驗證點。</li>
+<li><strong>2027 年 1 月 FOMC</strong> — 下次利率決議，市場將重新定價 2027 年升息路徑。</li>
+</ul>
+<h2>戰術面（Technical tailwind）</h2>
+<p>雖然短中期均線呈死亡交叉（market.md），但 RSI14 = 44.78 未達超賣、MACD 柱狀僅 -0.036 接近零軸，動能轉弱幅度有限；且 12/18 為「縮量續跌」（量 31.4M &lt; 10 日均量 37.2M），顯示賣壓並未加速惡化。現價 80.34 緊鄰支撐 79.62／79.11，對沖部位可在此區間分批布局，若守穩 79.62 並站回 81.12（MA20），趨勢可轉為中性，形成風報比有利的進場帶。</p>
+<h2>針對空方觀點之反駁</h2>
+<p>（本輪尚無上一輪空方報告可直接引用，以下針對 Phase-1 報告中隱含之典型空方論點預先反駁）</p>
+<ul>
+<li>
+<p><strong>空方可能論點：「Fed 點陣圖偏鷹，2027 年仍有 2–3 次升息，長債續跌」</strong><br />
+  反駁：鷹派路徑已是會後公開訊息，屬「已知的已知」，而擁擠空頭部位（14 萬口淨空）顯示市場已高度押注此情境，若後續數據（如 CPI 降溫）稍有不如鷹派預期，軋空效應將放大反彈，使風報比對多方有利。</p>
+</li>
+<li>
+<p><strong>空方可能論點：「均線死亡交叉、12 個月報酬 -8.5%，趨勢明確向下」</strong><br />
+  反駁：死亡交叉為落後指標，且 RSI 未超賣、MACD 柱狀接近零軸，顯示空頭動能已明顯鈍化；12/16–18 的避險買盤已證明一旦股市波動加劇，TLT 能快速反彈，長期弱勢不代表短中期對沖價值喪失。</p>
+</li>
+<li>
+<p><strong>空方可能論點：「Beta 2.28 意味波動風險過高，不適合持有」</strong><br />
+  反駁：對沖部位本就需要高敏感度才能有效抵銷股票曝險下跌，高 Beta 正是其作為對沖工具的核心價值，而非缺陷；且 ATR14 僅 0.95%、20 日年化波動 13.2%，屬偏低波動區間，實際日內風險可控。</p>
+</li>
+</ul>
+<h2>信心度</h2>
+<p>6/10。多頭論點建立在殖利率凸性與擁擠空頭回補的結構性機會上，且避險買盤已有近期實證（12/16–18），但鷹派 Fed 路徑與持續的負向中期動能是真實阻力，且報告本身存在報價不一致與資料缺口（duration、fund flows 未取得），需待 12/23 CFTC 與 12/30 FOMC 紀要驗證方向。</p>
+<p>BULL ROUND 1 COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">🐻 空方 (Bear)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Bear case round 1 — TLT</h1>
+<h2>Thesis（一句話)</h2>
+<p>在 Fed 鷹派路徑未結束、長端供給壓力未解、且近期「避險反彈」僅是股災情緒驅動而非基本面轉向的情況下，TLT 作為總經避險工具目前定價過於樂觀，持有或加碼長天期美債存在結構性下行與避險失效雙重風險。</p>
+<h2>需求面風險（利率 / 政策路徑)</h2>
+<ul>
+<li>2026-12-09 FOMC 升息 25bp 至 4.00–4.25%，為全票一致決議；SEP 點陣圖偏鷹，2027 年中位數仍預期約 2 次升息，投票委員 Waller 表態更鷹（2–3 次）。這代表緊縮循環尚未結束，長端殖利率上行壓力的根源（政策利率路徑)仍在。</li>
+<li>11 月 CPI headline 雖月減 0.1%，但 core CPI 仍月增 0.2%，顯示核心通膨黏性未解，Fed 不太可能因單月 headline 降溫而轉鴿，market.md／news.md 皆指出此點「不太可能改變 Fed 態度」。</li>
+<li>CFTC 部位（sentiment.md)顯示長端期貨 leveraged funds 淨空約 14 萬口（12/16)，中端 2/5/10 年期同樣維持大幅淨空，ZB 淨空部位從年初約 -6,832 口擴大至年底約 -17.9 萬口。市場結構性押注利率續升，而非 TLT 多頭論者假設的「殖利率已見頂」。</li>
+<li>財政赤字與公債發行量為供給面催化劑：長天期公債供給持續增加，是結構性賣壓來源，fundamentals.md 明確列為關鍵催化劑之一，目前未見緩解跡象。</li>
+</ul>
+<h2>現金流／存續期間風險（利率敏感度取代毛利)</h2>
+<ul>
+<li>Beta（3 年)高達 2.28，顯示 TLT 對總經情境的敏感度極大，任何鷹派意外都會放大虧損。</li>
+<li>duration 資料缺口（fundamentals.md 明確標示未提供)，但依產品定義約 15–17 年，意味殖利率每上升 50bp，價格理論跌幅約 7.5%–8.5%，風險遠高於多數債券型避險工具的直覺預期。</li>
+<li>長期報酬結構性為負：3 年平均年化 -2.67%、5 年平均年化 -8.48%，YTD -2.89%，12 個月 -8.50%（market.md)，現價 80.34 距歷史高點 179.7 仍遙遠，顯示「避險」角色近年實際上持續侵蝕資本。</li>
+<li>殖利率欄位本身不一致（trailingAnnualDividendYield 2.68% vs yield 欄位 4.8%)，分配收益無法可靠估算，削弱「用配息彌補價格虧損」的論點。</li>
+</ul>
+<h2>估值風險</h2>
+<ul>
+<li>Bear：以存續期間近似法估算，若 30 年期殖利率自目前約 5.24%（news.md)再上行 50bp 至約 5.74%（符合 Waller 鷹派路徑與供給壓力情境)，依約 16 年有效存續期間推算，TLT 理論跌幅約 -8%，對應價格約 73.9 美元，較現價 80.34 再跌約 -8%，已跌破 52 週低點 76.43。</li>
+<li>Worst：若殖利率上行 100bp（鷹派超預期 + 供給衝擊同時發生)，理論跌幅約 -16%，價格下探約 67.5 美元，遠低於 52 週區間，回到 2023 年低點附近的估值區間（sentiment.md 提及 2023 年低點為「多方防線」，一旦跌破即轉為結構性崩跌訊號)。</li>
+<li>兩種情境皆屬合理尾部風險，而非極端假設，因 Fed 鷹派路徑與期貨淨空部位已為此方向提供佐證。</li>
+</ul>
+<h2>競爭／監管／結構性威脅</h2>
+<ul>
+<li>空單擁擠風險雙面刃：目前中長端期貨淨空部位龐大，若利率真的轉向，空單回補可能推升債價，但這是「結構性觀察」而非確定催化劑；在鷹派路徑未證偽前，擁擠空單更可能延續而非回補。</li>
+<li>避險相關性風險：12/16–12/18 股市拋售期間 TLT 雖有避險買盤（10Y 回落至 4.84%、30Y 至 5.24%)，但news.md明確指出此屬「短期風險情緒驅動，不改變利率基本面」。這正是本輪辯論的核心問題——若股債同跌的 2022 式情境重演（通膨驅動的熊市)，TLT 的避險功能可能再次失效，而非提供保護。</li>
+<li>配息與指數再平衡等被動結構催化劑中性，無法抵銷利率路徑風險。</li>
+</ul>
+<h2>技術面戰術風險</h2>
+<p>價格 80.34 已跌破 MA20（81.12)、MA50（80.74)、MA200（83.35)，且 MA50 已死亡交叉於 MA200 下方約 -3.1%。MACD histogram 為負（-0.036)，RSI14 為 44.78，雖未超賣但動能偏弱，仍有下行空間。關鍵破位支撐為 $79.62，其次 $79.11，最終防線為 52 週低點 $76.43；若連續跌破，技術面將確認趨勢延續向下，而非止跌訊號。BB %B 僅 0.26，價格貼近下軌，顯示仍處弱勢區間而非超賣反彈結構。</p>
+<h2>Rebuttal to bull round 0</h2>
+<p>目前 debate 目錄中尚無 round_0_bull.md，無既有多方論點可直接反駁。本輪僅就上述基本面、部位與技術資料建立空方／避險失效論述，供下一輪多方回應時交叉檢視。</p>
+<h2>Confidence</h2>
+<p>6/10。鷹派 Fed 路徑、CFTC 淨空部位與技術面死亡交叉三者方向一致，構成扎實的空方／避險失效論據；但關鍵的 duration 數據缺口、殖利率欄位不一致、報價異常（bid/ask 與 last 差 3%)，以及 FOMC 決議本身的資料來源矛盾（部分來源誤植為降息)，使本論述的精確度受限，建議下游以官方 Fed 聲明與 Treasury 收盤殖利率校正後再決策。</p>
+<p>BEAR ROUND 1 COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 4 — 風險辯論 (Risk debate)</summary>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">⚡ 進攻 (Aggressive)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Aggressive risk view — TLT</h1>
+<h2>Where trader是過度謹慎</h2>
+<ul>
+<li>trader 以「資料品質存疑」(bid/ask 偏差 3%、殖利率欄位矛盾、FOMC 來源未核實) 為理由，選擇完全不動作、不給任何可執行價位。但這些雜訊集中在<strong>基本面/新聞層</strong>，technical 層的資料本身是乾淨且一致的：MA20/50/200 死亡交叉排列、MACD 負值、BB %B 0.26、量價配合 (12/17 放量下跌、12/18 縮量續跌)——這是一個清楚的偏空延續結構，不該被基本面的資料瑕疵拖累到連技術性交易都不做。</li>
+<li>market.md 自己列出的結構性價位已經構成一組完整、可執行的 setup：跌破 $79.62→$79.11→$76.43 的瀑布結構，上方 $81.12/$81.17 是乾淨的反轉確認線。trader 把這組資料降級為「僅供觀察、非本次操作指令」，等於把現成的 R:R 丟掉。</li>
+<li>CFTC 空頭擠壓 (14.02 萬口淨空) 是真實的尾部風險，trader 僅把它列為觸發條件之一，卻不設計任何方式去「便宜地」參與這個凸性上行情境 (duration ~16 年，殖利率每降 25bp 價格約 +4%)。完全不作為=放棄了這個不對稱報酬的免費選擇權。</li>
+</ul>
+<h2>Recommended adjustments</h2>
+<ul>
+<li>Size: 既有避險部位（Small/半倉）→ 維持避險部位不變，但額外開一個<strong>獨立的戰術部位</strong>（非避險屬性），規模 Medium（約占避險部位的 30–50%），理由：技術結構本身的 R:R 夠好，不須等基本面全部核實才動作。</li>
+<li>Stop: 不要用 $79.11（太貼近現價 $80.34，僅 0.95% 緩衝，容易被 ATR14 $0.77 的單日波動洗出），改為用收盤確認跌破 $79.62 進場做空、停損設在 $81.17 之上（約 +1.9% 緩衝），給足夠空間讓結構發揮。</li>
+<li>Entry: 現在就以技術訊號分批進場（偏空方向），不須等 12/23 CFTC 與 12/30 FOMC 紀要雙重核實——等到那時候，$79.11 甚至 $76.43 可能已經走完。</li>
+<li>Consider: 用 TLT put spread 或小額 call（賭 CFTC 軋空/鴿派紀要）取代現貨部位的一部分，把最大損失鎖定在權利金，繞開「報價異常不敢進場」的顧慮。</li>
+</ul>
+<h2>Asymmetry argument</h2>
+<p>以戰術空單為例：進場 $79.62（確認跌破），停損 $81.17，停損距離 $1.55/股；下檔目標 $76.43（結構支撐），下檔距離 $3.19/股。若部位 1,000 股：<br />
+Worst case max loss: $1,550（停損觸發）。<br />
+Realistic upside: $3,190（跌破即標)，若延續 2022 式股債同跌情境甚至更多。<br />
+Ratio: B/A ≈ 2.06，且若用選擇權表達則最大損失可壓到權利金（例如 $300–500），R:R 可拉到 6–10 倍。</p>
+<h2>我會堅持的調整</h2>
+<p>不反對 trader 對避險部位本身維持不變的判斷（既有避險倉位確實不該在 conviction LOW 時加碼，這點是對的），但「完全不交易」是用因噎廢食的方式處理資料瑕疵——基本面雜訊不該癱瘓技術面已經乾淨確認的方向性機會。我主張在既有避險部位之外，開一個規模可控、停損明確($81.17 上方)、以收盤價確認觸發的戰術空單，或改用選擇權把最大損失鎖死在權利金，讓 12/23 CFTC 與 12/30 FOMC 這兩個催化劑的不對稱報酬被真正捕捉，而不是全部留在場邊等「完美資料」出現。</p>
+<p>AGGRESSIVE VIEW COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-blue-700 mb-2">🛡️ 保守 (Conservative)</h4>
+          <div class="agent-prose text-sm bg-blue-50 p-3 rounded border border-blue-200"><h1>Conservative risk view — TLT</h1>
+<h2>Where trader是否過於激進</h2>
+<ul>
+<li>本次提案已是 HOLD、不新增部位，方向上並不激進。但「既有避險部位維持在基礎水位或半倉」本身仍是風險暴露，保守立場要質疑的是：既有部位是否該維持，而非是否該加碼。</li>
+<li>報價品質極差：bid $82.92/ask $82.97 與最新成交 $80.34 相差約 3%，殖利率欄位 2.68% vs 4.8% 互相矛盾，FOMC 版本（升息 vs 降息）未經官方核實。在資料品質如此低、且方向性結論僅為 NEUTRAL/LOW conviction 之下，任何「維持部位不動」的決策都隱含著對現有曝險的默許，這點在文件中未被量化挑戰。</li>
+<li>MA50（$80.74）已跌破 MA200（$83.35）形成死亡交叉（-3.1%），MACD 負值、BB %B 0.26，技術面明確偏弱，但提案僅以「低波動（ATR14 $0.77、年化波動 13.2%）不構成放大部位理由」帶過，卻未反向論證「低波動也不構成維持現有曝險水位的理由」——低波動環境常是破底前的假平靜。</li>
+</ul>
+<h2>Tail scenarios</h2>
+<ul>
+<li>Scenario A（機率約 25%）：12/30 FOMC 會議紀要證實 Waller 鷹派（2027 再升 2–3 次）→ 30Y 殖利率站上 5.30%+→ TLT 跌破 $79.11 支撐，續探 $76.43（52 週低點，距現價 -4.9%）。以現價 $80.34 計，$ 損失幅度約 4.9%–7.1%（視是否再破底）。</li>
+<li>Scenario B（機率約 15%，2022 式股債同跌）：SPX 下跌且 TLT 未能發揮避險功能、同步走低。此情境直接推翻「TLT 作為避險工具」的核心假設，文件中雖列為 invalidation 條件,但未給出此情境下的具體止損行動與損失上限，屬於治理缺口而非單純價格風險。</li>
+<li>Scenario C（機率約 20%）：年底低流動性期間（12/24、12/31 提前收盤）疊加財政部增發長債供給消息，造成閃崩式滑價，使任何「即時報價核實後再行動」的計畫實際上難以執行（報價異常已證明資料源不可靠）。</li>
+</ul>
+<h2>Recommended adjustments</h2>
+<ul>
+<li>Size：既有避險部位維持半倉已屬保守，建議進一步評估若觸發 2022 式股債同跌，是否應降至「最低水位」而非等到 SHORT_OR_AVOID 條件（跌破 $79.11 或殖利率 5.30%+）才行動——因為股債同跌一旦發生，TLT 已無避險功能，等待價格確認可能已錯失時機。</li>
+<li>Stop：技術面建議的 $79.11 邏輯停損，以現價 $80.34 計僅距 1.5%，對應 ATR14（$0.77）約 1.6 倍，不算過寬；但若部位規模未知，無法驗證 $ 風險是否超過 NAV 的合理比例，此為本次提案未揭露的缺口，建議下次提案必須附上既有部位的股數與 $ 曝險。</li>
+<li>Entry：不適用（本次為 HOLD，無新進場）。</li>
+<li>Consider：若持續以 TLT 作為股票組合避險，鑑於其避險有效性本身存疑（12/16–18 數據顯示 TLT 同步走低、殖利率幾乎未變），應考慮以 SPX put 或 VIX 相關工具部分替代，分散「長債避險失效」的單一情境風險。</li>
+</ul>
+<h2>Position-level $ risk</h2>
+<p>本提案未提供既有部位股數，無法計算絕對 $ 損失。以示意方式呈現：假設持有 10,000 股於現價 $80.34（曝險 $803,400），若觸發 $79.11 停損，損失 = ($80.34−$79.11) × 10,000 = $12,300（約 1.5% 曝險本金）；若延伸至 $76.43（52 週低點），損失擴大至 $39,100（約 4.9%）。此比例本身可接受，但前提是部位規模須經 NAV 百分比驗證，且停損執行仰賴即時報價——目前快取報價異常已證明此執行假設不穩固。</p>
+<h2>What I'd push for</h2>
+<p>在 12/23 CFTC TFF 與 12/30 FOMC 紀要公布前，維持 HOLD 可接受,但要求明確寫入既有避險部位的股數與占 NAV 百分比，並將「股債同跌」情境的行動門檻獨立於價格停損之外——一旦任一交易日出現 SPX 與 TLT 同步下跌且相關性轉正,應立即啟動部位降檔審查,不必等到跌破 $79.11 的技術確認,因為避險失效的風險本質上快於價格破位速度。</p>
+<p>CONSERVATIVE VIEW COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">⚖️ 中立 (Neutral)</h4>
+          <div class="agent-prose text-sm bg-slate-100 p-3 rounded border border-slate-300"><h1>Neutral risk view — TLT</h1>
+<h2>Points of agreement (both sides)</h2>
+<ul>
+<li>現有避險部位（基礎水位/半倉）在 conviction LOW、NEUTRAL 判斷下不應加碼，雙方均未反對此點。</li>
+<li>12/23 CFTC TFF 與 12/30 FOMC 紀要是關鍵核實節點，觸發前不宜追價。</li>
+<li>資料品質問題（bid/ask 偏差 3%、殖利率欄位矛盾、FOMC 來源未核實）是真實風險，不是藉口。</li>
+</ul>
+<h2>Aggressive overreach</h2>
+<ul>
+<li>Where：主張在既有避險部位外，另開 Medium 規模戰術空單，理由是「技術層乾淨，不該被基本面雜訊拖累」。</li>
+<li>Why：技術面乾淨與可執行性是兩回事。market.md 本身註明報價為快取、落後兩個交易日，且 bid/ask 與成交價已確認偏差 3%——這代表進場價與停損觸發價本身就不可靠，不是基本面雜訊，而是<strong>執行層</strong>的雜訊，與技術方向判斷無關但直接影響新倉能否以設定價位成交。conviction LOW 之下開新方向性倉位，等於把研究結論的保留態度用交易規模覆蓋掉，證據不足支撐。</li>
+</ul>
+<h2>Conservative overreach</h2>
+<ul>
+<li>Where：主張「任一交易日出現 SPX 與 TLT 同步下跌即應立即啟動降檔審查，不必等價格確認」。</li>
+<li>Why：單日相關性轉正雜訊很大（尤其低流動性年底期間），以此為觸發門檻容易造成反覆進出、增加交易成本，且與 investment_plan 既定的「跌破 $79.11 或股債同跌」雙重確認邏輯衝突。Tail scenario 機率（25%/15%/20%）亦無明確依據來源，屬主觀賦值，不應直接寫入可執行門檻。</li>
+</ul>
+<h2>Balanced adjustment proposal</h2>
+<ul>
+<li>Size：既有避險部位維持半倉不變；不新增 aggressive 主張的獨立戰術部位，待 12/23、12/30 資料核實後再議。</li>
+<li>Stop：若未來轉為方向性空單，採 aggressive 的確認邏輯（收盤跌破 $79.62 進場、停損 $81.17 上方），優於過緊的 $79.11，但僅作為「觸發後」的執行規則，非現在的指令。</li>
+<li>Entry：不適用，維持 HOLD。</li>
+<li>Hedge：連續 2 個收盤日出現 SPX/TLT 正相關（而非單日）即啟動降檔審查，介於雙方之間，避免雜訊觸發同時不致反應過慢。</li>
+<li>Time horizon：數週，以 12/23、12/30 為重新評估節點，要求下次提案揭露既有部位股數與占 NAV 百分比。</li>
+</ul>
+<h2>Net $ risk if stop hits</h2>
+<p>以示意 10,000 股、現價 $80.34（曝險 $803,400）估算：跌破 $79.11 停損，損失 ≈ $12,300（約占該曝險 1.5%；占 NAV 百分比待揭露部位規模後確認）。</p>
+<h2>Net $ upside at T1 / T2</h2>
+<p>僅適用於觸發後的戰術空單情境（非現在倉位）：以 1,000 股示意，進場 $79.62、目標 T1 $79.11 → 獲利 $510；T2 $76.43 → 獲利 $3,190。</p>
+<p>NEUTRAL VIEW COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <script>
+    (function() {
+      var d = {};
+      if (!d.dates) return;
+      var traces = [
+        {x: d.dates, y: d.close, name: 'Close',  line: {color: '#1f2937', width: 2}},
+        {x: d.dates, y: d.ma20,  name: 'MA20',   line: {color: '#0ea5e9', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma50,  name: 'MA50',   line: {color: '#f59e0b', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma200, name: 'MA200',  line: {color: '#ef4444', width: 1, dash: 'dash'}}
+      ];
+      var layout = {
+        margin: {l: 50, r: 20, t: 10, b: 40},
+        legend: {orientation: 'h', y: -0.15},
+        xaxis: {showgrid: false},
+        yaxis: {title: '價格 ($)'}
+      };
+      Plotly.newPlot('chart-TLT', traces, layout, {displayModeBar: false, responsive: true});
+    })();
+  </script>
+
+</section>
+
+
+<section id="ticker-UUP" class="mb-10 bg-white rounded-lg shadow overflow-hidden">
+
+  <div class="flex items-start justify-between p-6 border-b border-slate-200 verdict-HOLD">
+    <div>
+      <h2 class="text-3xl font-bold">UUP</h2>
+      <p class="text-sm mt-1 opacity-80">Invesco DB US Dollar Bullish ETF</p>
+    </div>
+    <div class="text-right">
+      <div class="text-4xl font-bold">HOLD</div>
+      <div class="text-sm opacity-80 mt-1">MODIFY</div>
+    </div>
+  </div>
+
+  <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">價格 + 技術指標 (2 年)</h3>
+      <div id="chart-UUP" style="height: 380px;"></div>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">最終決策 (Final decision)</h3>
+      <div class="agent-prose text-sm bg-slate-50 p-4 rounded border border-slate-200">
+        <p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Final decision — UUP as of 2026-12-20</h1>
+<h2>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></h2>
+<h2>Verdict</h2>
+<p>MODIFY</p>
+<p>框架判定：UUP 不在 <code>held_tickers.txt</code>，依規則走 A 框架（新倉）。提案與研究計畫所稱「既有避險部位」在持倉清單中查無紀錄，本決策不承認該部位。第一行為 HOLD，因為現價 $30.49 沒有可執行的進場點；本交易只以拉回限價單形式存在。</p>
+<h2>Final trade card</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direction</td>
+<td>LONG</td>
+</tr>
+<tr>
+<td>Entry zone</td>
+<td>$29.48 – $30.01（僅限價，現價不進場）</td>
+</tr>
+<tr>
+<td>Stop</td>
+<td>$28.84（收盤價）</td>
+</tr>
+<tr>
+<td>Target 1</td>
+<td>$31.60</td>
+</tr>
+<tr>
+<td>Target 2</td>
+<td>$31.70</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Small (0.5% NAV)</td>
+</tr>
+<tr>
+<td>Horizon</td>
+<td>掛單有效至 2027-01 下旬 FOMC；成交後持有 1–3 個月</td>
+</tr>
+<tr>
+<td>Conviction</td>
+<td>L</td>
+</tr>
+<tr>
+<td>R:R to T1</td>
+<td>2.0（以區間中位 $29.75 計；區間上緣 $30.01 約 1.4；現價 0.67，不可執行）</td>
+</tr>
+</tbody>
+</table>
+<p>修改項目：<br />
+- 刪除「突破 $30.53 小量試單」條款：該路徑 R:R 約 0.67，低於門檻。<br />
+- 不採用 call spread：權利金為估計值、未經報價驗證，且本卡只容許單一交易。<br />
+- 不採用 MA50 $29.48 軟性減碼：該價位即進場區下緣，與進場邏輯衝突。<br />
+- FOMC 前未成交即撤單，不延展。</p>
+<h2>Risk debate adjudication</h2>
+<ul>
+<li>Aggressive's strongest point：均線多頭排列完整，拉回可能不出現，等待有機會成本。</li>
+<li>Conservative's strongest point：現價 R:R 0.67；做多美元為擁擠交易（BofA 調查約 25%），CFTC 部位資料缺失；日本財務省 12-11 已發出干預警告。</li>
+<li>Net: I weight conservative more here because 信心為 LOW、目標價方法論偏弱，且進場位置的 R:R 是已算出的事實，踏空只是假設性成本。Neutral 的 0.75% 與衛星選擇權沒有額外證據支持，不採納。</li>
+</ul>
+<h2>論點支柱</h2>
+<table>
+<thead>
+<tr>
+<th>支柱</th>
+<th>當初的預期</th>
+<th>現況</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fed 利差敘事</td>
+<td>市場計價 2027 再升息 2 次</td>
+<td>研究引 Fed 12-09 升息至 4.00–4.25%；ING 僅看 1 次</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>EUR 弱勢（DXY 權重約 57.6%）</td>
+<td>ECB 週期終點、EUR/USD 續弱</td>
+<td>連跌 9 週</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>趨勢結構</td>
+<td>價格站穩 MA20/MA50/MA200</td>
+<td>多頭排列；但 12-17 跌日量 3.55M、12-18 漲日量 1.74M</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>進場 R:R ≥ 2</td>
+<td>拉回至 $29.48–$30.01</td>
+<td>現價 $30.49，R:R 0.67</td>
+<td>觀察中（未達成）</td>
+</tr>
+</tbody>
+</table>
+<h2>論點失效條件</h2>
+<ul>
+<li>若 2027-01 FOMC 後聯邦基金期貨計價的 2027 升息次數降至 1 次或以下，利差支柱失效 → 未成交撤單；已成交出場。</li>
+<li>若日本財務省實際進場干預（非口頭警告） → 撤單；已成交減碼一半。</li>
+<li>若 EUR/USD 連續三週週線收漲，EUR 弱勢支柱失效 → 撤單；已成交出場。</li>
+<li>若拉回至進場區時單日成交量超過 3.55M 且收盤低於 $29.48 → 視為派發而非健康回測，不進場。</li>
+</ul>
+<h2>Monitoring trigger</h2>
+<p>If 收盤跌破 MA20 $30.01 且量能高於 10 日均量 2.70M，re-evaluate before stop is hit：先確認是回測還是派發，再決定是否讓限價單成交。</p>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2027-01-13 — 美國 CPI（日期未經官方日曆確認）</li>
+<li>2027-01-22 — BOJ 政策會議（單一來源）</li>
+<li>2027-01-27 — FOMC（單一來源，未經 Fed 官方確認）；本卡掛單到期日</li>
+</ul>
+<p>FINAL DECISION COMPLETE</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="px-6 pb-6">
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">投資計劃 (Research manager)</summary>
+      <div class="agent-prose p-4 text-sm"><h1>Investment plan — UUP as of 2026-12-20</h1>
+<h2>Directional stance</h2>
+<p>LONG — conviction LOW（定位為「維持避險部位、不追高」，非新增方向性押注）</p>
+<h2>Crux of debate</h2>
+<ol>
+<li>Crux 1：Fed 2027 利率路徑。市場計價 2027 再升息約 2 次，點陣圖中位數 4.6%（news.md，引 Fed 12-09 新聞稿）；ING 認為實際只升 1 次。2027-01-27 FOMC（日期未經官方確認）與 1 月 CPI 將決定利差敘事是否成立。</li>
+<li>Crux 2：擁擠程度是否已達反轉水準。BofA 調查約 25% 經理人將「做多美元」列為最擁擠交易，但 CFTC 2026-12 最新部位雙方皆無資料，無法驗證是否處於極端。</li>
+<li>Crux 3：$30.53（52 週高點）突破或失敗。12-17 下跌日量 3.55M、12-18 上漲日量 1.74M，若無放量突破，「跌有量、漲無量」的派發疑慮成立。</li>
+</ol>
+<h2>Where the bull is right</h2>
+<ul>
+<li>宏觀事實有日期、有來源：Fed 12-09 升息至 4.00–4.25%（12-0）、ECB 被多方解讀為本輪終點、EUR/USD 連跌 9 週，利差方向仍有利美元。</li>
+<li>趨勢結構完整：價格位於 MA20/MA50/MA200 之上，均線多頭排列，未跌破任何支撐；空方自己也承認「趨勢結構仍完整」。</li>
+<li>JPY 權重約 13.6%，日本干預的衝擊有上限；EUR（約 57.6%）才是主導因子，而 EUR 目前偏弱。</li>
+<li>20 日年化波動率 6.85%，持有避險部位的成本與溢價（+0.46% vs NAV）均不高。</li>
+</ul>
+<h2>Where the bear is right</h2>
+<ul>
+<li>進場位置風險報酬不佳：多方最樂觀目標 $31.6–$31.7（約 +3.7%），結構性停損 $28.84（約 -5.4%），R:R 低於 1。</li>
+<li>動能邊際收斂：MACD histogram 自 +0.030 降至 +0.022，RSI 在 66–76 反覆觸頂，價格貼近布林上軌（%B 0.93）卻一週未突破。</li>
+<li>擁擠交易加上日本財務省 12-11 明確干預警告，屬真實且有日期的尾部風險。</li>
+<li>0.75% 費用率與避險屬性弱化（Brookings、S&amp;P Global 背景研究）是結構性逆風，但屬背景而非本週催化劑。</li>
+</ul>
+<h2>證據品質註記</h2>
+<ul>
+<li>多方有事實錯誤：寫成「MA20 $30.01 &lt; MA50 $29.48」，順序顛倒；以 10 日均量放大推論「避險需求積極進場」屬過度解讀（放量含 12-17 下跌日）；以布林通道寬度做測量目標缺乏依據。</li>
+<li>空方情境數字不一致：「Worst」跌至 $28.84（-5.4%）反而比「Base-bear」MA200（-6.9%）跌幅小。</li>
+<li>sentiment.md 稱未取得 Fed 決議，news.md 則引 Fed 新聞稿確認，以 news.md 為準。</li>
+</ul>
+<h2>Net verdict (3-5 sentences)</h2>
+<p>方向上多方佔優：利差、央行分歧與價格結構都是可驗證的現況，空方論點多為條件式風險（若點陣圖不如預期、若干預落地）。但在位置上空方佔優：價格緊貼 52 週高點、RSI 超買邊緣、量價背離初現，新進場的 R:R 不利。對 UUP 作為避險工具而言，結論是維持既有部位、不在 $30.5 附近追加，回測 MA20/MA50 再考慮補足。CFTC、資金流、分析師評等全面缺漏，故信心維持 LOW。</p>
+<h2>What would change the verdict</h2>
+<ul>
+<li>Upside trigger：收盤有效站上 $30.53 且量能高於 10 日均量（約 2.70M），或 1 月 CPI 偏熱強化 Fed 2 次升息定價 → 可升為 MEDIUM。</li>
+<li>Downside trigger：收盤跌破 MA20 $30.01 轉為 NEUTRAL；跌破 MA50 $29.48 或 $28.84 結構支撐，或日本實際進場干預，則轉為 SHORT_OR_AVOID。</li>
+<li>Key data point to monitor：1 月 FOMC 聲明與聯邦基金期貨對 2027 升息次數的定價（2 次 vs 1 次），以及 CFTC 美元指數投機淨部位。</li>
+</ul>
+<h2>Position-sizing guidance (qualitative, not advice)</h2>
+<p>Low conviction long → 半倉或維持既有避險比例，不加碼；若回測 $30.01–$29.48 區間且趨勢未破，可補至基準避險比例。以 $28.84 結構停損（約 11 ATR）反推部位，避免用 ATR 倍數的緊停損被雜訊洗出。</p>
+<h2>Time horizon</h2>
+<p>數週（至 2027-01 下旬 FOMC 前後）；部位以 1 月 CPI 與 FOMC 結果重新評估，非季度級別持有。</p>
+<p>INVESTMENT PLAN COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">交易提案 (Trader)</summary>
+      <div class="agent-prose p-4 text-sm"><p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Trade proposal — UUP as of 2026-12-20</h1>
+<h2>Direction</h2>
+<p>LONG（低信心、等待拉回，現價不追價）— 對既有避險部位維持，暫不於 $30.49 附近新增</p>
+<h2>Setup</h2>
+<p>Entry: $29.48 – $30.01（回測 MA50–MA20 區間；現價 $30.49 貼近 52 週高點 $30.53，不建議在此追價）<br />
+Stop:  $28.84（rationale：2026-10-20/11-04 支撐帶，同時跌破 MA50 $29.48 與布林下軌 $29.45，視為上升趨勢結構失效）<br />
+Target 1: $31.60（rationale：多方情境樂觀目標，對應 DXY 延續 21 個月高點動能；方法論偏弱，僅供參考）<br />
+Target 2: $31.70（rationale：同上情境上緣，信心低，不作為主要依據）</p>
+<p>R:R（以回測區間中位數 $29.75 計）：約 2.0 to T1、約 2.1 to T2<br />
+R:R（以現價 $30.49 計）：約 0.67 to T1 — 低於門檻，故現價不視為可執行進場點</p>
+<h2>Sizing</h2>
+<p>Small (0.5%) 新增部位上限；既有避險部位維持既定比例、不加碼。<br />
+Rationale：conviction LOW（研究計畫明確標註）、ATR14 $0.148（約 0.48% 日均波動）、20 日年化波動率 6.85%（低波動環境）。以 $28.84 結構停損反推（約 11 倍 ATR），避免用 ATR 倍數的緊停損被雜訊洗出；信心偏低故不提高至 Medium/Large。</p>
+<h2>Time horizon</h2>
+<p>1-3 個月（以 2027 年 1 月 CPI 與 FOMC 作為重新評估節點，非季度級別持有）</p>
+<h2>Trigger</h2>
+<p>Wait for pullback — 收盤回測 $30.01（MA20）或 $29.48（MA50）且未跌破 $28.84 結構支撐時分批加碼；<br />
+次要觸發：收盤有效站上 $30.53（52 週高點）且量能放大超過 10 日均量（約 2.70M）可將信心上調至 MEDIUM，但此情境下追價 R:R 仍偏低，建議僅以小量試單，不視為主要進場路徑。<br />
+現價 $30.49 下：Enter now 不成立（R:R 不足），維持既有部位、不新增。</p>
+<h2>Invalidation</h2>
+<p>收盤跌破 MA20 $30.01 → 短線結構轉弱，暫停加碼計畫；收盤跌破 MA50 $29.48 或 $28.84 → 上升趨勢結構失效，轉為 NEUTRAL 或 SHORT_OR_AVOID；若日本財務省實際進場干預匯市（非僅口頭警告），視為獨立下行觸發，重新評估部位。</p>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2027-01-13（未經官方日曆確認）— 美國 1 月 CPI</li>
+<li>2027-01-22（單一來源，多數預期 3 月）— BOJ 政策會議</li>
+<li>2027-01-27（單一來源，未經 Fed 官方日曆確認）— 2027 年首次 FOMC 會議，決定美元利差敘事能否延續</li>
+</ul>
+<p>TRADE PROPOSAL COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 1 — 四 Analyst 報告</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">基本面 (Fundamentals)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Fundamentals — UUP as of 2026-12-20</h1>
+<h2>Executive summary</h2>
+<p>UUP 是 Invesco DB US Dollar Index Bullish Fund（美元指數多頭 ETF），本質為追蹤 DX 期貨多方部位的商品型基金，不是公司，沒有營收、獲利、現金流或資產負債表可以評估。最新可得報價為 2026-12-18（週五）收盤價 30.49 USD，淨值 NAV 30.35 USD，溢價約 +0.46%，股價位於 52 週高點（30.53）附近，並站上 50 日與 200 日均線之上。成本面方面，淨費用率 0.75%，淨資產約 486M USD；由於 Yahoo 財務與持股資料於本次執行中全數被代理伺服器 403 阻擋，持股明細、資金流與 AUM 趨勢均無法以工具取得，本報告僅能就可得欄位評估。</p>
+<h2>Data availability (重要)</h2>
+<ul>
+<li><code>yf UUP info</code> 成功回傳（含 navPrice、netAssets、netExpenseRatio、52 週區間、均線、YTD 報酬）。</li>
+<li><code>yf UUP fast_info</code> 與 <code>yf UUP major_holders</code> / <code>inst_holders</code> / <code>insider</code> / <code>earnings_dates</code> / <code>financials</code> / <code>balance_sheet</code> / <code>cashflow</code> / <code>quarterly_fin</code> / <code>quarterly_bs</code> 全部回傳空值或錯誤，原因為 Yahoo 端點（finance.yahoo.com、query2.finance.yahoo.com、guce.yahoo.com、fc.yahoo.com）遭代理 403 阻擋。依代理 README 規定不重試政策拒絕。</li>
+<li>因此以下項目標為 n/a：AUM 歷史趨勢、基金資金流（申購/贖回）、機構持有人、內部人交易（ETF 不適用）、財報與盈餘（ETF 不適用）。</li>
+<li>持股明細 / 成分權重：工具無法取得。下方「持股集中度」的成分權重取自 ICE DXY 公開規格（工具外資料，未經本次即時驗證）。</li>
+<li>資料時點：<code>cached_at</code> 為 2026-12-20 12:02 UTC（週日）；<code>regularMarketTime</code> 換算為 2026-12-18 21:00 UTC（即 ET 16:00 週五收盤）。未見 2026-12-20 之後的行情資料，無資料超出 DATE 的問題。</li>
+</ul>
+<h2>Revenue &amp; profitability</h2>
+<p>不適用於 ETF。UUP 無營收、毛利、營業利益或淨利。基金報酬來源為 DX 期貨價格變動加上 T-bill 利息收入（基金描述：「投資於期貨合約以追蹤指數，反映 DX 合約多方部位的市值變化」）。<br />
+- 報酬面（yfinance info 欄位）：YTD 報酬 +10.16%；過去 3 個月 +6.08%；52 週 +12.80%；3 年年化平均報酬 +6.24%；5 年年化平均報酬 +6.31%。<br />
+- 價格與 52 週區間：現價 30.49，52 週低 26.40、高 30.53，距高點 -0.13%，距低點 +15.5%。<br />
+- 歷史最高 30.76、歷史最低 20.84（均為 info 欄位）。</p>
+<h2>Cashflow &amp; balance sheet</h2>
+<p>不適用。UUP 為單一指數的期貨部位基金，無自有負債、無應收/應付帳款結構。實務上影響的是基金的期貨保證金與 T-bill 部位，工具未提供其明細。<br />
+- 淨資產（netAssets）：486,067,616 USD，即約 486M USD（約 0.49B USD）。<br />
+- 基金 AUM 歷史：n/a（工具無時序資料，無法判斷近期是增加或減少）。<br />
+- 日均量：3 個月均量 1,926,307 股；10 日均量 2,700,220 股（高於 3 個月均量約 40%）；當日成交量 1,737,491 股。</p>
+<h2>Capital allocation &amp; insider signal</h2>
+<ul>
+<li>分配：trailingAnnualDividendRate = 0.0，trailingAnnualDividendYield = 0.0，故無近 12 月現金分配。info 中 dividendYield 與 yield 欄位為 3.11%，與上述 0 互相矛盾，視為資料不一致，不採用。</li>
+<li>買回：ETF 不適用。</li>
+<li>內部人交易：ETF 無內部人申報機制，n/a（insider 工具回傳空值，亦無法作為訊號使用）。</li>
+<li>機構持有人：inst_holders / major_holders 皆為空值，n/a。</li>
+<li>資金流：申購/贖回資料 n/a。可間接觀察的代理指標僅有成交量與溢價/折價（見下）。</li>
+</ul>
+<h2>Valuation</h2>
+<p>ETF 不適用 P/E、EV/EBITDA、P/FCF、P/S 等公司估值指標（info 中 trailingPE、forwardPE、marketCap 均不存在於回傳內容）。可用的估值與交易品質指標如下：<br />
+- 市價 vs NAV：市價 30.49、NAV 30.35，溢價 +0.46%（30.49 / 30.35 - 1）。溢價幅度小，表示二級市場價格與淨值基本貼近。<br />
+- 盤後/收盤報價：bid 30.24、ask 30.76，價差 0.52（約 1.7% 中價），此為收盤後或非活躍時段的寬價差，不代表日內流動性；以 3 個月均量判斷流動性尚可。<br />
+- 費用率：netExpenseRatio 0.75%。作為對照，一般商品/貨幣類 ETF 之費用率通常落在 0.4%–0.8% 區間（估計值，非工具資料）。UUP 費用率位於此區間偏高端，長期持有成本較高。<br />
+- beta3Year 回傳 -13.21，數值明顯超出合理範圍（一般 beta 約 -1 至 3），判定為資料錯誤，不採用。<br />
+- 技術位置（均線）：50 日均線 29.48，現價高於其 +3.4%；200 日均線 28.38，現價高於其 +7.4%。</p>
+<h2>Key catalysts</h2>
+<ul>
+<li>財報/盈餘：n/a（ETF 不適用）。</li>
+<li>基金層面事件：Invesco 公告之分配、淨費用率變動、指數成分調整（工具未提供日期）。</li>
+<li>宏觀驅動（方向性，無具體日期）：美國聯準會利率決策與政策前瞻、美國通膨與就業數據、主要央行政策分歧（ECB、BoJ 等，因 DX 成分中 EUR、JPY 權重高）、地緣政治與避險需求。這些是影響 DX 的主要因素，但本報告未取得具體日期，不列舉確切行程。</li>
+<li>最近期價格動能：價格於 52 週高點附近運行，10 日均量高於 3 個月均量，表示近期交易活動增加；此為觀察，不構成交易建議。</li>
+</ul>
+<h2>Metrics table</h2>
+<p>金額單位：USD，以 M（百萬）標示；ETF 無 TWD/KRW 金額。</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Latest</th>
+<th>YoY</th>
+<th>Sector median (estimate)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>市價 (USD)</td>
+<td>30.49（2026-12-18 收盤）</td>
+<td>n/a（僅得 52 週 +12.80%）</td>
+<td>n/a</td>
+<td>接近 52 週高點</td>
+</tr>
+<tr>
+<td>NAV (USD)</td>
+<td>30.35</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>與市價貼近</td>
+</tr>
+<tr>
+<td>市價溢價 vs NAV</td>
+<td>+0.46%</td>
+<td>n/a</td>
+<td>約 0%（估計）</td>
+<td>溢價小，正常</td>
+</tr>
+<tr>
+<td>淨資產 (USD M)</td>
+<td>486M</td>
+<td>n/a（無歷史）</td>
+<td>n/a</td>
+<td>規模中等，流動性可接受</td>
+</tr>
+<tr>
+<td>淨費用率</td>
+<td>0.75%</td>
+<td>n/a</td>
+<td>0.4%–0.8%（估計）</td>
+<td>偏高端</td>
+</tr>
+<tr>
+<td>YTD 報酬</td>
+<td>+10.16%</td>
+<td>—</td>
+<td>n/a</td>
+<td>年內表現強</td>
+</tr>
+<tr>
+<td>3 個月報酬</td>
+<td>+6.08%</td>
+<td>—</td>
+<td>n/a</td>
+<td>近期動能強</td>
+</tr>
+<tr>
+<td>3 年年化平均報酬</td>
+<td>+6.24%</td>
+<td>—</td>
+<td>n/a</td>
+<td>中期報酬正向</td>
+</tr>
+<tr>
+<td>5 年年化平均報酬</td>
+<td>+6.31%</td>
+<td>—</td>
+<td>n/a</td>
+<td>長期報酬正向</td>
+</tr>
+<tr>
+<td>距 52 週高點</td>
+<td>-0.13%</td>
+<td>—</td>
+<td>n/a</td>
+<td>位於高檔</td>
+</tr>
+<tr>
+<td>價 vs 50 日均線</td>
+<td>+3.4%</td>
+<td>—</td>
+<td>n/a</td>
+<td>短期強於均線</td>
+</tr>
+<tr>
+<td>價 vs 200 日均線</td>
+<td>+7.4%</td>
+<td>—</td>
+<td>n/a</td>
+<td>長期趨勢向上</td>
+</tr>
+<tr>
+<td>10 日均量 / 3 個月均量</td>
+<td>2.70M / 1.93M（+40%）</td>
+<td>—</td>
+<td>n/a</td>
+<td>近期量能放大</td>
+</tr>
+<tr>
+<td>股息/殖利率</td>
+<td>0（trailing）；info 另列 3.11%（矛盾）</td>
+<td>—</td>
+<td>n/a</td>
+<td>資料不一致，不採用</td>
+</tr>
+<tr>
+<td>基金 beta (3Y)</td>
+<td>-13.21</td>
+<td>—</td>
+<td>n/a</td>
+<td>資料錯誤，不採用</td>
+</tr>
+<tr>
+<td>持股集中度</td>
+<td>單一指數、單一期貨部位（工具無持股明細）</td>
+<td>—</td>
+<td>n/a</td>
+<td>高度集中於 DX 單一指數</td>
+</tr>
+<tr>
+<td>持股成分權重（外部參考）</td>
+<td>EUR 約 57.6%、JPY 約 13.6%、GBP 約 11.9%、CAD 約 9.1%、SEK 約 4.2%、CHF 約 3.6%（ICE DXY 公開規格，未經工具驗證）</td>
+<td>—</td>
+<td>n/a</td>
+<td>EUR 單一幣別權重過半</td>
+</tr>
+<tr>
+<td>AUM 趨勢 / 資金流</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>工具無資料</td>
+</tr>
+<tr>
+<td>內部人交易</td>
+<td>n/a（ETF 不適用）</td>
+<td>—</td>
+<td>n/a</td>
+<td>不適用</td>
+</tr>
+</tbody>
+</table>
+<h2>Red flags</h2>
+<ul>
+<li>資料缺口大：Yahoo 財務、持股、資金流、機構持有人全數被代理 403 阻擋，AUM 趨勢與資金流無法判斷，報告結論受限。</li>
+<li>持股高度集中：單一 DX 指數、單一期貨部位，EUR 外部參考權重約 57.6%，等同對歐元/美元匯率的單向押注，非分散化配置。</li>
+<li>費用率 0.75% 偏高，長期持有有拖累。</li>
+<li>資料不一致：殖利率 3.11% 與 trailing 股息 0 互相矛盾；beta3Year -13.21 為明顯錯誤值，兩者均未採用。</li>
+<li>收盤報價價差較寬（bid 30.24 / ask 30.76），且價格位於 52 週高點附近，若需進場需留意短期追價風險（此為風險提示，非交易建議）。</li>
+<li>價格於 50 日與 200 日均線之上，動能偏強，但 10 日均量較 3 個月均量高約 40%，須留意量價變化。</li>
+</ul>
+<p>FUNDAMENTALS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">技術面 (Market / Technical)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Technical — UUP as of 2026-12-20</h1>
+<p>資料說明：最新完整交易日為 2026-12-18（週五）；2026-12-19 為週六、2026-12-20 為週日，故以 12-18 收盤為準。<code>yf fast_info</code> 回傳盤中/快取價 $30.485（cnyes 快取，cached 2026-12-20），與 12-18 收盤 $30.49 幾乎相同。<code>fast_info</code> 的 50d/200d MA 與 52w 高低為 null / NaN，均改以 <code>ta snapshot</code> 數值為準。</p>
+<h2>Snapshot</h2>
+<p>Price $30.49（2026-12-18 收盤）, MA20 $30.01, MA50 $29.48, MA200 $28.38, RSI14=70.62, MACD hist=+0.022</p>
+<h2>Trend</h2>
+<p>趨勢為上升，且強度完整。價格位於 MA20、MA50、MA200 之上，三條均線呈多頭排列（MA20 &gt; MA50 &gt; MA200），三條均線皆持續上揚。價格高於 MA20 1.6%、高於 MA50 3.4%、高於 MA200 7.4%。MA50 已在 MA200 之上約 3.9%，黃金交叉已成立，目前沒有死亡交叉風險；MA20 與 MA50 之間的距離也在擴大，代表短中期趨勢仍具動能。</p>
+<p>從 2026-09 下旬到 12 月，價格以高點抬高、低點墊高的方式推進（10 月下旬約 $29、11 月中約 $29.5、12 月中已見 $30.53）。12-10 收盤 $30.27 為當時的強勢突破日，量 4.55M 為近 60 個交易日高量之一。12-10 至 12-18 價格主要在 $30.0–$30.5 區間整理，尚未有效突破 52 週高點 $30.53（2026-12-16 盤中高）。12-17 為一根下跌日，收 $30.34，量 3.55M，屬高量回落；12-18 收 $30.49，回升但量縮。</p>
+<h2>Momentum</h2>
+<p>MACD 線 0.278 位於 signal 0.256 之上，histogram +0.022，為正值但幅度不大。histogram 於 12-03 達 +0.030 高點後縮減，12-09 曾短暫轉負（-0.0015），12-10 起重新翻正，12-17 最低 +0.020、12-18 回升至 +0.022，屬於動能仍偏多但已趨平穩的讀數。</p>
+<p>RSI14 = 70.62，位於 70 附近的超買邊緣。近 10 個交易日 RSI 在 66–76 之間擺動，12-10 與 12-16 曾達 75–76，代表價格多次推升至超買區後回落，動能持續但有過熱跡象。</p>
+<p>多週期報酬：1 個月 +2.94%、3 個月 +7.06%、6 個月 +7.51%、12 個月 +9.05%。3 個月與 6 個月報酬接近，表示近半年的上漲主要集中在前三個月，之後趨勢斜率放緩。</p>
+<h2>Key levels</h2>
+<ul>
+<li>Resistance: $30.53 (2026-12-16 盤中高點，即 52 週高點), $30.27 (2026-12-10 收盤/高點), $29.25 (2026-10-14 local high)</li>
+<li>Support:    $29.48 (MA50，動態支撐), $29.45 (BB 下軌，動態支撐), $28.85 (2026-10-20 local low), $28.84 (2026-11-04 local low), $28.60 (2026-07-27/28 前高，現位於價格下方), $27.92 (2026-09-09 local low), $27.87 (2026-08-20 local low)</li>
+<li>MA20 $30.01 為短線關鍵位，收盤跌破將使短期結構轉弱。</li>
+<li>Stop-loss suggestion (logical, not advice): below $28.84 (last major support, 2026-11-04 local low 與 2026-10-20 $28.85 形成的支撐帶)。跌破此位即同時跌破 MA50 與 BB 下軌的整體結構，視為上升趨勢失效。</li>
+</ul>
+<h2>Volatility profile</h2>
+<p>ATR-implied daily move ~$0.15（ATR14 = $0.148，約為價格的 0.48%），20 日年化波動率 6.85%。這是相當低的波動環境。以 ATR 估算，2 ATR 停損距離約 $0.30，即 $30.19，位於目前價格附近的日常雜訊區內，因此若以 ATR 倍數作停損，容易被日內波動掃出。反之，以 $28.84 作結構性停損，單股風險約 $1.65（約 5.4%），約為 11 ATR，停損寬度相對較大，建議部位規模以此風險距離反推。</p>
+<h2>Setup</h2>
+<p>偏多（bullish），但短線位於超買與 52 週高點的壓力區，屬於「趨勢中的整理」。型態為：高點抬高、低點墊高的上升趨勢；近一週在 $30.0–$30.5 之間的整理；價格位於布林上軌 $30.57 之下，%B 0.93，靠近上軌。</p>
+<p>條件判讀：<br />
+- 向上延續條件：收盤有效突破 $30.53（52 週高點），且伴隨量能放大（目前 10 日均量約 2.70M，12-18 僅 1.74M，約為均量 0.64 倍）。<br />
+- 短線轉弱條件：收盤跌破 MA20 $30.01，或 RSI 高位持續但價格不再創高（背離）。<br />
+- 趨勢失效條件：收盤跌破 $28.84，或 MA50 $29.48 失守。</p>
+<h2>Indicators table</h2>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Value</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price (2026-12-18 收盤)</td>
+<td>$30.49</td>
+<td>位於 MA20/MA50/MA200 之上</td>
+</tr>
+<tr>
+<td>MA20</td>
+<td>$30.01</td>
+<td>價格高於 1.6%，短線多頭</td>
+</tr>
+<tr>
+<td>MA50</td>
+<td>$29.48</td>
+<td>價格高於 3.4%，中期多頭</td>
+</tr>
+<tr>
+<td>MA200</td>
+<td>$28.38</td>
+<td>價格高於 7.4%，長期多頭</td>
+</tr>
+<tr>
+<td>MA50 vs MA200</td>
+<td>約 +3.9%</td>
+<td>黃金交叉已成立，無死亡交叉風險</td>
+</tr>
+<tr>
+<td>RSI14</td>
+<td>70.62</td>
+<td>接近超買（&gt;70），近 10 日在 66–76 間</td>
+</tr>
+<tr>
+<td>MACD</td>
+<td>0.278</td>
+<td>位於 signal 之上</td>
+</tr>
+<tr>
+<td>MACD signal</td>
+<td>0.256</td>
+<td>MACD 高於 signal，多方</td>
+</tr>
+<tr>
+<td>MACD hist</td>
+<td>+0.022</td>
+<td>正值，前期高點 +0.030 後縮減，近期回升</td>
+</tr>
+<tr>
+<td>BB %B</td>
+<td>0.93</td>
+<td>靠近上軌（上軌 $30.57），未突破</td>
+</tr>
+<tr>
+<td>BB 上軌 / 下軌</td>
+<td>$30.57 / $29.45</td>
+<td>區間寬度約 $1.12</td>
+</tr>
+<tr>
+<td>ATR14</td>
+<td>$0.148</td>
+<td>日均波動約 0.48%</td>
+</tr>
+<tr>
+<td>20 日年化波動率</td>
+<td>6.85%</td>
+<td>低波動環境</td>
+</tr>
+<tr>
+<td>1 個月報酬</td>
+<td>+2.94%</td>
+<td>溫和上漲</td>
+</tr>
+<tr>
+<td>3 個月報酬</td>
+<td>+7.06%</td>
+<td>趨勢延續</td>
+</tr>
+<tr>
+<td>6 個月報酬</td>
+<td>+7.51%</td>
+<td>與 3 個月接近，後段斜率放緩</td>
+</tr>
+<tr>
+<td>12 個月報酬</td>
+<td>+9.05%</td>
+<td>年度正報酬</td>
+</tr>
+<tr>
+<td>距 52 週高點</td>
+<td>-0.13%（高點 $30.53）</td>
+<td>緊貼 52 週高點</td>
+</tr>
+<tr>
+<td>距 52 週低點</td>
+<td>+15.5%（低點 $26.40）</td>
+<td>位於年度區間上緣</td>
+</tr>
+<tr>
+<td>成交量</td>
+<td>1.74M（12-18）</td>
+<td>約為 10 日均量 2.70M 的 0.64 倍，量縮</td>
+</tr>
+</tbody>
+</table>
+<p>MARKET REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">新聞 (News)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>News — UUP as of 2026-12-20</h1>
+<blockquote>
+<p>資料來源註記: <code>pipeline/tools/yf UUP news</code> 因代理回傳 Yahoo 403 而無法取得新聞清單, 本報告以 WebSearch 為主。<code>yf UUP info</code> 可用 (快取, 最近 regularMarketTime 約 2026-12-18 收盤)。UUP 為 Invesco DB US Dollar Index Bullish Fund, 無公司層級新聞, 焦點放在 DXY 與 Fed / ECB / BOJ 政策差。</p>
+</blockquote>
+<h2>價格快照 (yf info, 快取)</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>數值</th>
+<th>備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最新價</td>
+<td>30.49 USD</td>
+<td>日內 +0.49%</td>
+</tr>
+<tr>
+<td>前收</td>
+<td>30.34 USD</td>
+<td></td>
+</tr>
+<tr>
+<td>52 週區間</td>
+<td>26.40 – 30.53 USD</td>
+<td>股價貼近 52 週高點</td>
+</tr>
+<tr>
+<td>歷史高點</td>
+<td>30.76 USD</td>
+<td></td>
+</tr>
+<tr>
+<td>YTD 報酬</td>
+<td>+10.16%</td>
+<td></td>
+</tr>
+<tr>
+<td>3M 報酬</td>
+<td>+6.08%</td>
+<td></td>
+</tr>
+<tr>
+<td>規模 (netAssets)</td>
+<td>約 0.49B USD</td>
+<td>486M USD</td>
+</tr>
+</tbody>
+</table>
+<h2>Top company-specific headlines (last 14d)</h2>
+<p>UUP 為基金, 無個別公司新聞。以下為最貼近的「美元指數驅動因子」, 依 DXY 影響排序。</p>
+<ul>
+<li>2026-12-09 — Fed 升息 25bp 至 4.00–4.25%, 投票 12-0; 點陣圖中位數預期 2027 年底 4.6%, 市場約計價 2027 年再升息 2 次 (Federal Reserve 新聞稿 / stockanalysis.com 摘要). Impact: bullish (對 UUP). 利差支撐美元, 且政策路徑偏鷹。</li>
+<li>2026-12-17 — ECB 升息 25bp 至存款利率 2.75%, 市場已充分計價; 拉加德未承諾後續升息, 部分分析認為此為本輪最後一次升息 (XTB, FXStreet, Babypips). Impact: bullish (對 UUP, 略偏中性). 歐元反應微弱, 歐元兌美元 1.07 附近小幅波動; 若市場確信此為週期終點, 歐元可能在 1–2 月再弱。</li>
+<li>2026-12-18 — BOJ 升息 25bp 至 1.5%, 投票 7-2, 31 年高點; 表態未來將續升但無時程 (Babypips, businesstoday.com.my). Impact: neutral to bearish (對 UUP 略偏空)。USD/JPY 仍在 161 附近, 日圓反應有限。</li>
+<li>2026-12-11 — 日本財務大臣 Satsuki Katayama 表示若有必要準備干預匯市 (引自 FXStreet / investinglive 摘要). Impact: bearish (對 UUP)。USD/JPY 近 161 屬高風險區, 干預可能壓低美元兌日圓, 為 UUP 的主要下行風險之一。</li>
+<li>2026-12-17 — Axios 報導美元指數 2026 年迄今約 +8.4%, 有望為 2015 年以來最佳年度表現; BofA 基金經理人調查顯示約 25% 受訪者將「做多美元」列為最擁擠交易 (Axios). Impact: mixed。動能強, 但擁擠交易增加回檔風險。</li>
+</ul>
+<h2>Sector macro</h2>
+<ul>
+<li>2026-12-10 — DXY 盤中觸及 105.76, 為 21 個月新高, 12-11 收於 105.51 (FXStreet / tradingeconomics 摘要). Impact on UUP: 直接相關, 價格已接近高點, 顯示趨勢仍在。</li>
+<li>2026-12-14 — DXY 回到 105.89, 已連續 7 週上漲 (FXStreet 摘要). Impact on UUP: bullish, 動能延續。</li>
+<li>2026-12-18 — FXStreet 指出 DXY 仍接近 21 個月高點, 市場押注 Fed 在 2027 年維持鷹派, 而其他央行縮減緊縮步伐 (FXStreet). Impact on UUP: bullish, 利差為核心驅動。</li>
+<li>2026-12 (預測端) — ING 預期鷹派 Fed 支撐美元至 2027 Q1; BBH 認為若市場削減 2027 年升息預期, 美元上行空間受限, 但週期上行趨勢仍在 (FXStreet 2027 年展望)。Impact on UUP: 中性偏多, 取決於 2027 年利率路徑。</li>
+<li>避險屬性存疑 — 多篇 2026 年分析指出關稅不確定性、政府債務與 Fed 獨立性疑慮削弱美元避險地位; 關稅研究 (Brookings) 認為高關稅會侵蝕避險溢價。Impact on UUP: 結構性逆風, 但本週價格並未反映 (僅為背景, 非本週事件)。</li>
+<li>地緣政治 — 本週 (12-14 至 12-19) 未找到新的關稅行動或地緣事件報導, 缺口。2026-03 中東戰爭期間美元曾作為避險資產 (Cyprus Mail), 但非本週事件。</li>
+</ul>
+<h2>Peer signals</h2>
+<ul>
+<li>EUR (歐元, DXY 權重約 57.6%) — ECB 升息後歐元反應有限, 歐元兌美元已連續 9 週下跌, 為 2023 年以來最長 (FXStreet / 報導摘要)。對 UUP 偏多。</li>
+<li>JPY (日圓, DXY 權重約 13.6%) — BOJ 升息後 USD/JPY 維持 161 附近, 財務省干預警告為最大不確定性。對 UUP 雙向, 但干預風險偏空。</li>
+<li>GBP (英鎊) — 2026-12-18 前後 BoE 會議, 未取得結果。缺口。</li>
+<li>其他 G10 — 美元為本年表現最佳 G10 貨幣 (報導指超過 7%), 顯示普遍性強勢而非單一貨幣事件。</li>
+</ul>
+<h2>Forward calendar (next 14d)</h2>
+<ul>
+<li>2026-12-20 ~ 12-31 — 年底流動性偏淡, 美元可能因部位調整出現波動 (分析推論, 非確定事件)。</li>
+<li>2026-12-31 — 年度結算, 季節性再平衡可能影響 DXY (推論)。</li>
+<li>2027-01 (日期未確認) — 美國 CPI, 依 Kalshi 市場標題約為 1 月 13 日, 未經官方日曆確認。</li>
+<li>2027-01-22 — BOJ 政策會議, 有可能提前再升息 (單一來源, 多數預期為 3 月) (investinglive 摘要)。預期影響: USD/JPY 波動加大。</li>
+<li>2027-01-27 — FOMC 首次會議, 單一來源, 未經 Fed 官方日曆確認。預期影響: 高, 直接決定 2027 年利率路徑與 UUP 方向。</li>
+<li>未來 14 日內無已知 ECB 會議 (ECB 下次會議預計在 1 月下旬或 2 月, 未確認)。</li>
+</ul>
+<h2>Net read</h2>
+<p>本週 (12-14 至 12-19) 新聞對 UUP 的淨影響偏多, 幅度中到偏強。Fed 於 12-09 升息至 4.00–4.25% 並釋出 2027 年仍會升息的點陣圖, ECB 與 BOJ 也同步升息, 但 BOJ 與 ECB 的後續路徑都被描述為比美國溫和, 利差仍偏向美元。DXY 位於約 105.5–106 的 21 個月高點附近, UUP 收盤於 30.49, 貼近 52 週高點 30.53, 與此一致。風險面有三點: (1) 美元交易已被視為最擁擠的部位之一, 容易因數據或 Fed 語氣轉向而回檔; (2) USD/JPY 在 161 附近, 日本財務省干預威脅明確, 若干預落地將直接壓低 DXY; (3) ECB 若被市場解讀為週期終點, 歐元可能於 1–2 月反彈有限的空間變為反向壓力。整體 headline tilt 為 bullish for UUP (美元強勢), magnitude 中等偏強, 但擁擠與干預風險使上行斜率趨緩。</p>
+<p>資料可信度註記:<br />
+- Fed 利率 4.00–4.25% 已由 Fed 12-09 新聞稿 (federalreserve.gov) 摘要確認; 2026 年先前利率路徑 (6 月 3.50–3.75%, 9 月或後續 3.75–4.00%) 來源之間描述不一, 僅作背景。<br />
+- ECB 與 BOJ 決議結果來自多來源一致描述, 但部分引文日期有 2025 年混入, 已排除。<br />
+- 1 月 FOMC (1/27) 與 US CPI (1/13) 日期未經官方日曆確認。<br />
+- 本報告未使用任何過往 daily/ 日期報告的數字。</p>
+<h2>來源</h2>
+<ul>
+<li>Federal Reserve, 2026-12-09 FOMC 新聞稿: https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm</li>
+<li>stockanalysis.com, Fed raises rates Dec 2026: https://stockanalysis.com/news/fed-raises-rates-december-2026/</li>
+<li>FXStreet, Two hikes priced in US dollar outlook: https://www.fxstreet.com/news/two-hikes-priced-in-us-dollar-outlook-hinges-on-the-feds-2027-rate-path-202612091622</li>
+<li>FXStreet, Dollar pinned near 21-month highs (2026-12-18): https://www.fxstreet.com/analysis/dollar-pinned-near-21-month-highs-on-bets-of-a-hawkish-fed-202612181207</li>
+<li>FXStreet, US dollar DXY flatlines below 10500 (2026-12-09): https://www.fxstreet.com/news/us-dollar-index-dxy-flatlines-below-10500-ahead-of-the-fed-202612091238</li>
+<li>TradingEconomics, DXY under pressure near 11-week lows: https://tradingeconomics.com/united-states/currency/news/512155</li>
+<li>FXStreet, Euro shows little reaction to ECB rate hike (2026-12-17): https://www.fxstreet.com/news/euro-shows-little-reaction-to-ecb-rate-hike-softer-us-dollar-lends-support-202612171356</li>
+<li>XTB, The final hike in the cycle, ECB post-meeting comment (2026-12-17): https://www.xtb.com/en/market-analysis/the-final-hike-in-the-cycle-ecb-post-meeting-comment</li>
+<li>FXStreet, Euro keeps its gain from the ECB rate rise for a single day (2026-12-18): https://www.fxstreet.com/news/euro-keeps-its-gain-from-the-ecb-rate-rise-for-a-single-day-202612182219</li>
+<li>Babypips, BOJ hiked 150 Ueda (2026-12-18): https://babypips.com/news/headline-boj-hiked-150-ueda-mum-future-tightening-2026-12-18</li>
+<li>Business Today MY, Bank of Japan raises interest rates to 31-year high (2026-12-18): https://www.businesstoday.com.my/2026/12/18/breaking-bank-of-japan-raises-interest-rates-to-31-year-high/</li>
+<li>investingLive, Bank of Japan signals more rate hikes after 7-2 vote: https://investinglive.com/central-banks/bank-of-japan-signals-more-rate-hikes-after-7-2-vote-how-soon-is-the-next-one-alt-headlines/</li>
+<li>Axios, Suddenly, everybody loves the dollar again (2026-12-17): https://www.axios.com/2026/12/17/dollar-trump-rates-france</li>
+<li>FXStreet, US dollar annual forecast 2027 (2026-12-17): https://www.fxstreet.com/analysis/us-dollar-annual-forecast-2027-the-comeback-nobody-should-take-for-granted-202612171255</li>
+<li>Kalshi, USD/JPY US CPI market (1/13/2027 date, unconfirmed): https://kalshi.com/markets/kxusdjpyevent/usdjpy-at-930am-et-us-cpi/kxusdjpyevent-13jan270930</li>
+<li>Cyprus Mail, Strong dollar emerges as safe haven (2026-03-22, background): https://cyprus-mail.com/2026/03/22/strong-dollar-emerges-as-safe-haven-as-middle-east-war-sparks-oil-fears</li>
+<li>S&amp;P Global, US dollar safe haven standing (2026-02, background): https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/2/us-dollar-s-global-safe-haven-standing-could-be-slipping-98607155</li>
+</ul>
+<p>NEWS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">情緒 (Sentiment)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Sentiment — UUP as of 2026-12-20</h1>
+<blockquote>
+<p>標的性質: UUP 為 Invesco DB US Dollar Index Bullish ETF, 持有美元指數 (DXY) 多頭部位。下文「看多 UUP」等同「看多美元」。本報告為 Phase-1 positioning sentiment, 不含交易建議。<br />
+資料可得性: Yahoo Finance 相關端點 (rec_summary、recommendations) 在本 session 被 proxy 阻擋 (HTTP 403), 回傳空值; Reddit 與 StockTwits 無法連線。分析師與散戶面向因此幾乎只能以 WebSearch 新聞評論替代, 信心偏低。insider 與 major_holders 依指示略過 (ETF 不適用)。</p>
+</blockquote>
+<h2>Analyst consensus</h2>
+<p>無法取得: rec_summary 與 recommendations 回傳空值 (Yahoo 端點被阻擋), 本次無 buy / hold / sell 分布, 無近期評等變動或目標價資料。<br />
+- 間接訊號 (新聞評論, 非正式評等): 2026-12-01 Reuters 民調顯示預測機構對美元走弱的看法被推遲到 2027 年, 理由是美國成長有韌性且 Fed 偏鷹。<br />
+- ING 於 2026-11 文章仍維持短期支撐美元的看法, 預期鷹派 Fed 撐到 2027 Q1。<br />
+- BBH 認為美元週期性上升趨勢在市場縮減 2027 升息預期時仍可維持。<br />
+- 2025-12 的 Zacks 文章曾稱 UUP 為貨幣 ETF 中可考慮的選項, 但時間已過舊, 不代表現況。</p>
+<h2>Retail social</h2>
+<ul>
+<li>Reddit: 無法取得 (r/wallstreetbets 與 r/stocks 的 JSON 端點皆回傳 fetch 錯誤)。</li>
+<li>StockTwits / X: StockTwits 因網域無法解析而未取得資料。X 端無可用的時效性貼文摘要。</li>
+<li>一般新聞與社群評論的搜尋結果中, 未找到與 UUP 或美元有關的 2026-12 散戶貼文量化資料。提及次數與多空比無法評估。</li>
+<li>Themes (依搜尋到的財經評論歸納, 非散戶貼文): 「Fed 2027 升息路徑」、「點陣圖 (dot plot) 能否讓美元多頭失望」、「年底風險趨避與季節性低部位」。</li>
+<li>Retail tilt: 無法判定, 缺乏樣本。</li>
+</ul>
+<h2>Positioning and macro context (替代指標)</h2>
+<ul>
+<li>DXY 水準: Kalshi 頁面引述 Reuters 指 2026-12-14 約 105.89, 單日 +0.38%, 且已連續七週上漲。另一篇圖表分析記為 105.5 並上升, 兩個數字略有出入, 以 Reuters 引述為準。</li>
+<li>CFTC 投機部位: 本次搜尋未找到 2026-12 的 DXY 淨部位數字。可見資料皆為舊資料: 2025-12-16 非商業淨空單約 -4,595 口; 2026-01-05 新聞標題稱淨空單縮至 5 個月低點 (無數字); 無日期的 forex.com 文章稱美元淨多部位升至 17 個月高點約 335 億美元 (時間無法確認, 不採信為 12 月數據)。</li>
+<li>Fed 事件: 12-09 前後的新聞顯示市場已大致把 25bp 升息定價, 並預期 2027 年另有約兩次升息 (BBH 引述 fed funds futures)。ING 預期 Fed 中位數點陣圖只會顯示 2027 年再升息一次, 少於市場定價, 此為主要分歧。本次搜尋未取得 12-16 至 12-20 的 Fed 決議與點陣圖結果, 無法確認實際落點。</li>
+<li>近期 FXStreet 評論 (2026-12-18) 指出美元目前主要受部位與情緒驅動, 且無重大美國數據公布; 年底通常缺乏積極建倉意願。</li>
+</ul>
+<h2>Insider activity</h2>
+<p>不適用 (ETF 無內部人交易申報)。</p>
+<h2>Ownership shifts</h2>
+<p>不適用 (ETF 不做機構持股集中度分析; 本次未取得 AUM 的可靠數據, 有兩個來源數字衝突 (約 2.06 億 與 約 4.81 億 USD), 日期不同, 未採信。若需要, 請向 Invesco 官網確認最新 fact sheet)。</p>
+<h2>Net sentiment score</h2>
+<p>Composite: <strong>偏多美元 (bullish UUP) / 信心低</strong><br />
+- 多方依據: 機構與新聞評論多數仍偏向美元撐住或偏強, 理由是 Fed 偏鷹、DXY 連續多週上漲、利差支撐。<br />
+- 空方或保留依據: 市場已大量定價升息, 若點陣圖不如預期 (ING 觀點) 或 2027 升息預期回落, 美元可能喪失動能。FXStreet 亦提到年底部位意願偏低。<br />
+- 信心受限原因: 分析師評等、散戶社群、CFTC 最新部位三大面向皆無法取得 2026-12 的有效資料; Fed 決議後的反應亦未確認。</p>
+<p>Divergence flag: <strong>無法判定 (no)</strong>。缺乏散戶資料與分析師評等, 無法比較兩者是否方向相反。若之後取得資料, 才能判定。</p>
+<h2>資料缺口與後續建議</h2>
+<ol>
+<li>Yahoo 端點 (query2.finance.yahoo.com) 被 proxy 阻擋, 需要在 session 網路設定中允許後才能取得 rec_summary 與 recommendations。</li>
+<li>api.stocktwits.com 無法解析網域, 需要允許後才能使用。</li>
+<li>Reddit JSON 端點被拒絕, 需要允許 www.reddit.com 或改用其他來源。</li>
+<li>建議補查 CFTC Traders in Financial Futures 報告中 ICE U.S. Dollar Index 行 (2026-12-08 或 12-15 週), 以取得最新淨部位。</li>
+<li>建議補查 Fed 2026-12 會議決議與點陣圖內容, 這是本期美元方向的關鍵事件。</li>
+</ol>
+<h2>來源 (WebSearch 摘要, 未直接開啟全文)</h2>
+<ul>
+<li>Reuters 民調 (kitco 轉載, 2026-12-01): https://www.kitco.com/news/off-the-wire/2026-12-01/resurgent-us-dollar-pushes-fx-forecasters-weakness-calls-further-2027</li>
+<li>FXStreet 2026-12-18 美元評論: https://www.fxstreet.com/analysis/dollar-pinned-near-21-month-highs-on-bets-of-a-hawkish-fed-202612181207</li>
+<li>FXStreet 2026-12-09 兩次升息定價: https://www.fxstreet.com/news/two-hikes-priced-in-us-dollar-outlook-hinges-on-the-feds-2027-rate-path-202612091622</li>
+<li>Investinglive, Fed 25bp 與 JPMorgan / BNY 點陣圖警告: https://investinglive.com/central-banks/fed-set-to-hike-25bp-but-jpmorgan-bny-warn-the-dot-plot-may-disappoint-dollar-bulls/</li>
+<li>CFTC COT 2026-12-08 (financial futures): https://www.cftc.gov/dea/futures/financial_lf.htm?d=20261208</li>
+</ul>
+<p>SENTIMENT REPORT COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 2 — Bull vs Bear 辯論</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-green-700 mb-2">🐂 多方 (Bull)</h4>
+          <div class="agent-prose text-sm bg-green-50 p-3 rounded border border-green-200"><h1>Bull case round 1 — UUP</h1>
+<h2>Thesis (1 句話)</h2>
+<p>在 Fed 持續偏鷹、ECB/BOJ 緊縮步調明顯落後美國的利差格局下，UUP 作為美元指數多頭避險工具目前定價並不過熱，溢價貼近 NAV、波動率處於低檔，技術結構完整多頭排列，是對沖風險資產回檔與非美元曝險的低成本、高勝率部位，應持有並逢回加碼而非因短線超買而減碼。</p>
+<h2>Growth drivers（宏觀驅動）</h2>
+<ul>
+<li>Fed 於 2026-12-09 升息 25bp 至 4.00–4.25%，投票 12-0，點陣圖中位數顯示 2027 年底仍達 4.6%，即市場計價 2027 再升息約 2 次（news.md）。</li>
+<li>對照組：ECB 同步升息至存款利率 2.75%，但 Lagarde 未承諾後續升息，XTB/FXStreet 多篇分析解讀為本輪升息循環終點；BOJ 雖升至 1.5%（31 年高點），但仍無明確後續時程（news.md）。利差方向對美元持續有利。</li>
+<li>DXY 已連續 7 週上漲，2026-12-10 盤中觸及 105.76、21 個月新高，EUR/USD 連跌 9 週為 2023 年以來最長（news.md, sentiment.md）。DXY 中 EUR 權重約 57.6%，歐元疲弱直接貢獻美元指數動能。</li>
+<li>Axios（2026-12-17）指出美元指數 2026 年迄今約 +8.4%，可能是 2015 年以來最佳年度表現，顯示趨勢並非短期雜訊而是全年週期性格局（news.md）。</li>
+</ul>
+<h2>避險屬性與定價效率（moat 對應）</h2>
+<ul>
+<li>作為對沖工具，UUP 的核心價值在於「低追蹤誤差 + 低門檻」：市價 30.49 對 NAV 30.35，溢價僅 +0.46%，屬正常範圍，顯示二級市場定價有效，沒有為避險需求付出過高的溢價成本（fundamentals.md）。</li>
+<li>20 日年化波動率僅 6.85%，ATR14 僅價格的 0.48%，是近期少見的低波動環境（market.md）。低波動代表持有避險部位的「隱含保費」便宜，此時建立或維持美元對沖，機會成本遠低於波動飆升後再追價。</li>
+<li>費用率 0.75% 雖處於同類偏高端，但相較於自行操作 DX 期貨所需的保證金管理與展期成本，對中小型帳戶而言仍是較簡便的避險替代品，流動性尚可（3 個月均量 193 萬股、10 日均量 270 萬股，較均量放大 40%，顯示避險需求正在積極進場）（fundamentals.md）。</li>
+</ul>
+<h2>Upside scenario</h2>
+<p>無法用 P/E 做估值，改以價格與區間推算：<br />
+- Base：价格收斂測試 52 週高點 $30.53（距現價僅 +0.13%），若 Fed 1 月維持鷹派語氣且 ECB/BOJ 未加碼，UUP 延續至布林上軌 $30.57 附近，即 +0.3%。<br />
+- Bull：若收盤有效突破 $30.53 並伴隨量能放大（目前 10 日均量 2.70M 已蓄勢），以近三個月整理區間高度（BB 區間寬度約 $1.12）做測量移動，目標看至 $31.6–$31.7，較現價 +3.6%–3.9%，接近基金歷史高點 $30.76 之上的新高區。對沖比例若按 1:1 配置，風險資產若同步下跌 5–10%，此段美元漲幅可部分抵銷組合回撤，體現避險的不對稱報酬特性。</p>
+<h2>Catalysts（dated）</h2>
+<ul>
+<li>2027-01-13（未經官方日曆確認，Kalshi 市場標題）— 美國 CPI，若通膨黏著將強化 Fed 鷹派立場，支撐 UUP。</li>
+<li>2027-01-22（單一來源，多數預期延至 3 月）— BOJ 政策會議，若提前升息將加大 USD/JPY 波動，但目前基準情境是日本步調落後美國。</li>
+<li>2027-01-27（單一來源，未經 Fed 官方日曆確認）— FOMC 首次會議，直接決定 2027 年利率路徑，為最關鍵的方向性事件。</li>
+<li>2026-12-31 — 年底流動性偏淡與季節性再平衡，短線波動放大但歷史上年底部位調整多偏向美元回補（news.md 推論）。</li>
+</ul>
+<h2>Tactical（技術面）</h2>
+<p>MA20 $30.01 &lt; MA50 $29.48 &lt; 現價，三線多頭排列，MA50 已在 MA200 之上約 3.9%（黃金交叉已成立，無死叉風險）；價格呈現高點抬高、低點墊高的上升結構（10 月 $29 → 11 月 $29.5 → 12 月 $30.53）；MACD 柱狀體雖收斂但維持正值，顯示動能放緩而非反轉；RSI14 達 70.62 屬超買邊緣但過去 10 日已多次在 66–76 間來回而未破位，屬於「強勢整理」而非背離轉弱訊號（market.md）。</p>
+<h2>Rebuttal to bear round 1</h2>
+<p>本輪尚無前序空方報告（round 0 bear 不存在），以下針對可預期的空方論點預先回應：<br />
+- 預期空方主張：「美元為最擁擠交易（BofA 調查約 25% 經理人列為最擁擠部位），擁擠意味回檔風險」。<br />
+  反駁：擁擠部位確實提高波動，但 BofA 數據反映的是方向一致性，而非部位已達極端反轉水準；DXY 連續 7 週上漲且仍未突破前波高點，顯示多頭尚有累積空間，非末端瘋狂階段。<br />
+- 預期空方主張：「日本財務省干預威脅（Katayama 12-11 發言）可能打壓美元」。<br />
+  反駁：口頭干預在 USD/JPY 161 附近已出現多次而未真正落地，且 JPY 僅占 DXY 約 13.6% 權重，即使短線干預成真，對 UUP 整體衝擊有限，EUR（57.6%）才是主導因子，而 EUR 走勢更偏向美元有利。<br />
+- 預期空方主張：「RSI 70 超買，追高風險高」。<br />
+  反駁：技術報告顯示近 10 日 RSI 多次觸及 75–76 後仍未破位回落至趨勢線以下，顯示超買可透過時間整理消化，而非必然反轉；結構性止損位在 $28.84（較現價低約 5.4%），風險報酬仍可控。</p>
+<h2>Confidence</h2>
+<p>6/10。宏觀利差方向與技術結構皆支持美元續強，且作為避險工具目前定價（低溢價、低波動）並未過熱；但信心受限於：(1) Fed 2027 點陣圖是否真如市場預期尚未由本次報告之後資料確認；(2) 分析師評等、CFTC 最新部位、社群情緒三項關鍵數據本次皆無法取得，降低判斷把握度；(3) 日圓干預屬尾部風險，雖權重有限但無法完全排除。</p>
+<p>BULL ROUND 1 COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">🐻 空方 (Bear)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Bear case round 1 — UUP</h1>
+<h2>Thesis (1 sentence)</h2>
+<p>UUP 目前是在「最擁擠交易」(BofA FMS ~25%)、RSI 超買邊緣 (70.62) 且緊貼 52 週高點 ($30.53) 的位置上，為一個已被市場充分定價、carry 成本偏高 (0.75% 費用率) 且單一因子集中 (EUR 權重 ~57.6%) 的美元多頭部位，此刻加碼或新進場作為總體避險工具，風險報酬並不划算，動能一旦轉弱回檔空間遠大於上檔空間。</p>
+<h2>Demand / market risks</h2>
+<p>UUP 並非公司，無「需求」可言，但作為美元多頭部位，其「需求」等同市場對美元的押注意願，而這個押注已經非常擁擠。Axios (2026-12-17) 與 BofA 基金經理人調查顯示，約 25% 受訪者將「做多美元」列為當前最擁擠交易；DXY 已連續 7 週上漲、觸及 21 個月高點，YTD 報酬 +10.16%，有望創 2015 年以來最佳年度表現 (Axios)。歷史上擁擠部位一旦遇到數據或 Fed 語氣轉向，回檔速度往往快於建倉速度。此外，news.md 指出日本財務大臣 Katayama (2026-12-11) 已公開表態準備干預匯市，USD/JPY 貼近 161 高風險區；JPY 在 DXY 權重約 13.6%，一旦實際干預，將直接且快速壓低 UUP。ECB 的「本輪升息終點」敘事 (XTB, 2026-12-17) 也意味著，一旦 Fed 自身的鷹派路徑不如市場預期 (ING 僅預期 2027 僅再升息一次，低於市場定價的兩次)，利差驅動的多頭邏輯會同時失去美元與歐元兩端的支撐。</p>
+<h2>Margin / cashflow risks (carry 成本與結構)</h2>
+<p>UUP 淨費用率 0.75%，相較一般貨幣/商品型 ETF 0.4%–0.8% 區間位於偏高端，長期持有單方面侵蝕報酬；且 fundamentals.md 顯示 trailing 股息 0 與 info 另列殖利率 3.11% 互相矛盾，無法確認是否有穩定收益可部分對沖費用成本。基金透過 DX 期貨追蹤指數，存在展期 (roll) 與基差風險，工具未能取得持股明細、AUM 趨勢與資金流 (Yahoo 403 阻擋)，無法驗證近期是否已有資金流出跡象，這是本次評估的重大盲點，應視為保守看待的理由而非看多理由。市價對 NAV 溢價 +0.46%，意味著此刻買入已比淨值貴，增加進場成本。</p>
+<h2>Valuation risk</h2>
+<p>UUP 無 EPS/P/E 可用，以技術性支撐/壓力位替代估值錨點：<br />
+- Bear：若動能減弱、價格回測 MA50 $29.48，較現價 $30.49 下跌約 -3.4%。<br />
+- Base-bear：若回測 MA200 $28.38，下跌約 -6.9%。<br />
+- Worst：若結構性跌破關鍵支撐 $28.84 (2026-11-04 低點)，較現價下跌約 -5.4%，且同時跌破 MA50 與布林下軌，代表上升趨勢結構失效，回到 10 月整理區間 ($28.6–$29.25)，較現價潛在下跌逾 -6%~-7%。<br />
+三個情境皆落在目前「52 週高點 -0.13%」的極窄安全邊際之內，顯示上檔空間有限、下檔空間明顯更大。</p>
+<h2>競爭 / 法規威脅</h2>
+<p>日本財務省明確的匯市干預威脅是最直接的「監管」風險，一旦落地可快速且非線性地打擊 UUP (JPY 權重 13.6%)。更結構性的威脅是美元「避險地位」本身的侵蝕：news.md 與 sentiment.md 均引用背景研究 (Brookings 關稅侵蝕避險溢價、S&amp;P Global「美元全球避險地位可能正在滑落」)，指出關稅不確定性、財政赤字與 Fed 獨立性疑慮正在削弱美元的避險屬性。這對「UUP 作為投資組合避險工具」的核心假設構成威脅——若真正的風險規避事件發生，美元可能不再像過去一樣可靠地走強，使 UUP 在最需要發揮避險功能時表現不如預期。</p>
+<h2>Tactical (technical)</h2>
+<p>關鍵跌破位：MA20 $30.01 (短線轉弱)，MA50 $29.48 / BB 下軌 $29.45 (中期轉弱)，結構性失效位 $28.84。RSI14 = 70.62，近 10 日在 66–76 間反覆觸頂回落，顯示價格多次嘗試突破但動能未能有效延續；MACD histogram 自 12-03 高點 +0.030 收斂至 +0.022，動能邊際轉弱。12-18 上漲日成交量僅 1.74M，為 10 日均量 (2.70M) 的 0.64 倍，而 12-17 下跌日成交量達 3.55M，量價結構呈現「跌有量、漲無量」的初步派發 (distribution) 跡象。價格緊貼 52 週高點 $30.53 與布林上軌 $30.57 (%B 0.93) 整理逾一週未能有效突破，突破失敗風險不低。</p>
+<h2>Rebuttal to bull round 0</h2>
+<p>本輪無前序 bull 報告可供逐點反駁 (daily/2026-12-20/UUP/debate/round_0_bull.md 不存在)。預先回應可預期的多方論點：<br />
+- 預期多方論點：「Fed 鷹派、利差支撐美元，趨勢完整 (多頭排列、黃金交叉)。」<br />
+  反駁：鷹派路徑已被 ECB 評論與 Reuters 民調 (美元走弱預測被推遲到 2027) 等多重來源確認「大致已被市場定價」；一旦點陣圖不如預期鷹派 (ING 觀點)，或擁擠部位開始獲利了結，趨勢可在短期內迅速逆轉，而目前技術面已出現動能收斂與量價背離的早期訊號。</p>
+<h2>Confidence</h2>
+<p>5/10。方向性論點 (擁擠部位、JPY 干預風險、動能收斂) 有新聞與技術面數據支持，但本次 AUM/資金流/機構持倉/CFTC 最新部位數據全數缺失 (Yahoo 403)，且目前趨勢結構仍完整 (均線多頭排列、未跌破任何支撐)，故不宜給出更高信心的空方判斷，僅能定位為「逢高避險、不宜追高」的中性偏空論述。</p>
+<p>BEAR ROUND 1 COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 4 — 風險辯論 (Risk debate)</summary>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">⚡ 進攻 (Aggressive)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Aggressive risk view — UUP</h1>
+<h2>Where trader is too cautious</h2>
+<ul>
+<li>方案完全放棄現價進場，但技術結構其實完整：MA20/MA50/MA200 多頭排列、黃金交叉已確立，三線齊揚，空方唯一的理由是「貼近52週高點」。等拉回到 $29.48–$30.01 的劇本，若突破 $30.53 直接走強，這段拉回可能永遠不會發生，等於主動放棄這段 alpha。</li>
+<li>以 $28.84 做結構止損（約 11 倍 ATR、-5.4%）本身合理，不建議收緊；但配上 0.5% 的極小 sizing，等於承擔了相對寬的止損距離卻只拿到微量曝險，risk budget 用得沒效率——止損寬度已經為了避免雜訊洗出，仓位理應相應放大才能讓風險預算打平。</li>
+<li>R:R 0.67（以現價算）是用最保守的 Target $31.60 算出來的；若 $30.53 有效放量突破，目標理應上修（DXY 21個月高點動能、MA200 擴張空間），而非沿用「信心低、僅供參考」的保守目標。</li>
+<li>催化劑（1月CPI、1/27 FOMC）就在 5-6 週內，不是模糊的「未來」；等到那之後才行動，等於放棄在催化劑前卡位的時間價值。</li>
+</ul>
+<h2>Recommended adjustments</h2>
+<ul>
+<li>Size：Small (0.5%) → Medium (1.5%–2%)。理由：20日年化波動率僅 6.85%，是低波動環境，即使放大 3-4 倍，組合層面日波動貢獻仍可控。</li>
+<li>Stop：維持結構止損 $28.84 不變（不收緊，避免雜訊洗出）；但新增部位可設戰術性分層止盈/減碼點在 $29.75（MA20-MA50中位數），用於部分獲利了結，而非全倉等單一止損。</li>
+<li>Entry：現在即可分批進場（例如 50% 現價 $30.49 建立，另 50% 保留給 $29.48–$30.01 拉回），而非全額等拉回；若拉回不至、直接突破，不會整段踏空。</li>
+<li>Consider：用 call spread 做槓桿化的上行表達——Buy $30.5 / Sell $32 call spread，expiry 約 2027-01-29（涵蓋 1/27 FOMC 後反應），以少量權利金換取上行曝險，不佔用主倉位的風險預算。</li>
+</ul>
+<h2>Asymmetry argument</h2>
+<p>現股方案：以 Medium 倉位、$28.84 止損計，單股風險約 $1.65（-5.4%）；Target $31.70 對應約 $1.21（+4%）；若突破後目標上修至 $32+，upside 可達 $1.5 以上。Ratio 約 1.0–1.3，不算誇張但也不差，且忽略了「等待落空」的機會成本。Call spread 版本：權利金估約 $0.30/股，最大損失即權利金（名目極小），到期滿額 payoff 約 $1.20-$1.50，Ratio 約 4–5 : 1，是遠優於現股方案的不對稱結構。</p>
+<h2>What I'd push for</h2>
+<p>現價先建倉 50%、Medium 倉位（1.5%-2%），結構止損維持 $28.84 不動；同時以小額權利金開 $30.5/$32 call spread（覆蓋 1月 FOMC）做槓桿化上行表達，讓帳戶在不放棄現有動能的前提下，把尾部損失鎖死在權利金範圍內，避免「信心低」變成「完全空倉錯過突破」。</p>
+<p>AGGRESSIVE VIEW COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-blue-700 mb-2">🛡️ 保守 (Conservative)</h4>
+          <div class="agent-prose text-sm bg-blue-50 p-3 rounded border border-blue-200"><h1>Conservative risk view — UUP</h1>
+<h2>Where trader is too aggressive</h2>
+<ul>
+<li>停損 $28.84 相對結構合理，但換算為 11 倍 ATR14（$0.148），屬於「寬停損」設計：一旦真的觸發，單股虧損已達 $0.64–$1.65（視進場價 $29.48–$30.49 而定），即 2.2%–5.4%，遠大於日常波動容忍度，代表一旦走到那裡，虧損已不小，不是「小雜訊」。</li>
+<li>計畫只規範「新增部位」用 Small (0.5%)，卻沒有對「既有避險部位」設定任何停損/減碼規則。若日本財務省真的進場干預（12-11 已明確警告），既有部位一樣會受傷，但提案完全沒有處理既有部位的下檔保護，是明顯缺口。</li>
+<li>信心上調觸發（站上 $30.53 + 量能 &gt;2.70M）允許小量試單進場，但此時 R:R 依提案自述仍偏低（~0.67 倍），等於承認「寬鬆追價」邏輯存在，建議從觸發條件中直接拿掉，而非僅「不作為主要依據」。</li>
+</ul>
+<h2>Tail scenarios</h2>
+<ul>
+<li>Scenario A（機率約 30–35%，參照 ING 看法 vs 市場計價 2 次升息）：2027-01-27 FOMC 若僅暗示 1 次升息或偏鴿，利差敘事瓦解 → UUP 快速回落至 MA50 $29.48 甚至 MA200 $28.38，單股虧損約 $1.0–$2.1（3.4%–6.9%）。</li>
+<li>Scenario B（機率約 15–20%）：日本財務省實際進場干預（非僅口頭）→ USD/JPY 急跌，雖 JPY 僅佔 DXY 約 13.6% 權重，但伴隨避險性美元賣壓外溢，UUP 可能跳空跌破 BB 下軌 $29.45，跳空可能使停損滑價（slippage）放大實際虧損。</li>
+<li>Scenario C（機率約 20%）：擁擠交易回檔。BofA 調查 25% 經理人視做多美元為最擁擠交易，CFTC 部位資料缺失、無法驗證極端程度，任何風險情緒轉向（非美元因素）都可能引發獲利了結賣壓，12-17 已見「跌有量、漲無量」派發跡象。</li>
+<li>Scenario D（機率約 10–15%）：ECB 並非真的週期終點，歐元（DXY 權重 57.6%，主導因子）反彈 → UUP 承壓，此情境提案未討論。</li>
+</ul>
+<h2>Recommended adjustments</h2>
+<ul>
+<li>Size：既有 Small (0.5%) 對新增部位已屬保守，維持 Small，不建議因單純突破 $30.53 就上調至 Medium；上調需同時滿足「量能 + 隔日未回落」雙重確認。</li>
+<li>Stop：新增部位除 $28.84 結構停損外，建議於 MA50 $29.48 設置「減碼一半」的軟停損，而非全部等到 $28.84 才處理，降低尾端滑價風險。</li>
+<li>既有避險部位：建議補上明確的「跌破 $28.84 或日本實際干預 → 減碼既有部位 X%」規則，不應只對新增部位設防。</li>
+<li>Entry：同意等拉回確認，不追價。</li>
+</ul>
+<h2>Position-level $ risk</h2>
+<p>以提案回測中位數進場 $29.75、停損 $28.84 計：單股虧損 $0.91（約 3.1%）。報告缺少總 NAV / 部位股數，無法換算絕對美元與佔 NAV 百分比，此為揭露缺口。以新增部位 Small (0.5%) 計，對整體 NAV 的邊際虧損貢獻約 0.5% × 3.1% ≈ 0.016%，屬可接受範圍；但既有避險部位因缺乏停損規則，其下檔曝險無法評估，是真正風險所在。</p>
+<h2>What I'd push for</h2>
+<p>維持 HOLD、不在 $30.49 追價的大方向正確且已屬保守，我要推的調整是：補上既有避險部位的明確下檔規則（跌破 $28.84 或日本實際干預即減碼），並在 MA50 $29.48 設軟性減碼點，不要讓新增部位的保守紀律掩蓋既有部位無防護的事實；同時將「突破 $30.53 可上調信心」的條款綁定更嚴格的量能確認，避免在擁擠交易尾聲追高。</p>
+<p>CONSERVATIVE VIEW COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">⚖️ 中立 (Neutral)</h4>
+          <div class="agent-prose text-sm bg-slate-100 p-3 rounded border border-slate-300"><h1>Neutral risk view — UUP</h1>
+<h2>Points of agreement (both sides)</h2>
+<ul>
+<li>現價 $30.49 不追價：R:R 僅 0.67，雙方皆同意，應維持等拉回 $29.48–$30.01 的進場邏輯。</li>
+<li>結構停損 $28.84 維持不動，不改用 ATR 倍數的緊停損，避免被日常雜訊洗出。</li>
+<li>信心維持 LOW，新增部位規模本就該保守，核心方向判斷（趨勢完整、EUR 主導 DXY）不受爭議。</li>
+</ul>
+<h2>Aggressive overreach</h2>
+<ul>
+<li>Where：主張現價先建倉 50%、並把 Size 一次拉到 Medium (1.5%–2%)。</li>
+<li>Why：忽略提案自己算出的現價 R:R 0.67（低於門檻），以「拉回可能不會發生」的假設性機會成本，去覆蓋已驗證的進場不利事實，屬追高 FOMO 偏誤；把「停損寬=風險預算沒用滿」等同於「該加碼」，但 Size 小本是因為 conviction LOW（獨立理由），不是單純停損寬度的函數，兩者被混為一談。</li>
+</ul>
+<h2>Conservative overreach</h2>
+<ul>
+<li>Where：主張把「突破 $30.53 可上調信心、小量試單」的條款直接拿掉。</li>
+<li>Why：提案本身已標註此路徑 R:R 偏低、僅供小量試單參考，風險已被 Size 本身限制在極小曝險；全面移除等於放棄低成本的上緣選擇權（optionality），對已有雙重確認（量能+結構未破）的情境過度緊縮，屬防禦性偏誤而非風險驅動。</li>
+</ul>
+<h2>Balanced adjustment proposal</h2>
+<ul>
+<li>Size：新增部位維持 Small 區間但略上調至 0.75%（非 0.5% 也非 1.5–2%），理由：conviction LOW 是獨立約束，不因停損寬度調整；另可用極小權利金（≈0.1% NAV）買 $30.5/$32 call spread 作衛星部位，捕捉突破不對稱上行，不佔核心風險預算。</li>
+<li>Stop：核心倉位維持結構停損 $28.84；新增採納保守方的 MA50 $29.48 軟性減碼點（減碼 50%），降低尾端滑價風險。</li>
+<li>Entry：維持等拉回 $29.48–$30.01 分批進場，不在現價追價；突破 $30.53 + 放量的小量試單條款保留，不刪除。</li>
+<li>Hedge：補上既有避險部位的明確下檔規則——跌破 $28.84 或日本財務省實際干預 → 既有部位減碼，填補揭露缺口。</li>
+<li>Time horizon：1–3 個月，以 2027-01 CPI 與 FOMC 為重新評估節點。</li>
+</ul>
+<h2>Net $ risk if stop hits</h2>
+<p>假設 NAV = $500,000（報告未提供實際 NAV，此為示意值）。核心部位 0.75%×NAV=$3,750，進場 $29.75、停損 $28.84：單股虧損 $0.91（3.1%）→ 約 $115（NAV 的 0.023%）。衛星 call spread 權利金預算 $500，最大損失即權利金 $500（NAV 的 0.1%）。合計最大風險約 $615（NAV 的 0.12%）。</p>
+<h2>Net $ upside at T1 / T2</h2>
+<p>核心部位至 T1 $31.60：約 $233；至 T2 $31.70：約 $246（同一 NAV 假設下）。call spread 若到期滿額，另有約 $2,000–$2,400 槓桿收益（NAV 0.4%–0.5%），風險鎖在權利金內。</p>
+<p>NEUTRAL VIEW COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <script>
+    (function() {
+      var d = {};
+      if (!d.dates) return;
+      var traces = [
+        {x: d.dates, y: d.close, name: 'Close',  line: {color: '#1f2937', width: 2}},
+        {x: d.dates, y: d.ma20,  name: 'MA20',   line: {color: '#0ea5e9', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma50,  name: 'MA50',   line: {color: '#f59e0b', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma200, name: 'MA200',  line: {color: '#ef4444', width: 1, dash: 'dash'}}
+      ];
+      var layout = {
+        margin: {l: 50, r: 20, t: 10, b: 40},
+        legend: {orientation: 'h', y: -0.15},
+        xaxis: {showgrid: false},
+        yaxis: {title: '價格 ($)'}
+      };
+      Plotly.newPlot('chart-UUP', traces, layout, {displayModeBar: false, responsive: true});
+    })();
+  </script>
+
+</section>
+
+
+<section id="ticker-SH" class="mb-10 bg-white rounded-lg shadow overflow-hidden">
+
+  <div class="flex items-start justify-between p-6 border-b border-slate-200 verdict-HOLD">
+    <div>
+      <h2 class="text-3xl font-bold">SH</h2>
+      <p class="text-sm mt-1 opacity-80">ProShares Short S&P500 ETF</p>
+    </div>
+    <div class="text-right">
+      <div class="text-4xl font-bold">HOLD</div>
+      <div class="text-sm opacity-80 mt-1">REJECT</div>
+    </div>
+  </div>
+
+  <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">價格 + 技術指標 (2 年)</h3>
+      <div id="chart-SH" style="height: 380px;"></div>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-bold mb-2">最終決策 (Final decision)</h3>
+      <div class="agent-prose text-sm bg-slate-50 p-4 rounded border border-slate-200">
+        <p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Final decision — SH as of 2026-12-20</h1>
+<h2>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></h2>
+<h2>Verdict</h2>
+<p>REJECT</p>
+<h2>Final trade card (if not REJECT)</h2>
+<p>不適用。SH 不在 <code>held_tickers.txt</code>，屬新倉（A 框架）；本次不建立部位，故無 Entry / Stop / Target / Size。第一行 HOLD 的意思是「不動作」，不是「續抱既有部位」。</p>
+<h2>Dealbreaker</h2>
+<ol>
+<li><strong>價位輸入未經核實。</strong> Yahoo 直連遭 proxy 403，SH 的收盤價、MA、ATR、支撐壓力全部來自快取。激進方 3.6 倍 R:R 的分母只有 $0.56（-1.7%，小於 1 ATR），快取只要偏差幾毛錢，風報比就不成立。</li>
+<li><strong>沒有方向性優勢。</strong> research manager 判定 NEUTRAL、信心 LOW（6/10 對 5/10）；短線動能轉弱（MACD 柱狀體翻負、跌破 MA20、RSI 69.5 → 47.5）。</li>
+<li><strong>時間站在對面。</strong> 至 2027-01-26/27 FOMC 有五週催化劑空窗，年末季節性偏多大盤，SH 的結構性耗損（3 年年化 -9.33%、費用率 0.88%）持續扣血。</li>
+<li><strong>工具不對。</strong> 三方都同意選擇權的凸性優於 SH 的線性 -1x；真要尾部保護，SH 不是首選。</li>
+</ol>
+<h2>Risk debate adjudication</h2>
+<ul>
+<li>Aggressive's strongest point: 停損距離僅 1.7%，即使放大部位，觸停損的金額仍極小；量縮回檔（0.66x 10 日均量）確實沒有出貨跡象。</li>
+<li>Conservative's strongest point: 真正的風險不在停損金額，而在停損位本身是否可信；且 SH 只對沖大盤 beta，對 AI 融資這個特定因子覆蓋有限，容易產生「已對沖」的錯覺。</li>
+<li>Net: I weight conservative more here because 激進方把「技術面乾淨」與「總經數據髒」切開是選擇性引用，market.md 的警語涵蓋全部數字。中性方的 0.75%–1% NAV 折衷雖然合理，但以該規模、+6% 的目標計算，最佳情境只貢獻約 0.06% NAV，不值得在未核實價位上執行。我只採納保守方的「不進場」，不採納其 $33.96 收緊停損的建議（等於保證被雜訊洗出）。</li>
+</ul>
+<h2>論點支柱</h2>
+<table>
+<thead>
+<tr>
+<th>支柱</th>
+<th>當初的預期</th>
+<th>現況</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 基建融資壓力擴散為系統性下跌</td>
+<td>Nscale ramp-down、Nvidia 承諾縮減引發 S&amp;P 500 連鎖賣壓</td>
+<td>12-16 至 12-18 據報反彈 +4.4%（另有 +3.2% 說法）；保證金額 95 億 vs 35 億 USD 互相矛盾</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>升息與殖利率壓縮估值</td>
+<td>12-09 FOMC 升至 4.00%-4.25%，10 年期約 4.96%</td>
+<td>日期與方向可查，但下一個硬性事件在五週後</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>技術支撐帶有效</td>
+<td>守住 $33.45–$33.96，站回 MA20 $34.55</td>
+<td>價格仍在 MA50 / MA200 上方，但已跌破 MA20、動能翻負；數字為快取</td>
+<td>觀察中</td>
+</tr>
+<tr>
+<td>NAV 折價收斂 +1.5% 緩衝</td>
+<td>折價 1.45% 回補</td>
+<td>34.01 × 1.0142 ≈ 34.49，NAV 疑為 12-17 舊值，屬時點錯置</td>
+<td>已失效</td>
+</tr>
+</tbody>
+</table>
+<p>四根支柱只有一根成立，且該支柱缺乏近期催化劑，不足以支撐新倉。</p>
+<h2>論點失效條件</h2>
+<p>以下為「重新考慮 SH 對沖」這個想法本身的論點紀律，與價格停損無關。<br />
+- 若官方數據證實 S&amp;P 500 在 12-16 至 12-18 漲幅 ≥ 3% 且 12-31 收盤再創新高，「融資壓力擴散」支柱失效 → 不再重啟評估。<br />
+- 若 SH 以核實後報價收盤跌破 $33.45，且 MA50 仍在 MA200 之下，技術支柱失效 → 維持不進場。<br />
+- 若 2027-01-27 FOMC 未升息或撤回「2027 年至少再升兩次」的指引，升息支柱失效 → 整個論點作廢。</p>
+<h2>Monitoring trigger</h2>
+<p>價格來源恢復、以官方報價重新核對後，若同時出現下列任兩項，重新送審（屆時優先評估 SPX / SPY 價外 put，其次才是 SH）：<br />
+- SH 收盤站回 MA20 $34.55，且成交量 ≥ 10 日均量。<br />
+- VIX 收盤 ≥ 25。<br />
+- 官方文件或公司公告證實新的 neocloud 違約或融資削減。</p>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2026-12-21 — Nasdaq-100 年度重組生效</li>
+<li>2026-12-24 — NYSE 提前收盤（待交易所公告核實）</li>
+<li>2026-12-25 — 美股休市</li>
+<li>2026-12-28 至 12-31 — 年末 window dressing / tax-loss selling</li>
+<li>2027-01 初 — 12 月 CPI 與就業數據（日期待 BLS 公告核實）</li>
+<li>2027-01-26/27 — FOMC，本次評估的終點</li>
+</ul>
+<p>FINAL DECISION COMPLETE</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="px-6 pb-6">
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">投資計劃 (Research manager)</summary>
+      <div class="agent-prose p-4 text-sm"><h1>Investment plan — SH as of 2026-12-20</h1>
+<h2>Directional stance</h2>
+<p>NEUTRAL — conviction LOW（僅作為既有多頭部位的戰術性對沖，不作為方向性做空大盤的押注）</p>
+<h2>Crux of debate</h2>
+<ol>
+<li>Crux 1：AI 基建融資壓力（Nvidia 10-Q 承諾由 360 億降至 320 億 USD、Nscale 12-10 啟動 ramp-down）會不會擴散成 S&amp;P 500 的系統性下跌，還是像 12-16 至 12-18 反彈（據報 +4.4%）所顯示的，只是輪動？關鍵數字都只有二手來源，而且彼此矛盾（保證金額 95 億 vs 35 億 USD）。</li>
+<li>Crux 2：從 12-21 到 2027-01-26 FOMC 這段近五週的空窗期，有沒有足以推動 SH 的催化劑？年末季節性與 Nasdaq-100 重組偏多大盤，對 SH 不利。</li>
+<li>Crux 3：SH 守不守得住 $33.45–$33.96 支撐帶。跌破的話，下看 $31.83–$31.64；站回 MA20 $34.55 的話，可重新挑戰 $36.05–$36.12。</li>
+</ol>
+<h2>Where the bull is right</h2>
+<ul>
+<li>宏觀風險有具體日期可查：12-09 FOMC 升息至 4.00%-4.25%，並指引 2027 年至少再升兩次；10 年期殖利率約 4.96%。這是可驗證的估值壓力。</li>
+<li>技術結構還沒破壞：價格仍在 MA50（$33.47）與 MA200（$33.76）之上，12-18 是量縮回檔（0.66x 10 日均量），沒有出貨量。</li>
+<li>停損距離清楚（$33.45，約 -1.7%，比 1 ATR 還小），風險可控。</li>
+<li>正確界定 SH 為有時間窗口的戰術工具，而非長期持有。</li>
+</ul>
+<h2>Where the bear is right</h2>
+<ul>
+<li>結構性耗損是事實：3 年／5 年年化 -9.33%／-6.08%，費用率 0.88%。盤整行情對 SH 不利。</li>
+<li>短線動能轉弱：MACD 柱狀體由 +0.147 翻負至 -0.046，價格跌破 MA20，RSI 由 69.5 降到 47.5。</li>
+<li>催化劑空窗：本週流動性偏薄，下一個硬性總經事件在五週之後。</li>
+<li>SPX put 的凸性優於 SH 的線性 -1x，作為尾部對沖效率更高。這點合理，但「聰明資金轉向選擇權」屬於推測。</li>
+</ul>
+<h2>雙方證據缺陷</h2>
+<ul>
+<li>多方所稱「1.45% NAV 折價可收斂」很可能是資料時點錯置：34.01 × 1.0142 ≈ 34.49，與 NAV 34.5101 幾乎相同，NAV 疑似是 12-17 的舊值。這項 +1.5% 緩衝應予剔除。</li>
+<li>空方引用「68% 散戶視為買點」反對 SH，但按其本身的逆向邏輯，這反而偏向 SH，論證自相矛盾。</li>
+<li>fundamentals.md 寫「現價低於 MA200 -0.7%」有誤，應以 market.md 的 +0.7% 為準。</li>
+</ul>
+<h2>Net verdict (3-5 sentences)</h2>
+<p>雙方信心分別為 6/10 與 5/10，落在雜訊範圍內，沒有壓倒性勝方。多方的宏觀論點方向成立，但核心數據多為單一或矛盾的二手來源，折價論點又疑似資料錯置。空方的耗損與動能論點可驗證，但「市場將續漲」同樣缺乏硬性催化劑支撐。SH 現價位於支撐帶上緣、均線糾結區，風險報酬大致對稱。因此判定 NEUTRAL：只有已持有大盤多頭曝險、需要保護的帳戶，才適合以小部位對沖，不宜把 SH 當作方向性做空。</p>
+<h2>What would change the verdict</h2>
+<ul>
+<li>上行觸發（轉向 LONG SH）：收盤站回 MA20 $34.55 且放量；或官方核實 AI 融資缺口擴大（新的 neocloud 違約／削減）；VIX 收盤重回 25 以上。</li>
+<li>下行觸發（轉向 SHORT_OR_AVOID）：收盤跌破 $33.45，且 MA50 未能上穿 MA200；年末反彈延續、S&amp;P 500 重測前高。</li>
+<li>關鍵監測數據：官方 VIX 收盤值與 S&amp;P 500 12-18 實際漲幅的核實；Nscale／neocloud 2027 Q1 的融資進度；2027 年 1 月初的 CPI 與就業數據。</li>
+</ul>
+<h2>Position-sizing guidance (qualitative, not advice)</h2>
+<ul>
+<li>中性、低信念：不建立方向性新部位。</li>
+<li>若用於對沖既有多頭：建議以小比例（四分之一至半個標準對沖比例）建立，並嚴守 $33.45 邏輯停損。</li>
+<li>上行觸發成立：可提高到中等對沖比例（仍屬 MEDIUM 信念）。</li>
+<li>下行觸發成立：應減碼或出場。</li>
+<li>需要尾部保護時，可考慮以選擇權替代 SH，以降低線性耗損。</li>
+</ul>
+<h2>Time horizon</h2>
+<p>天至數週：最長以 2027-01-26/27 FOMC 為評估終點。SH 不適合跨季持有；若觸發條件在兩至三週內未出現，應重新評估是否續抱，以免耗損累積。</p>
+<p>INVESTMENT PLAN COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">交易提案 (Trader)</summary>
+      <div class="agent-prose p-4 text-sm"><p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h1>Trade proposal — SH as of 2026-12-20</h1>
+<h2>Direction</h2>
+<p>AVOID（無新方向性部位）／若已持有既有大盤多頭曝險，可視為小比例戰術性對沖的 HOLD-SIZE 建議。</p>
+<h2>Setup</h2>
+<p>不提供進場價位帶、停損、目標價。</p>
+<p>理由：<br />
+1. research manager 的裁決為 NEUTRAL、信心度 LOW，雙方信心分數（6/10 vs 5/10）落在雜訊範圍內，沒有壓倒性勝方，本質上不構成方向性交易訊號。<br />
+2. market.md 本身註明：Yahoo 直連本次工作階段遭 proxy 403 拒絕，價格與技術指標皆來自快取（非即時重新核對），VIX 收盤值、S&amp;P 500 12-18 漲幅（4.4%／+3.2%）、Nvidia 10-Q 保證金額（95億 vs 35億 USD）等關鍵數字均為單一或互相矛盾的二手來源。在關鍵輸入未經核實的情況下，列出精確進場 / 停損 / 目標價位會製造虛假精確度，不符合「不得憑空捏造價位」的原則。<br />
+3. fundamentals.md 另指出 allTimeHigh、配息率等欄位內部矛盾，且多數端點因代理阻擋而缺失，資料完整度不足以支撐量化風報比計算。</p>
+<p>因此依規則：NEUTRAL 情境下且輸入資料品質不可靠時，本提案不產出 Entry / Stop / Target / R:R，僅作 AVOID（或既有部位 HOLD）建議。</p>
+<h2>Sizing</h2>
+<p>不適用新倉。若帳戶已持有大盤多頭曝險並需要戰術性對沖，可考慮四分之一至半個標準對沖比例（對應 Small，約 0.5% NAV），嚴守 investment_plan.md 所列邏輯停損 $33.45（惟此價位同樣來自未核實快取，執行前應以官方即時報價重新確認）。不建議以 SH 作為尾部保護的主力工具；選擇權（如 SPX put）凸性更適合對沖極端下行。</p>
+<h2>Time horizon</h2>
+<p>天至數週；最長以 2027-01-26/27 FOMC 為評估終點。不適合跨季持有，兩至三週內若無觸發條件應重新評估。</p>
+<h2>Trigger</h2>
+<p>等待以下任一條件並以官方核實數據（而非快取）確認後才考慮建立/調整部位：<br />
+- 轉向偏多 SH：S&amp;P 500 收盤重新站回前高、VIX 收盤重回 25 以上，或 Nscale／neocloud 新的融資缺口／違約獲官方證實。<br />
+- 轉向偏空 SH（出場或避免）：S&amp;P 500 延續年末反彈並重測前高、MA50/MA200 未能形成黃金交叉。<br />
+- 在上述任一條件出現前：不新增部位（Enter now 不適用）。</p>
+<h2>Invalidation</h2>
+<ul>
+<li>若官方數據顯示 12-16 至 12-18 反彈（+4.4%）屬實且延續，顯示 AI 融資疑慮只是輪動而非系統性風險，則 SH 作為對沖的理由減弱。</li>
+<li>若 Nvidia/Nscale 融資缺口被證實擴大並引發新一輪系統性拋售，則偏多 SH 的論點增強，但仍須以即時價格重新核算進出場價位，不可沿用本次快取數據。</li>
+<li>价格資料來源（Yahoo 直連）恢復正常前，任何基於本次快取數字的精確交易執行都應視為高風險。</li>
+</ul>
+<h2>Catalyst calendar</h2>
+<ul>
+<li>2026-12-21 — Nasdaq-100 年度重組生效（含 Anthropic 納入），結構性事件，對 SH 方向影響中性。</li>
+<li>2026-12-24 — NYSE 提前收盤（待交易所公告核實）。</li>
+<li>2026-12-25 — 美股休市。</li>
+<li>2026-12-28 至 12-31 — 年末 window dressing／tax-loss selling，可能造成輪動。</li>
+<li>2027-01 初 — 12 月 CPI 與就業數據（確切日期待 BLS 公告核實）。</li>
+<li>2027-01-26/27 — FOMC 會議，為本提案的評估終點。</li>
+</ul>
+<p>TRADE PROPOSAL COMPLETE</p></div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 1 — 四 Analyst 報告</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">基本面 (Fundamentals)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Fundamentals — SH (ProShares Short S&amp;P500) as of 2026-12-20</h1>
+<h2>Executive summary</h2>
+<p>SH 是 ProShares 發行的 -1x 反向 S&amp;P 500 日報酬 ETF，屬於對沖型工具而非公司，沒有營收、獲利或資產負債表可評估；本報告以基金規模、費用率、績效與交易指標替代。目前資料顯示基金淨資產約 9.25億 USD（924.65M USD），費用率 0.88%，最新收盤 34.01（2026-12-18，週五），價格略低於 NAV 34.5101（折價約 1.45%）。此類產品的「估值」不適用 P/E 等公司指標，且長期持有受每日再平衡與波動拖累影響，3 年年化平均報酬 -9.33%，屬於方向性避險或戰術工具，而非價值投資標的。</p>
+<p>資料完整度提醒：本次 Yahoo Finance 多數端點（fast_info、earnings_dates、major_holders、inst_holders、insider、財報三表）因代理伺服器 403 拒絕連線而無法取得，僅 <code>info</code> 指令回傳快取資料，持股明細、資金流向與基金季報均缺失。</p>
+<h2>Revenue &amp; profitability</h2>
+<p>不適用。SH 為 ETF，無營收、毛利、營業利益或淨利。<code>financials</code> 指令回傳空陣列（Yahoo 端點被阻擋，且此類標的本就無損益表）。</p>
+<p>基金層面可得的績效指標（來源 <code>info</code>）：<br />
+- 年初至今報酬（ytdReturn）：-3.93%<br />
+- 近 3 個月報酬：+5.21%<br />
+- 3 年平均年化報酬：-9.33%<br />
+- 5 年平均年化報酬：-6.08%<br />
+- Beta（3 年）：-0.92（與 S&amp;P 500 反向相關，符合設計）</p>
+<p>解讀：這些數字反映的是 S&amp;P 500 在對應期間的下跌走勢，SH 的長期年化為負屬於結構性現象（日報酬再平衡、費用率、持有成本），不應與公司獲利成長做比較。</p>
+<h2>Cashflow &amp; balance sheet</h2>
+<p>不適用。<code>balance_sheet</code>、<code>cashflow</code> 指令回傳空陣列。</p>
+<p>可替代的基金規模資訊：<br />
+- 淨資產（totalAssets / netAssets）：924,654,784 USD，約 0.92B USD（9.25億 USD 等值；以 USD 表示，不使用億）<br />
+- 日均量（3 個月）：10,316,762 股；10 日均量：7,559,370 股；當日量：4,984,609 股<br />
+- 近期量能低於 3 個月均量，當日約為 3 個月均量的 48%</p>
+<p>注意：SH 的「現金流」與「負債」屬於基金內部的衍生性部位（期貨、交換契約等）與再平衡交易，yfinance 無法提供，本報告無法評估其槓桿或交易對手風險。</p>
+<h2>Capital allocation &amp; insider signal</h2>
+<ul>
+<li>配息：<code>trailingAnnualDividendRate</code> 為 0.0，<code>trailingAnnualDividendYield</code> 為 0.0；但 <code>dividendYield</code> 欄位顯示 3.76%、<code>yield</code> 顯示 0.0376。兩者互相矛盾，判定為資料不一致，不採信為實際配息率，標示為待核實。</li>
+<li>買回、資本支出：不適用（ETF 無此概念）。</li>
+<li>內部人交易：不適用。ETF 無內部人申報制度；<code>insider</code> 指令回傳空陣列，無法取得資金流（創設／贖回）資料。</li>
+<li>機構持股：<code>inst_holders</code> 與 <code>major_holders</code> 回傳空陣列，n/a。</li>
+</ul>
+<h2>Valuation</h2>
+<ul>
+<li>本標的無 P/E、EV/EBITDA、P/FCF、P/S 等估值指標，全部標記 n/a。</li>
+<li>價格與淨值關係（以 <code>info</code> 為準）：收盤價 34.01 vs NAV 34.5101，折價約 1.45%（34.01 / 34.5101 − 1）。盤中價差：買價 33.92、賣價 34.03，價差約 0.32%。</li>
+<li>技術位置：現價 34.01 位於 50 日均線 33.466 上方約 1.6%，略低於 200 日均線 33.764（約 -0.7%）；52 週區間 31.64–39.20，現價距低點約 +7.5%、距高點約 -13.2%。</li>
+<li>注意：<code>allTimeHigh</code> 843.52、<code>allTimeLow</code> 31.64 中的 843.52 明顯不合理（疑似未調整之歷史價格或股票分割前資料），本報告不採用歷史最高價做任何判斷。</li>
+<li>同類比較：無 sector median 可得，僅能以「Trading--Inverse Equity」類別定性描述，數字標為 n/a。</li>
+</ul>
+<h2>Key catalysts</h2>
+<ul>
+<li>下次財報：不適用（ETF 無財報）。<code>earnings_dates</code> 指令因代理阻擋而無資料，n/a。</li>
+<li>基金層面事件：S&amp;P 500 指數走勢本身是最主要驅動；SH 的報酬方向與之相反，因此 S&amp;P 500 的重大波動（總經數據、利率政策、財報季）對本標的為直接影響來源。</li>
+<li>基金治理事件（分拆、再平衡規則變更、費用率調整）：本次未取得公告資料，n/a。</li>
+<li>資料時點：<code>regularMarketTime</code> 對應 2026-12-18 21:00 UTC（美東 16:00 收盤），早於本報告日 2026-12-20，無超出 DATE 的資料。</li>
+</ul>
+<h2>Metrics table</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Latest</th>
+<th>YoY</th>
+<th>Sector median (estimate)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基金淨資產（USD B）</td>
+<td>0.92B</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>規模中等，流動性足夠交易但非超大型</td>
+</tr>
+<tr>
+<td>費用率（netExpenseRatio）</td>
+<td>0.88%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>反向 ETF 常見水準，持有成本偏高</td>
+</tr>
+<tr>
+<td>收盤價 / NAV（USD）</td>
+<td>34.01 / 34.5101</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>折價約 -1.45%，與淨值略有偏離</td>
+</tr>
+<tr>
+<td>年初至今報酬（ytdReturn）</td>
+<td>-3.93%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>本年度 S&amp;P 500 偏強時此為負，符合設計</td>
+</tr>
+<tr>
+<td>3 年平均年化報酬</td>
+<td>-9.33%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>長期結構性負報酬，不適合長期持有</td>
+</tr>
+<tr>
+<td>5 年平均年化報酬</td>
+<td>-6.08%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>Beta（3Y）</td>
+<td>-0.92</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>與 S&amp;P 500 強反向，作為避險相關性高</td>
+</tr>
+<tr>
+<td>日均量（3M，股）</td>
+<td>10.32M</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>流動性充足</td>
+</tr>
+<tr>
+<td>當日量 / 3M 均量</td>
+<td>4.98M / 10.32M（約 48%）</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>當日量能偏低</td>
+</tr>
+<tr>
+<td>買賣價差（bid/ask）</td>
+<td>約 0.32%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>盤中成本可接受</td>
+</tr>
+<tr>
+<td>現價 vs 50 日均線</td>
+<td>+1.6%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>短期位於中期均線上方</td>
+</tr>
+<tr>
+<td>現價 vs 200 日均線</td>
+<td>-0.7%</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>仍略低於長期均線</td>
+</tr>
+<tr>
+<td>52 週區間</td>
+<td>31.64–39.20</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>現價位於區間下半段</td>
+</tr>
+<tr>
+<td>配息率</td>
+<td>資料矛盾（0% 或 3.76%）</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>待核實，不採信</td>
+</tr>
+<tr>
+<td>估值（P/E 等）</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>不適用</td>
+</tr>
+</tbody>
+</table>
+<h2>Red flags</h2>
+<ul>
+<li>資料缺口大：Yahoo 多數端點被代理 403 阻擋，持股明細、資金流、基金季報、財報類指令全部無資料，本報告無法確認基金實際持有的期貨與交換契約結構。</li>
+<li>長期結構性負報酬：3 年與 5 年平均年化均為負（-9.33%、-6.08%），每日再平衡與費用率使其不適合長期持有，只適合短期方向性或避險用途。</li>
+<li>配息資料矛盾：<code>dividendYield</code> 3.76% 與 <code>trailingAnnualDividendRate</code> 0 不一致，需核實，不可直接當作收益來源。</li>
+<li><code>allTimeHigh</code> 843.52 疑似未調整歷史價格，若下游直接引用會造成誤判。</li>
+<li>基金規模 0.92B USD 屬中等水準，若市場劇烈反彈，反向 ETF 的部位調整與折溢價可能放大波動，需留意。</li>
+<li>每日再平衡使得報酬不等於 S&amp;P 500 的 -1 倍累積報酬，多日區間內會有偏離（路徑依賴），此為設計特性而非錯誤。</li>
+</ul>
+<p>FUNDAMENTALS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">技術面 (Market / Technical)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Technical — SH as of 2026-12-20</h1>
+<blockquote>
+<p>資料說明：最新交易日收盤為 2026-12-18（2026-12-20 為週日）。Yahoo 直連於本次工作階段遭 proxy 403 拒絕，價格資料來自快取（feed=cnyes, source=cache），ta 指標與 levels 以同一份快取計算。數值未經即時重新核對，使用前請確認。</p>
+</blockquote>
+<h2>Snapshot</h2>
+<p>Price $34.01, MA20 $34.55, MA50 $33.47, MA200 $33.76, RSI14=47.5, MACD hist=-0.046</p>
+<h2>Trend</h2>
+<p>短期趨勢轉為盤整偏弱。價格自 2026-12-15 高點 $36.05 回落至 $34.01（約 -5.7%），目前位於 MA20 ($34.55) 下方 1.6%，但仍在 MA50 與 MA200 上方（分別 +1.6%、+0.7%）。MA200 近一年大致走平（約 $33.76），MA50 持續緩步上升（$33.47），兩者差距僅約 0.9%，MA50 正從下方逼近 MA200，若持續上行可能形成黃金交叉，但目前尚未交叉。</p>
+<p>中期結構偏弱：12 個月報酬 -8.3%，價格距 52 週高點 $39.20 為 -13.2%，距 52 週低點 $31.64 為 +7.5%。整體仍在 52 週區間中下段，屬於區間震盪格局，趨勢強度不足。</p>
+<h2>Momentum</h2>
+<p>MACD 線 0.414 已跌破訊號線 0.461，柱狀體由 12-15 的 +0.147 收縮並於 12-18 翻負至 -0.046，動能由正轉弱，屬於多頭動能衰退初期。RSI14 由 12-15 的 69.5 回落至 47.5，已脫離超買區，位於中性偏弱。</p>
+<p>多週期報酬：1 個月 +0.03%、3 個月 +5.7%、6 個月 +1.8%、12 個月 -8.3%。近三個月的上漲主要來自 12 月初至 12-15 的反彈，已部分回吐。</p>
+<h2>Key levels</h2>
+<ul>
+<li>Resistance: $36.12 (2026-11-20 局部高點), $36.05 (2026-12-15 收盤高，為近期最高收盤), $39.20 (52 週高點，日期未提供)</li>
+<li>Support:    $33.96 (2026-07-29 局部高點，現已位於價格下方，視為轉換後支撐), $33.45 (2026-12-02 局部低點), $33.27 (2026-09-16 局部高點，現為下方支撐), $31.83 (2026-08-13 局部低點), $31.64 (2026-10-06 局部低點，即 52 週低點)</li>
+<li>Stop-loss suggestion (logical, not advice): 跌破 $33.45（最近一次有效支撐，約為現價下方 1.7%）；較寬的參考為 $31.64。</li>
+</ul>
+<h2>Volatility profile</h2>
+<p>ATR14 = $0.65，相當於現價約 1.9% 的單日典型波動，ATR-implied daily move ~$0.65。20 日年化波動率 29.9%（日波動約 1.9%，與 ATR 估計一致）。以 ATR 計算部位規模時，若以 1 ATR 作為停損距離，停損約需 $0.65 以上的緩衝，比照 $33.45 支撐則距離約 $0.56，屬於中等波動水準。</p>
+<h2>Setup</h2>
+<p>中性偏弱（neutral-to-bearish-leaning）。型態上呈現「高點下移後的回檔」：12-15 高點 $36.05 後，形成低點 $34.01（12-18）並仍在 $34 附近整理，價格位於 MA200 附近與 $33.45–$33.96 支撐帶上方。若價格能守住 $33.45–$33.96 區間並重新站回 MA20 ($34.55)，結構可轉為再度測試 $36.05–$36.12 壓力；若跌破 $33.45，則下一個明確支撐為 $31.83–$31.64 區間。</p>
+<p>量能：12-18 成交量 4.99M，為近 10 日均量 7.56M 的 0.66 倍，本次 -1.4% 回檔屬量縮，未見明顯出貨量能放大。</p>
+<h2>Indicators table</h2>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Value</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收盤價 (2026-12-18)</td>
+<td>$34.01</td>
+<td>盤整區間中段</td>
+</tr>
+<tr>
+<td>MA20</td>
+<td>$34.55</td>
+<td>價格位於其下方 -1.6%，短線偏弱</td>
+</tr>
+<tr>
+<td>MA50</td>
+<td>$33.47</td>
+<td>價格位於其上方 +1.6%，MA50 緩升</td>
+</tr>
+<tr>
+<td>MA200</td>
+<td>$33.76</td>
+<td>價格位於其上方 +0.7%，接近長期均線</td>
+</tr>
+<tr>
+<td>MA50 vs MA200</td>
+<td>約 -0.9%</td>
+<td>接近黃金交叉但尚未交叉</td>
+</tr>
+<tr>
+<td>RSI14</td>
+<td>47.5</td>
+<td>中性偏弱，已脫離超買 (12-15 為 69.5)</td>
+</tr>
+<tr>
+<td>MACD</td>
+<td>0.414</td>
+<td>位於訊號線下方</td>
+</tr>
+<tr>
+<td>MACD signal</td>
+<td>0.461</td>
+<td>MACD 線下穿訊號線</td>
+</tr>
+<tr>
+<td>MACD hist</td>
+<td>-0.046</td>
+<td>由正轉負，動能轉弱</td>
+</tr>
+<tr>
+<td>BB %B</td>
+<td>0.33</td>
+<td>布林帶中下段，未觸及上下軌</td>
+</tr>
+<tr>
+<td>BB 上軌 / 下軌</td>
+<td>$36.14 / $32.96</td>
+<td>上軌為近期壓力參考</td>
+</tr>
+<tr>
+<td>% from MA200</td>
+<td>+0.7%</td>
+<td>接近 MA200</td>
+</tr>
+<tr>
+<td>ATR14</td>
+<td>$0.65</td>
+<td>約 1.9% 日波動</td>
+</tr>
+<tr>
+<td>20d 年化波動率</td>
+<td>29.9%</td>
+<td>中等</td>
+</tr>
+<tr>
+<td>1m 報酬</td>
+<td>+0.03%</td>
+<td>持平</td>
+</tr>
+<tr>
+<td>3m 報酬</td>
+<td>+5.7%</td>
+<td>偏強，但已部分回吐</td>
+</tr>
+<tr>
+<td>6m 報酬</td>
+<td>+1.8%</td>
+<td>持平偏弱</td>
+</tr>
+<tr>
+<td>12m 報酬</td>
+<td>-8.3%</td>
+<td>弱勢</td>
+</tr>
+<tr>
+<td>距 52w 高點</td>
+<td>-13.2% ($39.20)</td>
+<td>遠離高點</td>
+</tr>
+<tr>
+<td>距 52w 低點</td>
+<td>+7.5% ($31.64)</td>
+<td>仍在區間中段</td>
+</tr>
+<tr>
+<td>量能 (12-18 vs 10d 均量)</td>
+<td>0.66x</td>
+<td>量縮回檔</td>
+</tr>
+</tbody>
+</table>
+<p>MARKET REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">新聞 (News)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>News — SH as of 2026-12-20</h1>
+<p>資料範圍說明: yfinance news 因 proxy 403 無法取得,本報告所有標題均來自 WebSearch 二手來源,部分日期僅能推定。SH 最新收盤為 2026-12-18 (週五),34.01 USD,-1.42%。SH 為反向標的 (-1x S&amp;P 500),以下「對 SH 影響」指對 SH 股價的方向,「對 S&amp;P 500 影響」指指數方向。</p>
+<h2>Top company-specific headlines (last 14d)</h2>
+<p>SH 為指數反向 ETF,無公司層級新聞。以下列出驅動 S&amp;P 500 / 風險情緒的核心事件 (以 AI 基礎建設為主):</p>
+<ul>
+<li>2026-12-09 — Nvidia 延遲提交的季報 (10-Q) 警示 neocloud 夥伴融資、土地與電力可能延後,承諾金額由 360 億 USD 降至 320 億 USD,並列出最高約 95 億 USD 信用支持保證 (來源: Fortune 報導引述 10-Q; TIKR 則指租賃保證約 35 億 USD,兩者口徑待核)。對 SH 影響: 偏多 (風險情緒轉弱)。對 S&amp;P 500 影響: 偏空。AI 資本開支融資被質疑,是本輪科技股修正的主因之一。</li>
+<li>2026-12-10 — Nscale 因融資未到位,對 Monarch Compute Campus 啟動 managed ramp-down,報導指與 Anthropic 專案暫停相關 (來源: TechCrunch 2026-12-10; Fortune 2026-12-12)。對 SH 影響: 偏多。對 S&amp;P 500 影響: 偏空,AI 基建與半導體當日明顯走弱。</li>
+<li>2026-12-10 — 美股大跌約 3%,AI 疑慮與加息預期同時壓制科技股 (來源: BusinessDay / Zawya 轉引路透)。對 SH 影響: 偏多 (當日明顯受益)。對 S&amp;P 500 影響: 偏空。</li>
+<li>2026-12-18 — 單一來源 (TheStreet 市場快評) 指 S&amp;P 500 自週二收盤至週四上漲約 4.4%,週四單日約 +3.2%,約 92% 成分股上漲,週五為季度 rebalance 與 triple witching (據稱為有紀錄以來最大到期量,Citigroup 估計)。此與 SH 12-18 -1.42% 方向一致。對 SH 影響: 偏空 (反彈壓力)。對 S&amp;P 500 影響: 偏多。Thursday 3.2% 數字僅單一來源,需核對官方收盤。</li>
+</ul>
+<h2>Sector macro</h2>
+<ul>
+<li>2026-12-09 — FOMC 加息 25 bp,聯邦基金區間升至 4.00%-4.25%,為 2026 年第二次加息;會議指引顯示 2027 年至少再加息兩次,部分委員認為可能需要第三次。當日 S&amp;P 500 盤中一度下跌約 1.4%,收盤大致持平;10 年期公債殖利率收於約 4.96%。對 SH 影響: 中性偏多 (鷹派利率路徑為估值壓力來源,但當日收盤已收復)。對 S&amp;P 500 影響: 利率路徑是估值上限。(注意: 部分搜尋結果混入 2025 年降息報導,已排除;主持人為 Warsh 或 Powell 來源不一,未採用。)</li>
+<li>2026-12-04 至 12-10 — VIX 劇烈波動: 12-04 單日大漲至約 21.7 (+17%),12-07 收於約 23.3,12-10 據報約 26 (單日 +26%,未經官方核對)。11 月 20 日盤中高點據報近 40。對 SH 影響: 偏多 (波動率升高時 SH 獲利)。對 S&amp;P 500 影響: 偏空。</li>
+<li>2026-11-25 前後 — 那指 (Nasdaq-100) 盤中一度進入熊市區間 (較 11 月高點跌逾 20%),費城半導體指數單日下跌約 6%。日期與細節來源不一,列為背景。對 SH 影響: 偏多 (已反映於 SH 52 週高點 39.20 的歷史背景)。</li>
+<li>AI 估值與融資風險 (持續性主題) — 市場敘事由「AI 資本開支」轉向「AI 基建融資是否能持續」,neocloud 與晶片股為領跌族群。對 SH 影響: 偏多,只要融資疑慮未解除。反方論點: 部分分析師視為輪動而非崩盤,散戶調查約 68% 認為是買點。</li>
+<li>未查到 12 月關稅或地緣政治重大新事件 (搜尋結果主要為 2025 年舊聞,已排除)。此項為資料缺口,需另行確認。</li>
+</ul>
+<h2>Peer signals</h2>
+<ul>
+<li>NVDA — 10-Q 延遲與 neocloud 融資警示是本期 AI 風險的核心來源,股價當日下跌約 4.9% (12-10 前後,來源 Stocktwits)。</li>
+<li>CRWV / NBIS / SNDK / INTC — Stocktwits 報導第四季跌幅超過 50%,為 AI 基建泡沫擔憂的代表性樣本 (數據為 Stocktwits 統計,需核對)。</li>
+<li>AVGO — 有報導指 Oracle 與 Broadcom 的連續壓力衝擊 AI 交易,時間點不明,僅列為背景。</li>
+<li>SPY / QQQ 方向與 SH 呈反向,12-18 反彈時兩者同步上升 (未另行核對數據)。</li>
+</ul>
+<h2>Forward calendar (next 14d)</h2>
+<ul>
+<li>2026-12-21 (週一) — Nasdaq-100 年度重組生效; 報導指 Anthropic 納入指數。對 SH 影響: 中性 (指數結構性事件,非宏觀)。</li>
+<li>2026-12-21 至 12-23 — 年末流動性偏薄期,本週後半段指數波動通常收斂,但 12 月 triple witching 已過。</li>
+<li>2026-12-24 (週四) — 依慣例 NYSE 提前收盤,日期需以交易所公告為準。</li>
+<li>2026-12-25 (週五) — 聖誕節,美股休市 (本週無交易日)。</li>
+<li>2026-12-28 至 12-31 — 年末 window dressing 與 tax-loss selling 可能造成輪動;實際日程需核對。</li>
+<li>2027-01 初 — 12 月 CPI 與就業報告等數據發布日期本次未查到,需核對 BLS 日程。</li>
+<li>2027-01-26 至 01-27 — FOMC 會議 (已由 Fed 2026-11-12 公告的暫定日程確認)。市場焦點為是否延續加息路徑。對 SH 影響: 若偏鷹派則偏多。</li>
+</ul>
+<h2>Net read</h2>
+<p>本期 14 日新聞淨調性為偏多 SH 但幅度中等,且有明顯的反向修正。前半段 (12-04 至 12-10) 受 AI 融資疑慮、12-09 加息與 VIX 飆升推動,情緒偏空 S&amp;P 500,對 SH 有利; 後半段 (12-16 至 12-18) 則出現單一來源報導的強力反彈 (S&amp;P 約 +4.4%),SH 於 12-18 收於 34.01,距 200 日均線 33.76 僅約 0.7%,距 52 週低點 31.64 約 7.5%,年初至今約 -3.9%。目前最主要的未解風險是 AI 基建融資能否在 2027 年 Q1 補足 (Nscale 目標),以及聯準會在 2027 年 1 月是否延續加息。反向風險為年末季節性偏多與 Nasdaq-100 重組帶來的流動性。整體淨調性: 偏多 SH,幅度中等,但證據品質偏低 (多數為二手來源、部分日期與數字互相矛盾),需以官方數據核對後再作判斷。</p>
+<p>資料品質註記: (1) yfinance news 403 無法取得; (2) VIX 12-10 收盤、Thursday 12-18 +3.2%、Nvidia 10-Q 保證金額、Nscale 細節均為單一或互相矛盾來源,需核對; (3) 未取得 12-21 至 12-31 完整經濟日曆。</p>
+<p>NEWS REPORT COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">情緒 (Sentiment)</h4>
+          <div class="agent-prose text-sm bg-slate-50 p-3 rounded"><h1>Sentiment — SH as of 2026-12-20</h1>
+<blockquote>
+<p>標的性質: ProShares Short S&amp;P500 (SH) 為 -1x 反向 ETF, 報價上漲代表 S&amp;P 500 下跌。本報告以「S&amp;P 500 風險情緒 / 恐懼貪婪」為主軸, 不套用個股分析師評級框架。<br />
+資料缺口: Reddit、StockTwits 無法取得原始貼文 (見下文), 本節以搜尋摘要替代, 信心度降低。</p>
+</blockquote>
+<h2>Analyst consensus</h2>
+<p>不適用 (ETF 無分析師覆蓋)。<code>yf SH rec_summary</code> 與 <code>yf SH recommendations</code> 皆回傳空陣列, 無 buy/hold/sell 分布與評級變動。<br />
+最近一次報價: SH 約 34.60 (2026-12-17 盤中, 下跌 1.07, -2.99%), 52 週區間約 31.64 – 39.20。<br />
+替代指標 (機構/選擇權端): 12/15 Unusual Whales 報導 SPY/QQQ 下跌日 put/call 比升至 1.02, 為 11/20 以來最高。Helene Meisler (12/15) 指出 12/3 equity put/call 為 0.47 (偏樂觀), 月中 total put/call 接近 0.98。</p>
+<h2>Retail social</h2>
+<ul>
+<li>Reddit: <strong>無法取得</strong>。WebFetch 對 r/wallstreetbets 與 r/stocks 的 search.json 皆回傳無法存取錯誤 (非 403/429 型態, 而是 fetch 層級拒絕), 未取得 12 月貼文樣本。WSB 相關搜尋結果多為 2026 年 2 月、3 月舊文, 不可作為 12 月情緒依據。</li>
+<li>StockTwits / X: StockTwits API 因 DNS 無法解析 (api.stocktwits.com) 而跳過, 需由 session 網路設定允許該 host 後方可重試。X 端無可用的 12 月個別貼文摘要。</li>
+<li>媒體與聚合站摘要 (替代來源):</li>
+<li>12/16 InsiderFinance newsletter: Net premium -2.2B USD, put 佔淨流量 70%, 合約數 8.3M, 技術面 RSI 26 (超賣)。</li>
+<li>12/15 Meisler 評論: 情緒「轉為陰鬱但未到看空」。</li>
+<li>12/10 Tickeron (AI 自動化訊號): RSI 於 11/23 脫離超買, 同時 MACD 於 12/10 轉正, 訊號互相矛盾。</li>
+<li>Themes (由媒體摘要歸納, 非 Reddit 原文):</li>
+<li>對 S&amp;P 500 短線下行的對沖需求升高 (put 買盤增加)。</li>
+<li>對 2027 年利率與債務再融資的擔憂 (2026 年多篇報導反覆出現)。</li>
+<li>超賣與反彈的爭論: RSI 超賣被部分解讀為逆向買進訊號。</li>
+<li>Tilt: 整體偏空 (對 S&amp;P 500), 即對 SH 偏多。信心度低, 因缺乏散戶原始樣本。</li>
+</ul>
+<h2>Fear / greed readings</h2>
+<table>
+<thead>
+<tr>
+<th>來源</th>
+<th>日期</th>
+<th>讀數</th>
+<th>備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNN Fear &amp; Greed (Eulerpool 追蹤)</td>
+<td>約 12 月中</td>
+<td>22 (Extreme Fear)</td>
+<td>前收 24, 一週前 31; 非官方頁面, 時間戳不明確</td>
+</tr>
+<tr>
+<td>InsiderFinance (非 CNN)</td>
+<td>12/9</td>
+<td>21 (Extreme Fear)</td>
+<td>非 CNN 指數, 不可直接比較</td>
+</tr>
+<tr>
+<td>CNN (11/20 事件)</td>
+<td>11/20</td>
+<td>14 或 9.7 (來源不一致)</td>
+<td>無法確認哪一值正確</td>
+</tr>
+<tr>
+<td>Put/call (SPY/QQQ 市場)</td>
+<td>12/15</td>
+<td>1.02</td>
+<td>11/20 以來最高</td>
+</tr>
+</tbody>
+</table>
+<p>說明: CNN 官方頁面 (money.cnn.com/data/fear-and-greed) 本次未取得即時數值。各來源讀數不一致, 整體判斷為「恐懼至中性」, 精確數字不可靠。</p>
+<h2>Insider activity</h2>
+<p>不適用 (依任務指示略過; ETF 無個別內部人交易)。</p>
+<h2>Ownership shifts</h2>
+<p>不適用 (依任務指示略過)。</p>
+<h2>Net sentiment score</h2>
+<ul>
+<li>Composite: <strong>偏空 (對 S&amp;P 500) / 對 SH 偏多</strong>, 信心度: <strong>低 (low)</strong>。</li>
+<li>依據: 選擇權 put/call 上升、put 淨流量佔比 70%、CNN 類指數落在極度恐懼區間 (21–22)。反向因素: 技術面超賣與 MACD 轉正, 以及部分資料源 (Eulerpool 31 週前、put/call 0.89 等) 顯示情緒並非極端。</li>
+<li>信心度受限原因: (1) Reddit 與 StockTwits 均未取得; (2) CNN 官方即時值缺失; (3) 不同來源讀數差距大 (21 vs 31); (4) 多數資料為聚合站或 AI 自動生成訊號。</li>
+</ul>
+<p>Divergence flag: <strong>否 (N/A)</strong>。ETF 無分析師評級可比較, 無法判定散戶與分析師方向是否背離。若以選擇權流向與恐懼指數為代理, 兩者同向偏空 S&amp;P 500, 未見明顯背離。</p>
+<h2>資料來源與限制</h2>
+<ul>
+<li>yf rec_summary / recommendations: 空陣列 (Yahoo 主機於此 session 被代理拒絕 403)。</li>
+<li>Reddit search.json (r/wallstreetbets, r/stocks): 無法存取。</li>
+<li>api.stocktwits.com: DNS 解析失敗, 需 session 網路設定允許。</li>
+<li>WebSearch 摘要來源包括: Unusual Whales (2026-12-15)、InsiderFinance newsletter (2026-12-16)、Eulerpool fear index、Tickeron 技術訊號、pro.thestreet.com 市場評論。</li>
+</ul>
+<p>SENTIMENT REPORT COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 2 — Bull vs Bear 辯論</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-green-700 mb-2">🐂 多方 (Bull)</h4>
+          <div class="agent-prose text-sm bg-green-50 p-3 rounded border border-green-200"><h1>Bull case round 1 — SH</h1>
+<h2>Thesis（一句話）</h2>
+<p>在 AI 資本支出融資疑慮未解、Fed 鷹派路徑延伸至 2027、VIX 结构性抬升的宏觀建制下，SH 作為 -1x S&amp;P 500 對沖工具目前價格相對 NAV 折價、技術面站穩中期均線之上，是性價比合理的尾部風險對沖，而非單純「做空大盤」的方向性賭注。</p>
+<h2>驅動因子（支持 SH 走高的宏觀/催化劑，取代個股成長驅動）</h2>
+<ul>
+<li>AI 基建融資裂縫擴大：Nvidia 延遲 10-Q 揭露 neocloud 夥伴承諾金額由 360 億降至 320 億 USD，並列出最高約 95 億 USD 信用保證（fundamentals/news 2026-12-09），顯示 AI 資本開支的融資鏈條存在壓力，一旦擴散將直接壓低 S&amp;P 500 權重最大的科技族群。</li>
+<li>Nscale 已對 Monarch Compute Campus 啟動 managed ramp-down（2026-12-10），顯示融資問題已從「擔憂」進入「實際削減產能」階段，這是基本面而非情緒面的惡化訊號。</li>
+<li>Fed 鷹派路徑未結束：2026-12-09 FOMC 升息 25bp 至 4.00%-4.25%，並指引 2027 年至少再升息兩次，部分委員甚至提及第三次。10 年期公債殖利率已逼近 4.96%，對高估值成長股構成持續性估值壓力。</li>
+<li>波動率結構性抬升：VIX 於 12/4 至 12/10 期間一度由約 18 急升至 26（+26% 單日），11/20 盤中高點近 40，顯示市場對尾部風險的定價明顯提高，有利於 SH 這類反向部位的機會成本下降。</li>
+</ul>
+<h2>護城河（重新定義為「對沖工具的結構可靠性」）</h2>
+<ul>
+<li>Beta（3年）-0.92，與 S&amp;P 500 高度反向相關，方向性暴露明確、無須承擔個股基本面不確定性。</li>
+<li>流動性充足：3 個月日均量 1,032 萬股，買賣價差僅約 0.32%，進出成本低，適合戰術性建倉與調整。</li>
+<li>目前價格 34.01 相對 NAV 34.5101 折價約 1.45%，若折價收斂，單純均值回歸即可貢獻約 +1.5% 的無方向性報酬，這是在不押注大盤方向下的額外緩衝。</li>
+</ul>
+<h2>上行情境（以 S&amp;P 500 走勢替代 P/E 情境分析，因 SH 無估值倍數）</h2>
+<ul>
+<li>基本情境：若未來數週 S&amp;P 500 回落約 5%-10%（對應 AI 融資疑慮擴散但未全面崩盤），SH 在忽略路徑依賴損耗下約對應 +5%～+10%，目標價約 35.7～37.4，較現價 34.01 上漲約 5%～10%。</li>
+<li>樂觀情境：若 AI 基建融資風險全面發酵，疊加 Fed 持續鷹派，重演 11/20 前後那指盤中熊市（較高點跌逾 20%）的情境，SH 有機會回測 52 週高點 39.20，較現價上漲約 +15.3%。</li>
+<li>注意：每日再平衡使多日報酬存在路徑依賴偏離，此處為方向性估算而非精確倍數法，但作為對沖部位的「保護價值」判斷已足夠。</li>
+</ul>
+<h2>催化劑（已排日期）</h2>
+<ul>
+<li>2026-12-21（週一）— Nasdaq-100 年度重組生效，Anthropic 納入指數，指數結構變動可能放大科技權重股波動。</li>
+<li>2026-12-24～12-31 — 年末流動性偏薄期疊加潛在 tax-loss selling／window dressing 輪動，波動率易放大。</li>
+<li>2027-01-26～01-27 — FOMC 會議，若延續鷹派升息路徑，將是對估值的直接壓力測試，對 SH 偏多。</li>
+<li>持續催化：Nscale／neocloud 融資缺口能否在 2027 年 Q1 補上，為 AI 基建股系統性風險的關鍵觀察點。</li>
+</ul>
+<h2>戰術面（技術面）</h2>
+<ul>
+<li>現價 34.01 仍站上 MA50（33.47，+1.6%）與 MA200（33.76，+0.7%），MA50 正緩步逼近 MA200（差距僅約 0.9%），若持續上行有機會形成黃金交叉，技術結構未破壞。</li>
+<li>12/18 回檔 -1.4% 為量縮下跌（成交量僅為 10 日均量的 0.66 倍），未見出貨性放量，顯示拋壓有限，支撐帶 33.45–33.96 具備防守價值。</li>
+<li>RSI14 回落至 47.5（中性），已脫離超買，意味著若宏觀風險再度觸發，上行動能有充足空間，不受超買限制。</li>
+<li>邏輯停損設於 33.45（約 -1.7%），風險可控，ATR14 僅 0.65（約現價 1.9%），適合以明確風控建立戰術性對沖部位。</li>
+</ul>
+<h2>對空方（round 0）的反駁</h2>
+<p>本輪為首輪辯論，尚無既有空方報告可逐點反駁，以下先發制人回應 fundamentals/market 報告中最可能被空方引用的論點：<br />
+- 預期空方論點：「SH 三年、五年年化報酬為 -9.33%／-6.08%，結構性侵蝕，長期持有必虧。」<br />
+  反駁：此為反向 ETF 每日再平衡的已知設計特性，本案並非主張長期持有，而是在當前明確的宏觀催化窗口（AI 融資風險、Fed 鷹派、觸及 52 週低點後的波動率回升）下的戰術性、有時間窗口的對沖部位，與長期持有邏輯無關。<br />
+- 預期空方論點：「12/16-12/18 S&amp;P 500 大漲約 4.4%，顯示市場風險偏好仍強，SH 逆勢而為。」<br />
+  反駁：該數據僅來自單一二手來源（TheStreet），且與 triple witching／季度 rebalance 的技術性買盤重疊，不代表結構性風險已解除；Nscale 產能削減與 Nvidia 10-Q 揭露的融資壓力仍是未解決的基本面問題，反彈後的量縮回檔（12/18）反而支持短線頂部形成。<br />
+- 預期空方論點：「情緒指標矛盾，CNN 恐懼貪婪讀數 21 vs 31 不一致，不可靠。」<br />
+  反駁：即便取保守端讀數（31，中性偏恐懼），搭配 put/call 比率升至 1.02（11/20 以來最高）與 put 淨流量占比 70%，多組獨立代理指標同向指向risk-off，方向判斷一致性足夠支持戰術性加碼。</p>
+<h2>Confidence</h2>
+<p>6/10。宏觀催化劑（AI 融資風險、Fed 鷹派路徑、VIX 結構性抬升）具體且有日期可追蹤，技術面未破壞且折價提供額外緩衝；但多項關鍵數據（Nvidia 10-Q 金額、VIX 收盤值、S&amp;P 大漲幅度）僅為二手或矛盾來源，且 12/18 反彈顯示市場情緒已出現明顯修正，短線上方阻力（36.05-36.12）尚未突破，須靠催化劑兌現才能驗證。</p>
+<p>BULL ROUND 1 COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">🐻 空方 (Bear)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>Bear case round 1 — SH</h1>
+<h2>Thesis (1 句)</h2>
+<p>在當前總經環境下，SH 作為對沖部位的「價格」偏貴且時機不利：結構性長期耗損（3年年化 -9.33%）、季節性與再平衡資金流偏多大盤、且近期恐慌讀數已達極端區間（易現逆向反彈），使 SH 在此刻加碼或續抱的風險報酬明顯不對稱偏空（對 SH 本身不利）。</p>
+<h2>需求 / 市場風險（對沖是否被正確定價）</h2>
+<p>SH 的「需求」等同於市場對下跌保護的需求，而近期資金流向與價格行為顯示此需求正在降溫而非升溫：<br />
+- 12-16 至 12-18，S&amp;P 500 據報自週二收盤上漲約 4.4%，週四單日 +3.2%、約 92% 成分股上漲，SH 同步於 12-18 收跌 -1.42% 至 34.01，顯示市場風險胃納正在恢復。<br />
+- 12-21 Nasdaq-100 年度重組生效（Anthropic 納入）與年末 window dressing / Santa rally 季節性，過去慣例偏多大盤，對 SH 為結構性逆風，且此期間無重大總經數據公布，缺乏催化劑支撐 SH 續漲。<br />
+- 下一個明確總經風險點（FOMC）遠在 2027-01-26/27，中間近五週的真空期對依賴「黑天鵝」才能受惠的 SH 不利。<br />
+- 散戶調查顯示約 68% 認為近期 AI 股拋售是買點而非崩盤起點，顯示空頭敘事尚未形成一致共識，反向操作風險（市場續漲）不低。</p>
+<h2>成本 / 現金流風險（持有 SH 的拖累）</h2>
+<ul>
+<li>費用率 0.88%，屬反向 ETF 常見高水準，長期持有的「保費」成本显著。</li>
+<li>3 年平均年化報酬 -9.33%、5 年 -6.08%，為結構性負值（每日再平衡 + 波動拖累 + 費用），即使 S&amp;P 500 僅持平或緩升，SH 長期持有也會因路徑依賴而侵蝕本金，不是單純「-1倍」。</li>
+<li>折價約 -1.45%（收盤 34.01 vs NAV 34.5101）加上買賣價差約 0.32%，短線進出成本雖可接受，但疊加費用率後，若對沖訊號反覆（如本輪 12月初空轉多），交易成本會快速累積。</li>
+</ul>
+<h2>估值風險（以技術位階替代 P/E）</h2>
+<p>SH 無 P/E 可用，改以支撐/壓力與 52 週區間衡量下檔風險：<br />
+- Bear（偏空 SH）情境：若年末大盤延續反彈並重新測試前高，SH 跌破近期支撐 $33.45 → 下一支撐帶 $31.83–$31.64（52 週低點），較現價 34.01 下跌約 -6.4% 至 -7.0%。<br />
+- Worst（最悲觀）：若市場情緒持續由「極度恐懼」逆轉至貪婪（CNN 類指數 21–22 往往是短線反彈前兆），疊加 Nasdaq-100 重組與年末資金流，SH 可能快速測試 52 週低點 $31.64，且長期結構性年化虧損（-9.33%/-6.08%）會在任何橫盤格局下持續侵蝕價值，形成「雙重虧損」。</p>
+<h2>競爭 / 監管威脅</h2>
+<ul>
+<li>對沖替代品更有效率：SPX/SPY 選擇權（put）或 VIX 相關商品在波動率上升時的凸性優於 SH 的線性 -1x 結構，且本次 put/call 比率已升至 1.02（11/20 以來最高），顯示聰明資金可能已轉向選擇權對沖而非加碼 SH，排擠 SH 的邊際需求。</li>
+<li>反向/槓桿 ETF 向來是監管關注焦點（揭露要求、適合性規範），結構性監管收緊風險雖未在本次新聞中出現具體事件，但屬長期尾部風險，且本報告因 Yahoo 代理 403 無法取得資金流、持股與交換契約交易對手資訊，基金內部槓桿與對手風險不透明，屬於不可忽視的資料缺口與潛在風險來源。</li>
+</ul>
+<h2>Tactical（technical）</h2>
+<p>現價 $34.01，已跌破 MA20 ($34.55) 且 MACD 柱狀體由正轉負（-0.046），動能轉弱方向對 SH 不利（即市場動能轉強）；RSI14 回落至 47.5 中性，不支持任何方向的強烈訊號。若 SH 續跌破 $33.45（近期有效支撐），下一停損參考為 $31.83–$31.64；反之若重新站上 MA20 $34.55 並收復 $36.05–$36.12，則上方論述失效。量能方面 12-18 僅為 10 日均量 0.66 倍，量縮回檔，尚未見恐慌性出貨，但也未見買盤積極防守支撐，技術面偏中性略偏弱（對 SH 續漲不利）。</p>
+<h2>Rebuttal to bull round 0</h2>
+<p>本輪尚無先前 bull 報告（<code>debate/round_0_bull.md</code> 不存在），以下針對報告中最可能被多方援引的論點先行反駁：<br />
+- 可能論點：「put/call 比率 1.02、CNN 恐懼指數 21–22 顯示市場仍極度恐慌，應持續加碼 SH 對沖。」<br />
+  反駁：恐懼指數觸及極端區間歷史上常是短線反彈的逆向訊號，且 12-16 至 12-18 的實際價格行為（S&amp;P +4.4%、SH -1.42%）已顯示情緒與價格正在背離修正，恐懼讀數滯後於價格反轉。<br />
+- 可能論點：「AI 基建融資疑慮（NVDA 10-Q、Nscale ramp-down）尚未解除，S&amp;P 500 下行風險仍大，SH 具防禦價值。」<br />
+  反駁：新聞報告本身淨調性僅「偏多 SH、幅度中等」且證據品質偏低（多為二手、互相矛盾來源），同時 68% 散戶認為此為買點，顯示空頭敘事尚未取得市場共識，不足以支撐持續加碼 SH 的高信念。</p>
+<h2>Confidence</h2>
+<p>5/10。理由：技術面（MACD 轉弱、跌破 MA20）與季節性/資金流邏輯（年末 window dressing、Nasdaq-100 重組）支持短期內 SH 續跌風險，但基本面資料缺口大（基金內部槓桿、資金流、交換契約對手方完全不可得），且情緒指標與新聞淨調性本身對 SH 仍偏多（幅度中等），使本案證據強度中等而非壓倒性。</p>
+<p>BEAR ROUND 1 COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="mb-4 border border-slate-200 rounded">
+      <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 4 — 風險辯論 (Risk debate)</summary>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+        <div>
+          <h4 class="font-bold text-red-700 mb-2">⚡ 進攻 (Aggressive)</h4>
+          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200"><h1>激進風險觀點 — SH</h1>
+<h2>交易員過度謹慎之處</h2>
+<ul>
+<li>交易員以「VIX 收盤值、Nvidia 保證金額」等總經二手數據矛盾為由，連 entry / stop / target 都不給,但這些爭議數字與 SH 本身的技術結構無關。price、MA20/50/200、support/resistance 全部來自真實成交收盤價（僅延遲至 12-18），可信度遠高於那些總經傳聞數字,不該被一併打入「不可信」。</li>
+<li>現價 $34.01 剛好落在 $33.45–$33.96 轉換支撐帶、且緊貼 MA200（+0.7%）,12-18 回檔是量縮（0.66x 10 日均量）,沒有出貨訊號。這是教科書等級的「在支撐上方、低量回測」進場點,等「官方核實」等於等反彈確立後才追價,alpha 已經被等掉。</li>
+<li>Sizing 只給「0.25–0.5 個標準對沖比例、約 0.5% NAV」,對應到明確定義、僅 -1.7% 的邏輯停損,這個規模與風險不成比例地小——用這麼小的曝險去對沖「結構性 AI 融資泡沫」這種尾部風險,形同沒有對沖。</li>
+</ul>
+<h2>建議調整</h2>
+<ul>
+<li>Size：Small（0.5% NAV）→ Medium（1.5%–2% NAV）。理由：停損距離僅 1.7%,即使放大三倍部位,絕對金額風險仍極小,卻能讓對沖真正發揮作用。</li>
+<li>Stop：維持 $33.45（不需收緊）,但容許盤中假跌破,以收盤站破為準,避免被年末清淡量能的雜訊洗出場。</li>
+<li>Entry：現在就進場,不要等「VIX 重回 25」或「官方證實融資缺口擴大」——那時 SH 可能已經從 $34 彈到 $36 以上,R:R 大幅惡化。</li>
+<li>槓桿變體：與其持有 SH 現股承受長期日再平衡耗損,不如改用 SH call（履約價 $34/$37，到期約 2027-01-22,FOMC 前一週),用權利金封頂最大損失,同時保留若 Nscale/neocloud 違約擴散時的非線性上檔。</li>
+</ul>
+<h2>不對稱性論證</h2>
+<p>以 $100k NAV、Medium size（2% NAV＝$2,000 名目）計算：停損 $33.45 對應虧損約 -1.7%，絕對虧損約 $34；目標 $36.05–$36.12（+6.0%–6.2%）對應獲利約 $120–$124。B/A ≈ 3.6–3.7，顯著優於交易員目前因過度保守而完全放棄的部位。</p>
+<h2>我會堅持的調整</h2>
+<p>現在就以 Medium size 進場（現股或 SH call 均可）,停損維持 $33.45 收盤有效跌破,目標看 $36.05–$36.12 的支撐轉壓力測試;技術面本身乾淨可用,不該因總經數據核實延遲而連小額、風險已明確界定的戰術對沖都放棄——這段五週空窗期的催化劑（Nasdaq 重組、年末輪動、CPI/就業、FOMC）足以提供足夠波動讓這筆不對稱交易兌現。</p>
+<p>AGGRESSIVE VIEW COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-blue-700 mb-2">🛡️ 保守 (Conservative)</h4>
+          <div class="agent-prose text-sm bg-blue-50 p-3 rounded border border-blue-200"><h1>Conservative risk view — SH</h1>
+<h2>Where trader是否過度激進</h2>
+<ul>
+<li>交易員本身已判定 NEUTRAL/AVOID，僅建議「若已有大盤多頭曝險」才以 0.25–0.5 個標準對沖比例（約 0.5% NAV）建立戰術性對沖，方向上並不激進。但仍有三處值得收緊：</li>
+<li>停損 $33.45 來自快取資料（Yahoo 直連 403，market.md 明言未經即時核對），若代理恢復後官方收盤價與快取有落差，這個停損位可能已經失真，執行時可能是在錯誤價位認賠或根本沒觸發。</li>
+<li>「對沖」邏輯有盲點：若帳戶本身持有大盤多頭曝險，SH 與該曝險是同一因子（股權 beta）的負相關部位，並非分散風險，只是部分抵銷——這是合理的，但若帳戶同時持有多檔科技/AI 相關個股（NVDA、CRWV、NBIS 等新聞提及的高波動名稱），SH 只對沖大盤 beta，對 AI 融資疑慮這個特定因子的尾部風險覆蓋率有限，容易產生「已對沖」的錯覺。</li>
+<li>五週催化劑空窗（至 2027-01-26/27 FOMC）期間，SH 結構性耗損（3年/5年年化 -9.33%/-6.08%，費用率 0.88%）會持續侵蝕部位價值，即使方向判斷正確，時間成本也不小。</li>
+</ul>
+<h2>Tail scenarios</h2>
+<ul>
+<li>Scenario A（機率約 40%，年末反彈／window dressing 延續，Nasdaq-100 重組資金流入）: SH 續跌破 MA20 $34.55、跌破 $33.45 支撐失敗情境不成立，但若反彈持續至 $36.05–$36.12，以 0.5% NAV 計算的對沖部位將面臨約 +6–6.5% 的逆向虧損，疊加結構性耗損。</li>
+<li>Scenario B（機率約 35%，AI 融資疑慮證實只是輪動而非系統性風險，如散戶 68% 買點論所示）: 大盤續漲入 FOMC，SH 緩步陰跌，即使未觸及硬停損，5 週內因再平衡與費用率耗損可能損失 3–5%。</li>
+<li>Scenario C（機率約 15%，Fed 鷹派超預期或 Nscale/neocloud 違約獲官方證實）: 這是 SH 的多頭情境，但入場與停損都建立在未核實快取數據上，若官方數據與快取落差大，可能在錯誤價位進出，實際風報比與帳面不符。</li>
+<li>Scenario D（資料風險，貫穿所有情境）: 一旦 proxy 403 解除、官方數據與快取數字（VIX 收盤、S&amp;P +4.4%/+3.2%、NVDA 保證金額 95億 vs 35億）出現顯著落差，任何依賴快取價位的停損/進場假設都需重新核算，貿然執行即是在盲飛。</li>
+</ul>
+<h2>Recommended adjustments</h2>
+<ul>
+<li>Size: 建議從「0.25–0.5 個標準對沖比例」進一步收緊至官方數據核實前<strong>不建立新部位</strong>；若帳戶已有既有對沖倉位，維持原倉不加碼。</li>
+<li>Stop：$33.45 不可視為可執行停損，需以官方即時報價重新核算後才能使用；暫時可用更保守的 $33.96（原支撐轉壓力位）作為及早示警線。</li>
+<li>Entry：不應依快取數據掛單；等待代理恢復、Yahoo 直連確認收盤價與 VIX 數值一致後再評估。</li>
+<li>Consider：以 SPX/SPY 價外 put 取代 SH 作為尾部保護工具，避免 SH 線性 -1x 的每日再平衡耗損，且 put 的凸性在 Scenario C 的极端下行情境下效率更高。</li>
+</ul>
+<h2>Position-level $ risk</h2>
+<p>以提案的 0.5% NAV 對沖規模、進場 $34.01、停損 $33.45 計算：每股損失 $0.56（約 -1.7%）。若 NAV 為 $1,000,000，對沖名目部位約 $5,000（約 147 股），觸停損的美元損失約 $82（0.0082% NAV），金額本身极小，可接受。但真正風險不在停損金額，而在「停損位是否可信」——快取數據一旦失真，實際執行價差可能遠大於帳面上的 $0.56。</p>
+<h2>What I'd push for</h2>
+<p>在官方即時數據（Yahoo 直連、VIX 收盤、S&amp;P 500 12-18 實際漲幅）核實之前，不建立任何新 SH 部位，即使是提案中的小比例戰術對沖；若帳戶確實需要立即的尾部保護，應改用 SPX/SPY 價外 put 以取得凸性並避開 SH 的結構性耗損與再平衡路徑依賴風險,待下週數據源恢復正常、$33.45/$33.96 支撐帶以官方報價重新確認後，再考慮以收緊後的 $33.96 作為示警線小量試單。</p>
+<p>CONSERVATIVE VIEW COMPLETE</p></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-2">⚖️ 中立 (Neutral)</h4>
+          <div class="agent-prose text-sm bg-slate-100 p-3 rounded border border-slate-300"><h1>Neutral risk view — SH</h1>
+<h2>Points of agreement (both sides)</h2>
+<ul>
+<li>方向定性一致：SH 只適合作為既有多頭曝險的小比例戰術對沖，不應作為方向性放空大盤的押注。</li>
+<li>兩方都認為用選擇權（SH call 或 SPX/SPY 價外 put）取代 SH 現股，能降低線性 -1x 的每日再平衡耗損，取得凸性，這是合理共識。</li>
+<li>兩方都承認 $33.45 這條邏輯停損是技術面上合理的位置（僅在「是否可執行」上分歧）。</li>
+</ul>
+<h2>Aggressive overreach</h2>
+<ul>
+<li>Where：主張「price/MA/support 全部來自真實成交收盤價，可信度遠高於總經數據」，因而忽略 market.md 本身聲明整份快取（含 OHLC、ATR、支撐壓力）皆未經即時核對。</li>
+<li>Why：market.md 的警語涵蓋全部數字，不只 VIX／NVDA 保證金額，區分「技術面乾淨」與「總經數據髒」是選擇性引用，用來合理化立即大幅加碼（Small → Medium，3–4 倍）與「現在就進場」，但並未解決交易員真正擔心的執行價位失真問題，只是把風險放大。</li>
+</ul>
+<h2>Conservative overreach</h2>
+<ul>
+<li>Where：主張「官方數據核實前不建立任何新部位」，並建議將停損收緊到 $33.96（現價正下方、貼近 MA20 失守後的區域）。</li>
+<li>Why：這等於把一個機率對稱、風報比尚可的小額戰術對沖，變成幾乎必然在雜訊中被洗出場（跳過停損討論，直接凍結決策），且與自己承認「停損觸發金額本身極小、可接受」自相矛盾——真正該管控的是執行價位核對，而非徹底不進場或把停損收得過緊喪失設定意義。</li>
+</ul>
+<h2>Balanced adjustment proposal</h2>
+<ul>
+<li>Size：約 0.75%–1% NAV（介於交易員 0.5% 與激進方 1.5–2% 之間），僅限用於對沖既有多頭曝險，不建立新方向性部位。</li>
+<li>Stop：維持 $33.45，以收盤站破為準，不收緊至 $33.96；但執行前須以即時報價核對快取價位是否一致。</li>
+<li>Entry：技術結構（量縮回檔、價格仍在 MA50/MA200 上方）支持現在小量建倉，不需等 VIX 回到 25 或官方證實融資缺口擴大——但下單時用即時報價，不沿用快取價位掛單。</li>
+<li>Hedge：部位可拆分，多數以 SH 現股/小額執行，少量搭配 SH call（2027-01-22 到期）或 SPX/SPY 價外 put 應對 Scenario C 尾部情境。</li>
+<li>Time horizon：2–3 週檢視一次，最長以 2027-01-26/27 FOMC 為終點，無觸發條件應結清或縮減。</li>
+</ul>
+<h2>Net $ risk if stop hits</h2>
+<p>以 NAV $1,000,000、1% NAV（約 $10,000 名目，約 294 股，現價 $34.01）計算：停損 $33.45 每股損失 $0.56，總損失約 $165（約 0.0165% NAV）。</p>
+<h2>Net $ upside at T1 / T2</h2>
+<p>T1（$36.05）：約 $600；T2（$36.12）：約 $621。</p>
+<p>NEUTRAL VIEW COMPLETE</p></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <script>
+    (function() {
+      var d = {};
+      if (!d.dates) return;
+      var traces = [
+        {x: d.dates, y: d.close, name: 'Close',  line: {color: '#1f2937', width: 2}},
+        {x: d.dates, y: d.ma20,  name: 'MA20',   line: {color: '#0ea5e9', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma50,  name: 'MA50',   line: {color: '#f59e0b', width: 1, dash: 'dot'}},
+        {x: d.dates, y: d.ma200, name: 'MA200',  line: {color: '#ef4444', width: 1, dash: 'dash'}}
+      ];
+      var layout = {
+        margin: {l: 50, r: 20, t: 10, b: 40},
+        legend: {orientation: 'h', y: -0.15},
+        xaxis: {showgrid: false},
+        yaxis: {title: '價格 ($)'}
+      };
+      Plotly.newPlot('chart-SH', traces, layout, {displayModeBar: false, responsive: true});
+    })();
+  </script>
+
+</section>
+
+
+</main>
+
+<footer class="bg-slate-200 text-slate-600 text-xs p-4 text-center">
+  多 agent 交易研究 — 純研究 / 教學用途, 非投資建議。
+</footer>
+
+</body>
+</html>
