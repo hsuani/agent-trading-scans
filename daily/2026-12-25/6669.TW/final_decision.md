@@ -7,7 +7,7 @@ FINAL TRANSACTION PROPOSAL: **HOLD**
 ## Verdict
 MODIFY
 
-6669.TW 不在 held_tickers.txt,屬新倉 (A 框架)。現價 NT$1,675 (12-24 收盤) 不進場:以現價對 T1 1,785、Stop 1,350 計算 R:R 僅 0.34。下表是回檔才生效的條件單,今日不成交,故第一行為 HOLD。
+6669.TW 不在 held_tickers.txt,屬新倉 (A 框架)。現價 NT$1,675 (12-24 收盤) 暫不買進。理由是以現價對 T1 1,785、Stop 1,350 計算 R:R 僅 0.34。下表是回檔才生效的條件單,今日不成交,故第一行為 HOLD。
 
 ## Final trade card (條件式,尚未觸發)
 | Field | Value |
