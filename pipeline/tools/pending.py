@@ -35,6 +35,7 @@ PENDING = ROOT / "pending.txt"
 # updating pending.txt. Keep in sync with SKILL.md SECTORS / daily_scan.sh.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import universe as _u  # noqa: E402
+from levels import price_unavailable  # noqa: E402
 ALL_SECTORS = list(_u.all_groups())
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -96,10 +97,6 @@ def latest_complete(sector):
     return best
 
 
-# Same phrases validate.py uses: a card that declined to give levels for lack of a price.
-_PP_PHRASES = ("PRICE_DATA_UNAVAILABLE", "無即時", "暫不給進出場", "無法計算", "不設固定價位")
-
-
 def price_missing(today):
     """Sectors whose LATEST card (<= today) for some ticker declined levels for lack
     of a price — i.e. the scan ran but the price feed was down. Returns
@@ -115,7 +112,7 @@ def price_missing(today):
         if not best:
             continue
         txt = (DAILY / best / t / "final_decision.md").read_text(encoding="utf-8", errors="ignore")
-        if any(p in txt for p in _PP_PHRASES):
+        if price_unavailable(txt):
             by_sec.setdefault(sec, {"tickers": [], "date": best})
             by_sec[sec]["tickers"].append(t)
             by_sec[sec]["date"] = min(by_sec[sec]["date"], best)

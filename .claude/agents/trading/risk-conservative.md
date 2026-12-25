@@ -20,7 +20,9 @@ daily/{DATE}/{TICKER}/news.md
 ## Argue
 
 - Where is sizing too large vs vol-adjusted risk?
-- Is stop too wide (oversized $ loss if hit)?
+- Is stop too wide (oversized $ loss if hit)? Or so tight that one ordinary ATR day hits it?
+- Is T1 a level the chart/valuation supports, or was it stretched to make R:R look good?
+- Is the claimed edge over the named peer real, or just sector beta?
 - Are macro / sector risks underweighted?
 - Are there correlated positions creating hidden concentration?
 - What scenarios kill this trade (Fed shock, earnings miss, sector rotation)?

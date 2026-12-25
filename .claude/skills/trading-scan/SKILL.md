@@ -1,6 +1,6 @@
 ---
 name: trading-scan
-description: Run the multi-agent trading research pipeline (fundamentals → market → news → sentiment → bull/bear debate → trader → risk debate → portfolio mgr → sector comparator) over one or more tickers in an AI-related sector. Use when user asks to "scan", "analyze", "evaluate", "research" stocks, or when user names a sector key (semi/power/cooling/reit/oem/security/robotics/materials) or list of tickers.
+description: Run the multi-agent trading research pipeline (tier plan → 4 analysts → peer screen → bull/bear debate → trader → risk red-team → portfolio mgr → BUY gate → sector comparator) over one or more tickers in an AI-related sector. Use when user asks to "scan", "analyze", "evaluate", "research" stocks, or when user names a sector key (semi/power/cooling/reit/oem/security/robotics/materials) or list of tickers.
 ---
 
 # trading-scan
@@ -75,7 +75,7 @@ Retired keys (history under `daily/<date>/<key>/` is kept, never rewritten):
 註: 舊 `tw_optics` (上詮/華星光/眾達) 已併入 `tw_photonics` 中游 (都是 CPO 光通訊); tw_optics sector key 已停用, 歷史資料保留.
 
 `photonics` (US 矽光子純玩家): POET / CRDO / ALAB / GFS / INTC — CPO 大廠 AVGO/MRVL/COHR/LITE 已在 semi/cooling, 此族群補未涵蓋的純玩家.
-注意: 上詮 3363 (FAU 精密對準) 屬中游但留在 `tw_optics` (週三), 避免跨日重複. TPEx 上櫃股用 `.TWO` 後綴 (聯亞/英特磊/波若威/前鼎/閎康/宜特), 上市股用 `.TW`.
+TPEx 上櫃股用 `.TWO` 後綴 (聯亞/英特磊/波若威/前鼎/閎康/宜特), 上市股用 `.TW`.
 
 ### TW ticker 對照 (股號 / 中文名 / 後綴 — 防誤認, 上櫃 TPEx 用 `.TWO`, 上市 TWSE 用 `.TW`)
 
@@ -111,26 +111,39 @@ Vera Rubin 台灣供應鏈新增 (2026-07): 載板 臻鼎4958/金像電2368 → 
 
 新族群皆 TW listed, 與 SMCI/DELL/HPE 等 US oem 互補.
 
-`serenity` is a DYNAMIC SOURCE, not a peer group: its universe = Serenity's (@aleabitoreddit) current picks in `serenity/universe.txt` (auto-refreshed by `pipeline/tools/serenity.py` from trackserenity.com, dedup against `universe.py` static universe). Scan it with `tickers=<contents of universe.txt>` not a fixed list. Mentions already in the static universe (NVDA/MRVL/SNDK/…) are skipped — only his NEW picks scan here. **Phase 5 for serenity / tw_unassigned = `watchlist-digest` (no ranking), never `sector-comparator`.**
+`serenity` is a DYNAMIC SOURCE, not a peer group: its universe = Serenity's (@aleabitoreddit) current picks in `serenity/universe.txt` (auto-refreshed by `pipeline/tools/serenity.py` from trackserenity.com, dedup against `universe.py` static universe). Scan it with `sector=serenity`; `tiers.py plan` reads that file. Mentions already in the static universe (NVDA/MRVL/SNDK/…) are skipped — only his NEW picks scan here. **Phase 5 for serenity / tw_unassigned = `watchlist-digest` (no ranking), never `sector-comparator`.**
 
-## Daily scan schedule (24 keys / 7 days — same tickers per day as before 1A)
+## Daily scan schedule
 
-`daily_scan.sh` runs multiple sectors per day grouped by theme (US + TW supply chain pairs):
+Source = `universe.py --schedule <DOW>`; `test_universe.py` checks this table. How many
+tickers of a sector actually run is decided per day by `tiers.py plan` (below).
 
-| Day | DOW | Sectors | Tickers | Theme |
-|---|---|---|---|---|
-| Mon | 1 | `semi tw_asic tw_unassigned serenity` | 9 + 2 + 2 + ~8 = ~21 | AI compute + ASIC 設計服務 + 未分組 + Serenity picks |
-| Tue | 2 | `power tw_power quantum` | 8 + 3 + 8 = 19 | 電力 + TW 電源 + 量子運算 |
-| Wed | 3 | `cooling tw_cooling memory` | 9 + 5 + 4 = 18 | 散熱 + 記憶體 HBM |
-| Thu | 4 | `oem tw_server tw_ic_substrate tw_ai_pcb tw_memory` | 5 + 4 + 3 + 2 + 4 = 18 | AI server + ABF 載板 + AI PCB + TW 記憶體 |
-| Fri | 5 | `security materials robotics` | 5 + 5 + 7 = 17 | 安全 + 原料 + 機器人 |
-| Sat | 6 | `hedge reit tw_probe tw_test_services` | 4 + 4 + 4 + 2 = 14 | 避險 + REIT + 探針卡 + IC 測試服務 |
-| Sun | 7 | `photonics tw_photonics` | 5 + 13 = 18 | 矽光子專日 (US 純玩家 + TW 上中下游+檢測, 含舊 tw_optics) |
+| Day | DOW | Sectors |
+|---|---|---|
+| Mon | 1 | `semi tw_asic tw_unassigned serenity` |
+| Tue | 2 | `power tw_power quantum` |
+| Wed | 3 | `cooling tw_cooling memory` |
+| Thu | 4 | `oem tw_server tw_ic_substrate tw_ai_pcb tw_ccl tw_memory` |
+| Fri | 5 | `security materials robotics` |
+| Sat | 6 | `hedge reit tw_probe tw_test_services` |
+| Sun | 7 | `photonics tw_photonics` |
 
-Total: 約 104 tickers fully covered weekly. 重日 (Tue 19 / Sun 18 / Fri 17) 靠 pending+detect 自癒, 不致命.
+Multi-sector days run sequentially; dashboard rebuild + catalyst extract happen once after all sectors finish.
 
-Multi-sector days run sequentially in `daily_scan.sh`; dashboard rebuild + catalyst extract happen once after all sectors finish.
-```
+## Tiers — who gets scanned, and why that changes
+
+`pipeline/tools/tiers.py` (zero LLM). State `pipeline/tiers.json`, append-only reasons `pipeline/tier_log.jsonl`.
+Only the GitHub Actions monitor applies the rules; a scan session only READS them (never run `tiers.py update`/`set`).
+
+| Tier | Cadence | Depth |
+|---|---|---|
+| held | weekly | always full |
+| core | weekly | Phase 1; full if the peer screen picks it |
+| watch | every 2 weeks | same as core |
+| tool (GLD TLT UUP SH) | weekly | Phase 1 only — instruments, no debate |
+| removed | never | still counted as a price comparable |
+
+Rules D1/D2 (demote), U1 (promote), R1/R2 (remove), 28-day cooldown: see the docstring of `tiers.py`.
 
 ## Quantum sector composition
 
@@ -187,82 +200,46 @@ Args:
 - `tickers=AAA,BBB,CCC` — explicit list (overrides sector)
 - `date=YYYY-MM-DD` — analysis as-of date (default: today)
 - `rounds=N` — debate rounds (default 1, max 3)
-- `mode=<full|plan_all|plan_c5|plan_c3>` — default `plan_all`.
-  - `plan_all`  Phase 1 all + **top 10 positive picks** full pipeline (hard cap 10, quota-adaptive below that)
-  - `plan_c5`   Phase 1 all + top 5 full pipeline (legacy)
-  - `plan_c3`   Phase 1 all + top 3 only (emergency / near-cap)
-  - `full`      every ticker through Phase 2-4 (expensive)
+- `mode=<plan_all|plan_c5|plan_c3|full>` — default `plan_all`. `plan_c5` / `plan_c3` additionally keep only
+  the first 5 / 3 non-held names of `picks.full` (local quota saver). `full` = every ticker, only on explicit request.
 
-## Default mode: plan_all (quota-adaptive)
-
-Standard for any sector scan:
-
-1. Phase 1 (4 Haiku analysts) for **every** ticker in sector universe.
-2. Score each ticker after Phase 1 using the **positive-pick criteria** (see below).
-3. Check quota: run `python3 pipeline/tools/check_quota.py --pct` → get USAGE_PCT.
-   **Important**: `check_quota.py` uses a 7-day rolling window, but billing resets monthly on the 23rd.
-   Adjust interpretation:
-   - Days 1–10 of billing cycle (23rd–3rd): treat USAGE_PCT thresholds as 2× relaxed (early cycle)
-   - Days 11–20 (4th–13th): normal thresholds
-   - Days 21–30 (14th–22nd): tighten — multiply USAGE_PCT by 0.7 before comparing thresholds
-   In practice: if today is within 3 days of the 23rd and USAGE_PCT > 100%, still treat as "ample budget" (fresh cycle).
-4. **Held tickers override** (check BEFORE quota cap):
-   - If a prompt or args include `HELD TICKERS: AAA,BBB,...` (from `held_tickers.txt` via `daily_scan.sh`), those tickers **always** receive full Phase 2-4 pipeline regardless of USAGE_PCT or cap.
-   - Held tickers are active positions requiring fresh analysis every cycle. Never stub them.
-   - Add held tickers to the Phase 2-4 run list first, then apply quota cap to remaining positive picks.
-5. Determine cap based on adjusted USAGE_PCT (applies to non-held positive picks).
-   **HARD CAP: at most 10 non-held picks get Phase 2-4, EVER — never "all".** Each full
-   pipeline costs ~7 Sonnet + 1 Opus, so an uncapped day (e.g. 18 picks) is the usage
-   spike we are cutting. Rank by the tiebreak score and take the top N:
-   - `USAGE_PCT < 60%`  → cap at **top 10** positive picks (hard cap)
-   - `60% ≤ USAGE_PCT < 90%` → cap at **top 5** positive picks
-   - `USAGE_PCT ≥ 90%`  → cap at **top 3** only (conserve budget before 23rd reset)
-   Picks beyond the cap get a Phase-1-only stub (haiku only, no Sonnet/Opus).
-6. Phase 2-4 (Sonnet) on capped pick list. Remaining positive picks get a Phase-1+ stub
-   final_decision noting "near-quota skip". Non-positive picks get standard Phase-1-only stub.
-7. Phase 5 across all picks with full decisions: `sector-comparator` for a peer group,
-   `watchlist-digest` for `serenity` / `tw_unassigned` (no ranking — they are not peers).
-
-### Positive-pick criteria (Phase 1 scoring)
-
-A ticker is a **positive pick** if it meets ≥ 3 of these 5 signals from Phase 1 reports:
-
-| Signal | Pass condition |
-|---|---|
-| Fundamentals | Revenue growth >15% YoY AND no FCF collapse (FCF/NI > -1) |
-| Market (technical) | RSI14 < 72 AND MACD histogram not deeply negative AND price > MA50 |
-| News | Net headline sentiment POSITIVE (bullish macro / catalyst within 30 days) |
-| Sentiment | Analyst consensus ≥ 60% BUY OR institutional flow net positive |
-| Valuation | Forward P/E < 35x OR significant EPS growth catalyst confirmed |
-
-Tiebreak within cap: rank by (conviction_signals × R:R_estimate). Pick highest ranked.
+`tickers=` WITHOUT `sector=` (a user naming stocks) bypasses tiers and the screen: run them all, full.
+Whenever `sector=` is given, `tiers.py plan` decides, even if `tickers=` is passed too.
+`HELD TICKERS` / `FORCE FULL` in a prompt are already covered by `must_full`; add any that are missing.
 
 ## Pipeline (per ticker)
 
 ### MODEL TIERS — pass `model` EXPLICITLY on every Task/Agent call
 
 The cloud routine sandbox ignores the `model:` frontmatter in `.claude/agents/trading/*.md`
-and runs every subagent on the session model unless the call names one. Always pass it:
+and runs every subagent on the session model unless the call names one. Always pass it.
+Which version each alias means is pinned in `.claude/settings.json` (`ANTHROPIC_DEFAULT_*_MODEL`).
 
-| model | agents |
-|---|---|
-| `haiku` | fundamentals-analyst, market-analyst, news-analyst, sentiment-analyst, evidence-shadow |
-| `sonnet` | bull-researcher, bear-researcher, trader, risk-aggressive, risk-conservative, risk-neutral, sector-comparator, watchlist-digest |
-| `opus` | research-manager |
-| `fable` | portfolio-manager |
+| model | version | agents |
+|---|---|---|
+| `haiku` | claude-haiku-5-5 | fundamentals-analyst, market-analyst, news-analyst, sentiment-analyst, evidence-shadow |
+| `sonnet` | claude-sonnet-5-6 | bull-researcher, bear-researcher, trader, risk-conservative, watchlist-digest |
+| `opus` | claude-opus-5-6 | sector-comparator (screen AND report), research-manager |
+| `fable` | claude-fable-5-2 | portfolio-manager |
 
 ### ORCHESTRATION — the session running this skill spawns every persona itself
 
 NEVER hand a whole sector, or a ticker's whole Phase 1-5, to one Agent "to run the
 trading-scan skill". A sub-agent has no Agent/Task tool, so it writes bull, bear, the
-risk trio and the portfolio manager itself in one context with one model, and skips
+risk red-team and the portfolio manager itself in one context with one model, and skips
 evidence_shadow — a silent quality failure (2026-10-22 tw_memory ran that way). If you
 want parallelism, spawn personas for several tickers at once; the fan-out is yours.
 
-Run all 4 Phase-1 analysts **in parallel** via Task tool, then sequential.
+Pipeline version `v3.0` (stamped into every card's gate.json). Run Phase 0–1.6 for the WHOLE
+sector first, then Phase 2–4 for the picks: a peer comparison needs every peer's Phase 1.
 
 ```
-Phase 1 (parallel fanout via Task):
+Phase 0 (zero LLM):
+  Bash: python3 pipeline/tools/tiers.py plan {SECTOR} {DATE}      → phase1 / must_full / skip lists
+  Bash: python3 pipeline/tools/peer_table.py {SECTOR} {DATE}      → daily/{DATE}/{SECTOR}/peer_table.md
+  `skip` tickers get NO files today. Do not second-guess the lists.
+
+Phase 1 (every ticker in `phase1`; parallel fanout via Task):
   Task(fundamentals-analyst, TICKER, DATE)
   Task(market-analyst,       TICKER, DATE)
   Task(news-analyst,         TICKER, DATE)
@@ -299,11 +276,24 @@ Phase 1.5 (SHADOW, every ticker that got Phase 1 — enabled 2026-09-10 after ca
   and the four analyst prompts are unchanged. Cost = 1 haiku / ticker
   (check_quota.py counts it). A failure here is soft — log and continue to Phase 2.
 
-Phase 2 (debate loop, max `rounds`):
+Phase 1.6 (one call per sector, after ALL its Phase 1 reports landed):
+  Task(sector-comparator, SECTOR, DATE, MODE=screen, TICKERS=<`phase1` minus `phase1_only`>)
+  → daily/{DATE}/{SECTOR}/peer_screen.json
+  Bash: python3 pipeline/tools/tiers.py picks {SECTOR} {DATE}     → full / stub / eligible_over_cap
+  This replaces the old "≥3 of 5 signals" gate: in the v2 record, names it promoted did not beat
+  names it stubbed. Cap = 10 non-held full runs per Taipei DAY (nightly + backfill together),
+  shared across the day's unfinished sectors; tiers.py computes it — never exceed `full`.
+  If peer_screen.json is not valid JSON, re-run the screen once; still bad → held only.
+
+Stub (every ticker in `stub`; no more agents): write daily/{DATE}/{TICKER}/final_decision.md:
+  first line `FINAL TRANSACTION PROPOSAL: **HOLD**`, a line `Phase-1-only`, the screen's reason for
+  this ticker (`eligible_over_cap` → 「合格但超過當日上限」), 2-3 sentences of Phase 1 facts. No price levels.
+
+Phase 2 (debate loop, max `rounds`; only `full`):
   for N in 1..rounds:
-    Task(bull-researcher, TICKER, DATE, ROUND=N)
-    Task(bear-researcher, TICKER, DATE, ROUND=N)
-  Task(research-manager, TICKER, DATE)
+    Task(bull-researcher, TICKER, DATE, SECTOR, ROUND=N)
+    Task(bear-researcher, TICKER, DATE, SECTOR, ROUND=N)
+  Task(research-manager, TICKER, DATE, SECTOR)
   → daily/{DATE}/{TICKER}/debate/round_N_{bull,bear}.md
   → daily/{DATE}/{TICKER}/investment_plan.md
 
@@ -311,15 +301,19 @@ Phase 3:
   Task(trader, TICKER, DATE)
   → daily/{DATE}/{TICKER}/trade_proposal.md
 
-Phase 4 (risk debate, parallel then sync):
-  parallel Task(risk-aggressive), Task(risk-conservative)
-  then  Task(risk-neutral)
-  then  Task(portfolio-manager)
-  → daily/{DATE}/{TICKER}/risk_debate/{aggressive,conservative,neutral}.md
+Phase 4:
+  Task(risk-conservative, TICKER, DATE)      single red-team voice
+  then  Task(portfolio-manager, TICKER, DATE, SECTOR)
+  → daily/{DATE}/{TICKER}/risk_debate/conservative.md
   → daily/{DATE}/{TICKER}/final_decision.md
+
+Phase 4.5 (zero LLM, mandatory, for `full` AND `stub` tickers, before Phase 5):
+  Bash: python3 pipeline/tools/gate.py {DATE} {TICKER1} {TICKER2} ...
+  → daily/{DATE}/{TICKER}/gate.json; a BUY that misses a condition (stance LONG, R:R to T1 1.5–3.0, named peer) is rewritten to HOLD with the reason.
+  Never edit a card back to BUY after the gate.
 ```
 
-Across tickers in a sector: run pipelines sequentially per-ticker to avoid yfinance rate-limit. Phase 1 still fans out inside each ticker.
+Phase 1 fans out inside each ticker; run tickers in small batches to stay polite to the feeds.
 
 After all tickers done:
 ```
@@ -327,7 +321,7 @@ Phase 5 (peer group → comparator; dynamic source / tw_unassigned → digest, N
   if SECTOR in ("serenity", "tw_unassigned"):
     Task(watchlist-digest, SECTOR, DATE)
   else:
-    Task(sector-comparator, SECTOR, DATE)
+    Task(sector-comparator, SECTOR, DATE, MODE=report)
   → daily/{DATE}/{SECTOR}/sector_report.md
 
 Phase 6 (mandatory, always run after Phase 5):
@@ -340,7 +334,7 @@ Phase 6 (mandatory, always run after Phase 5):
 
 **Top 20 全自動刷新** (mandatory step, do NOT skip):
 - `build_dashboard.py` 掃所有 `daily/{DATE}/{TICKER}/final_decision.md` 重算 score
-- Score 公式 = verdict_weight × conviction% × (1 + min(R:R_T2, 5) / 5) × phase_modifier
+- Score 公式 = verdict_weight × 50 × (1 + min(R:R, 5) / 5) × phase_modifier;R:R to T1 > 3 不加分(conviction 只顯示、不計分)
 - verdict_weight: BUY=1.0, SELL=0.65, HOLD=0.3, UNKNOWN=0.05
 - phase_modifier: Phase-1-only × 0.35 (壓低 stragglers)
 - Top 20 表格寫到 dashboard.html 頂部 "🏆 Top 20 綜合排行" 區塊
@@ -351,6 +345,8 @@ Phase 6 (mandatory, always run after Phase 5):
 ```
 daily/{DATE}/
   {SECTOR}/
+    peer_table.md
+    peer_screen.json
     sector_report.md
   {TICKER}/                  # symlinked or copied into {SECTOR}/
     fundamentals.md
@@ -363,10 +359,9 @@ daily/{DATE}/
     investment_plan.md
     trade_proposal.md
     risk_debate/
-      aggressive.md
       conservative.md
-      neutral.md
     final_decision.md
+    gate.json                # version, raw vs final verdict, stance, R:R, failed conditions
 ```
 
 ## Orchestrator behavior
@@ -377,16 +372,17 @@ daily/{DATE}/
 4. After all tickers in a sector, run `sector-comparator` (peer group) or `watchlist-digest` (serenity / tw_unassigned).
 5. Final summary: print sector ranking table to user (top 3 BUY, any SELL, top contrarian).
 
-## Cost / time estimate
+## Cost
 
-- Phase 1 = 4 subagent calls / ticker (parallel) + 1 haiku evidence-shadow (Phase 1.5)
-- Phase 2 = 2*rounds + 1 calls / ticker
-- Phase 3 = 1 call / ticker
-- Phase 4 = 4 calls / ticker
-- Phase 5 = 1 call / sector
-- Total per ticker ≈ 12-14 subagent invocations
-- 8-ticker sector ≈ 100 invocations
-- Wall clock ≈ 15-40 min per sector on Sonnet 4.6
+- Per scanned ticker: 4 analysts + 1 evidence-shadow (haiku)
+- Per full run: 2×rounds debaters + trader + risk-conservative (sonnet), research-manager (opus), portfolio-manager (fable)
+- Per sector: 2 comparator calls (opus) or 1 screen + 1 digest
+
+## Measuring it
+
+`pipeline/outcomes/peer_excess.py` → `PEER_REPORT.md` (refreshed by GitHub Actions). KPI = 20-day return minus
+own peers, by pipeline version. Pre-registered v3 verdict: judged only after 60 independent BUY cards over ≥ 8
+weeks; pass = CI95 lower bound > 0; fail = mean ≤ 0. Do not tune prompts on fewer cards than that.
 
 ## Rate limiting
 

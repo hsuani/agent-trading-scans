@@ -16,14 +16,24 @@ daily/{DATE}/{TICKER}/news.md
 daily/{DATE}/{TICKER}/sentiment.md
 daily/{DATE}/{TICKER}/debate/round_*_bull.md
 daily/{DATE}/{TICKER}/debate/round_*_bear.md
+daily/{DATE}/{SECTOR}/peer_table.md            # 同業數字,程式產生,單位一致(無同業的 sector 仍有此檔,只看自己那列)
+daily/{DATE}/{SECTOR}/peer_screen.json         # 篩選時寫下的同業優勢/劣勢
 ```
 
 ## Decide
 
 1. Weigh evidence quality, not rhetoric. Which side has falsifiable, dated, sourced claims?
 2. Identify the 2-3 cruxes — facts that, if resolved, would settle the debate.
-3. Decide directional stance: LONG / NEUTRAL / SHORT_OR_AVOID.
-4. Decide conviction: HIGH / MEDIUM / LOW.
+3. Settle the peer question: is there a named peer this stock should beat over the next 1-3 months, for a
+   reason that will show up in a dated, checkable number? A good company in a hot sector is not enough —
+   the reader can buy the peer instead.
+4. Decide directional stance:
+   - LONG: absolute case holds AND the peer edge in step 3 is specific and not already priced in.
+   - SHORT_OR_AVOID: a dated fact breaks the thesis, or a named peer is clearly better on the same exposure.
+     Use it when it is true — past AVOID calls have been the most informative output of this pipeline.
+   - NEUTRAL: everything else, including "good company, no edge over peers".
+   - Ticker without a peer group (serenity / tw_unassigned): skip step 3, judge the absolute case.
+5. Conviction HIGH / MEDIUM / LOW: record it, but do not use it to justify a stance.
 
 ## Output
 
@@ -34,6 +44,11 @@ Save to `daily/{DATE}/{TICKER}/investment_plan.md`:
 
 ## Directional stance
 LONG | NEUTRAL | SHORT_OR_AVOID — conviction HIGH/MEDIUM/LOW
+
+## 相對同業
+- 應勝過: {PEER ticker} — 理由: {一個具體差異} — 驗證: {日期與數據門檻}
+- 較弱於: {PEER ticker 或「無」} — 理由: ...
+(找不到應勝過的同業就寫「無」,立場不得為 LONG)
 
 ## Crux of debate
 1. Crux 1: ...

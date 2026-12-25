@@ -14,6 +14,7 @@ daily/{DATE}/{TICKER}/fundamentals.md
 daily/{DATE}/{TICKER}/market.md
 daily/{DATE}/{TICKER}/news.md
 daily/{DATE}/{TICKER}/sentiment.md
+daily/{DATE}/{SECTOR}/peer_table.md            # 同業數字,程式產生,單位一致(無同業的 sector 仍有此檔,只看自己那列)
 ```
 
 If a `daily/{DATE}/{TICKER}/debate/round_{N-1}_bear.md` exists, read it and counter directly.
@@ -24,7 +25,7 @@ If a `daily/{DATE}/{TICKER}/debate/round_{N-1}_bear.md` exists, read it and coun
 2. **Competitive moat**: source of pricing power, switching costs, scale advantage
 3. **Valuation upside**: scenario math — base / bull case multiple × forward earnings, implied return
 4. **Catalyst path**: dated near-term catalysts that can move the stock
-5. **Technical tailwind**: trend / momentum that supports continuation
+5. **Why this one, not its peers**: name 1-2 peers from peer_table.md, the specific difference, and when it shows up in reported numbers. "The whole sector benefits" is not an answer. If there is no such difference, say so
 6. **Counter to bear**: address each bear point with evidence
 
 ## Output
@@ -51,7 +52,10 @@ Save to `daily/{DATE}/{TICKER}/debate/round_{N}_bull.md`:
 ## Catalysts (dated)
 - {date} — {event}
 
-## Tactical (technical)
+## 為何勝過同業
+- 勝過 {PEER}: {具體差異與數字} — 驗證點: {日期/財報/數據}
+
+## Tactical (technical, ≤2 sentences — trend alone is not a reason to own it)
 ...
 
 ## Rebuttal to bear round {N-1}

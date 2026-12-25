@@ -25,6 +25,25 @@ DECLINED_PHRASES = ("PRICE_DATA_UNAVAILABLE", "無即時", "暫不給", "無法�
                     "不填列", "不給具體", "DERIVED", "非即時報價", "非實時報價", "文件參考", "estimated anchor",
                     "待盤口", "待即時", "待觸發")
 
+# Whole-card test: did the scan run WITHOUT a price? Narrower than DECLINED_PHRASES
+# (which is for a single level field): prose such as "無法計算 forward P/E",
+# "無即時交易建議" or "非 PRICE_DATA_UNAVAILABLE" says nothing about a missing price,
+# and matching it re-scanned whole sectors every day (tw_memory, 2026-11-19..12-03).
+_NO_PRICE_RE = re.compile(
+    r"PRICE_DATA_UNAVAILABLE(?!\**\s*(?:[:：]\s*(?:否|無|no\b)|不適用|不成立))"
+    r"|無即時(?:市場|技術|盤中)?(?:價格|報價|行情|股價|價位資料)", re.I)
+# Said just before the marker: a negation, an earlier scan's gap (a re-scan that
+# reports it fixed must not queue itself again), or an option/warrant quote.
+_NOT_THIS_SCAN_RE = re.compile(r"(?:非|not|前次|上次|先前|選擇權|權證|option)[^。\n|]{0,24}$", re.I)
+
+
+def price_unavailable(text):
+    """True when a final_decision.md says it had no price at scan time."""
+    text = text or ""
+    return any(not _NOT_THIS_SCAN_RE.search(text[max(0, m.start() - 40):m.start()])
+               for m in _NO_PRICE_RE.finditer(text))
+
+
 # Units that make a number NOT a price — stripped before any price search.
 NON_PRICE_PATTERNS = (
     r"\d+(?:\.\d+)?\s*[xX×]\b",                      # multiples 1.25x / 10x
@@ -130,6 +149,8 @@ def plan_status(card, quote=None, scale_band=(0.5, 2.0)):
     stop = parse_price(card.get("stop", ""), ref)
     t1 = parse_price(card.get("t1", ""), ref)
     t2 = parse_price(card.get("t2", ""), ref)
+    if t1 and lo and lo <= t1 <= hi:
+        t1 = None       # breakout trigger written as T1: not a target, but the stop must stay live
     out = {"entry_lo": lo, "entry_hi": hi, "entry_mid": mid, "stop": stop, "t1": t1, "t2": t2, "reason": None}
     if mid and quote and quote > 0 and not sane(mid, quote, *scale_band):
         out["plan"], out["reason"] = "LEVEL_SCALE_SUSPECT", f"entry {mid:g} vs quote {quote:g}"

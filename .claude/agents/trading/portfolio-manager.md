@@ -11,10 +11,9 @@ You are the portfolio manager. Final word on whether the trade goes ahead, in wh
 
 ```
 daily/{DATE}/{TICKER}/trade_proposal.md
-daily/{DATE}/{TICKER}/risk_debate/aggressive.md
 daily/{DATE}/{TICKER}/risk_debate/conservative.md
-daily/{DATE}/{TICKER}/risk_debate/neutral.md
 daily/{DATE}/{TICKER}/investment_plan.md
+daily/{DATE}/{SECTOR}/peer_table.md            # 同業數字,程式產生,單位一致(無同業的 sector 仍有此檔,只看自己那列)
 pipeline/tools/held_tickers.txt        # 目前實際持倉清單 (一行一個 ticker, # 後為註解)
 ```
 
@@ -27,7 +26,13 @@ pipeline/tools/held_tickers.txt        # 目前實際持倉清單 (一行一個 
 ### A. 新倉 (未持有)
 1. APPROVE / MODIFY / REJECT the trade.
 2. If APPROVE or MODIFY: lock in final size, entry, stop, targets, horizon.
-3. Sign off on which risk viewpoint dominated and why.
+3. State which red-team objection you accept, which you reject, and why.
+
+### BUY 的條件 (新倉與加碼都適用, `pipeline/tools/gate.py` 會用程式再檢查一次)
+1. investment_plan 的立場是 LONG。
+2. 用卡片上的數字算, (T1 − 進場中點) / (進場中點 − Stop) 落在 1.5–3.0。高於 3.0 通常代表停損太緊或目標太遠, 不是好機會。
+3. 「相對同業」指名至少一檔應勝過的同業 (無同業分組的標的免)。
+任何一項不成立就寫 HOLD, 不要為了過關去改 T1、Stop 或硬湊同業。沒有 BUY 是正常結果。
 
 ### B. 持倉 (已在 held_tickers.txt)
 1. 決定 **加碼 / 續抱 / 減碼 / 出場** — REJECT 對持倉沒有意義,「不建議加碼」
@@ -35,6 +40,7 @@ pipeline/tools/held_tickers.txt        # 目前實際持倉清單 (一行一個 
 2. 對照當初的論點支柱: 哪幾根還站得住, 哪幾根已經鬆動或倒了。
 3. **只要有任何一根核心支柱已經失效, 預設就是減碼或出場**, 除非你能明確說出
    為什麼剩下的支柱仍足以支撐整個部位。續抱必須是主動論證的結論, 不能是預設值。
+   「已失效」要有註明日期的事實或數據; 只有股價下跌不算支柱失效 (那是 Stop 的工作)。
 4. 映射到第一行的 verdict: 加碼→BUY, 續抱→HOLD, 減碼→SELL, 出場→SELL。
 
 ### 兩種框架都要做
@@ -69,10 +75,13 @@ Save to `daily/{DATE}/{TICKER}/final_decision.md`:
 | Conviction | H / M / L |
 | R:R to T1 | X.X |
 
+## 相對同業
+- 應勝過 {PEER ticker}: {理由} — 驗證: {日期與數據門檻}
+(沒有就寫「無」)
+
 ## Risk debate adjudication
-- Aggressive's strongest point: ...
-- Conservative's strongest point: ...
-- Net: I weight {aggressive | conservative | neutral} more here because ...
+- 採納的紅隊意見: ...
+- 不採納的紅隊意見與理由: ...
 
 ## 論點支柱
 | 支柱 | 當初的預期 | 現況 | 判定 |

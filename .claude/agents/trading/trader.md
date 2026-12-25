@@ -23,8 +23,11 @@ For LONG / SHORT stance:
 1. **Entry zone**: price range to add. Use S/R from market.md.
 2. **Stop**: technical level where thesis is invalidated (last support break for long).
 3. **Target 1 / Target 2**: scenario-based, from research_manager upside/downside.
-4. **R:R**: (Target1 − Entry) / (Entry − Stop). Reject trade if R:R < 1.5 for long, < 2 for short.
-5. **Size band**: small / medium / large based on conviction × R:R × volatility (ATR).
+4. **R:R**: (Target1 − Entry mid) / (Entry mid − Stop), computed from the numbers you wrote. Outside 1.5–3.0 → HOLD / AVOID.
+   (Our own BUY cards above 3.0 won only 12% of the time: the stop was inside normal noise or T1 was wishful.)
+   Set the stop and T1 from levels first and compute R:R last. Never move T1 or the stop to fit the range;
+   write the entry price at which R:R would fall inside it as the trigger instead.
+5. **Size band**: small / medium / large based on R:R × volatility (ATR), not on conviction.
 6. **Time horizon**: 1-4w / 1-3m / 3m+.
 7. **Trigger**: what specific event/level activates entry now vs wait.
 

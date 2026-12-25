@@ -5,7 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from levels import parse_price, parse_zone, plan_status, quote_status, trade_ready, validate_long
+from levels import parse_price, parse_zone, plan_status, price_unavailable, quote_status, trade_ready, validate_long
 
 # R multiples, percentages, valuation multiples and yields are never prices
 for s in ("2.1", "2.6", "1.8", "1.2", "3.7", "1.25", "1.5", "1", "1.25x", "2.6×", "2R", "+20%", "entry + 2R",
@@ -55,6 +55,19 @@ assert p["plan"] == "PRICED" and (p["stop"], p["t1"], p["t2"]) == (208.0, 236.26
 # a real absolute T2 on a priced card still exists for the monitor to hit
 p = plan_status(C("$100 – $104", "$95", "$110", "$120"), quote=121)
 assert p["plan"] == "PRICED" and p["t2"] == 120.0
+
+# 3017.TW 2026-12-23 (held): the breakout level sits in both entry and T1 -> drop T1, keep the stop
+p = plan_status(C("收盤站回 NT$2,608 且放量突破 NT$2,695", "NT$2,005（收盤跌破即出場）", "2,695"), quote=2300)
+assert p["plan"] == "PRICED" and p["t1"] is None and p["stop"] == 2005, p
+
+# price_unavailable: only a card that says THIS scan had no price (tw_memory was re-scanned daily on the rest)
+for s in ("無即時價格，暫不給進出場價位", "PRICE_DATA_UNAVAILABLE — 代理封鎖", "| 市場 | FAIL | PRICE_DATA_UNAVAILABLE |"):
+    assert price_unavailable(s), s
+for s in ("收盤 NT$286.00，非 PRICE_DATA_UNAVAILABLE），但 RSI14=47", "PRICE_DATA_UNAVAILABLE：否（價格可用）",
+          "本次重新掃描解決了先前的 PRICE_DATA_UNAVAILABLE", "基本面資料不可得，無法計算 forward P/E",
+          "無即時可驗證之財務資料，暫不給進出場價位", "無即時交易價位分析（entry/stop/target），因未進入 Phase 2",
+          "選擇權報價與 IV 皆為 PRICE_DATA_UNAVAILABLE", ""):
+    assert not price_unavailable(s), s
 
 assert quote_status("2026-09-11T05:00:00+00:00", now=__import__("datetime").datetime(2026, 9, 11, 6, tzinfo=__import__("datetime").timezone.utc)) == "LIVE"
 assert quote_status("2026-09-01T05:00:00+00:00", now=__import__("datetime").datetime(2026, 9, 11, 6, tzinfo=__import__("datetime").timezone.utc)) == "STALE"

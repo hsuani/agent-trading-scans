@@ -47,6 +47,15 @@ sh = (ROOT / "pipeline" / "tools" / "daily_scan.sh").read_text(encoding="utf-8")
 days = re.findall(r'^\s+"([^"]*)"\s+#', sh[sh.index("DAY_SECTORS=("):sh.index("\n)\n", sh.index("DAY_SECTORS=("))], re.M)
 assert [d.split() for d in days[1:]] == [u.SCHEDULE[i] for i in range(1, 8)], days
 
+# 5b. SKILL.md schedule table == universe.SCHEDULE; model table and agent frontmatter agree
+rows = re.findall(r"^\| \w{3} \| (\d) \| `([^`]+)` \|", skill, re.M)
+assert {int(d): k.split() for d, k in rows} == u.SCHEDULE, rows
+tiers = {a.strip().split(" ")[0]: m for m, names in re.findall(r"^\| `(haiku|sonnet|opus|fable)` \| [\w-]+ \| (.+) \|$", skill, re.M)
+         for a in re.sub(r"\([^)]*\)", "", names).split(",")}
+front = {f.stem: re.search(r"^model: (\w+)$", f.read_text(encoding="utf-8"), re.M).group(1)
+         for f in (ROOT / ".claude" / "agents" / "trading").glob("*.md")}
+assert tiers == front, set(tiers.items()) ^ set(front.items())
+
 # 6. cadence: the v1 -> v2 per-ticker scan-day diff is exactly SCHEDULE_MOVES
 v1g = dict(u.V1_GROUPS); v1g["serenity"] = []
 moves = {t: {"v1_dow": u.schedule_dow(t, u.V1_SCHEDULE, v1g), "v2_dow": u.schedule_dow(t)}

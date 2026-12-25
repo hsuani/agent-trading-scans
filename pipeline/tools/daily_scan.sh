@@ -264,12 +264,10 @@ Operating mode: HEADLESS / SILENT.
 
 Required behaviour:
 1. Invoke the trading-scan skill immediately.
-2. Use the full sector universe from the skill (no truncation, no asking).
-3. **Mode: ${SCAN_MODE}** (selected from quota usage ${QUOTA_PCT}% of weekly budget)
-   - mode=plan_c5: Phase 1 (4 Haiku analysts) for ALL tickers, then
-     identify TOP 3-5 picks based on Phase 1 signals. Run Phase 2-4
-     (Sonnet/Opus) ONLY for those picks. Other tickers stop after Phase 1.
-     Phase 5 sector-comparator notes which tickers got full pipeline.
+2. Follow the skill's Phase 0 (tiers.py plan) for which tickers to scan; do not ask.
+3. **Mode: ${SCAN_MODE}** (selected from quota usage ${QUOTA_PCT}% of weekly budget).
+   Phase 2-4 runs only for the names tiers.py picks returns (plan_c5 / plan_c3
+   keep just the first 5 / 3 non-held of them). Run gate.py before Phase 5.
 4. After all eligible tickers complete: run Phase 5 — sector-comparator for a
    peer group; watchlist-digest (NO ranking) for serenity / tw_unassigned.
    Phase 1.5 evidence-shadow runs for every Phase-1 ticker (shadow only; Phase 2
@@ -285,7 +283,7 @@ HELD TICKERS (已持倉 / 掛單中): ${HELD_TICKERS:-（none）}
 Rule: any ticker in the HELD TICKERS list that appears in today's sector universe MUST receive full Phase 2-4 pipeline regardless of quota cap or mode cap. Do not stub them out. They are active positions requiring fresh analysis every scan cycle.
 
 FORCE FULL (Serenity 高信念 picks): ${SECTOR_FORCE_FULL:-（none）}
-Rule: same as HELD — every ticker in this FORCE FULL list MUST receive complete Phase 2-4 pipeline (bull/bear debate, trader, risk debate, portfolio manager) EVEN IF its Phase-1 positive-signal score is below the normal threshold. These are Serenity's most-repeated conviction calls; we want our own full read on them regardless of the Phase-1 screen. Do not stub them as Phase-1-only.
+Rule: same as HELD — every ticker in this FORCE FULL list MUST receive complete Phase 2-4 pipeline (bull/bear debate, trader, risk red-team, portfolio manager) EVEN IF the peer screen does not pick it. These are Serenity's most-repeated conviction calls; we want our own full read on them regardless of the Phase-1 screen. Do not stub them as Phase-1-only.
 
 Begin."
 

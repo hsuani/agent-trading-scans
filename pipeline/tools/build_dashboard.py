@@ -60,6 +60,7 @@ OUT = SCANS / "dashboard.html"
 # Taxonomy lives in universe.py (single source). These names are kept so the
 # rest of this file and validate.py keep working unchanged.
 import universe as _u
+import tiers as _tiers
 SECTOR_LABELS = _u.LABELS
 SECTORS_ORDER = list(_u.all_groups().keys())
 SECTOR_TICKERS = _u.all_groups()
@@ -139,8 +140,23 @@ def parse_final_decision(text: str) -> dict:
     # T1/T2 may be on their own line ("目標1: $78") OR combined on one
     # "目標: T1 $78 / T2 $105" line where the value follows a space, not a
     # colon. Make the separator optional and stop the capture at "/" or ",".
-    out["t1"]      = grab(r"(?:Target ?1|T1|目標 ?1|目標一)" + SEP + r"?\s*\$?\s*([0-9][^\n/|，,（(]*)")
-    out["t2"]      = grab(r"(?:Target ?2|T2|目標 ?2|目標二)" + SEP + r"?\s*\$?\s*([0-9][^\n/|，,（(]*)")
+    # Currency (NT$ / TWD / US$ / ₩ …), bold and 約 may precede the number, and
+    # thousands commas belong to it. "R:R to T1 | 2.0" is a ratio row, never a
+    # target: blank those labels first or it is picked up when T1 itself fails.
+    tgt_text = re.sub(r"R\s*[:/：]?\s*R\s*\**\s*[(（]?\s*(?:to|@|至|到)?\s*(?:Target ?|T|目標 ?)[12一二]", "R:R", text, flags=re.I)
+    TGT = (SEP + r"?\s*\**\s*(?:約|≈|~)?\s*(?:NT\$|US\$|HK\$|TWD|NTD|USD|KRW|₩|\$)?\s*"
+           r"(\d{1,3}(?:,\d{3})+[^\n/|，,（(、；;]*|[0-9][^\n/|，,（(、；;]*)")
+
+    def grab_target(label: str) -> str:
+        # Table rows before prose, and a price-shaped value before a ratio
+        # ("至 T1 約 1.8"); the first raw hit is only the last resort.
+        rows = "\n".join(l for l in tgt_text.splitlines() if l.lstrip().startswith("|"))
+        hits = [m.group(1).strip().rstrip(" ,*") for src in (rows, tgt_text)
+                for m in re.finditer(label + TGT, src, re.I)]
+        return next((h for h in hits if _lv.parse_price(h)), hits[0] if hits else "")
+
+    out["t1"]      = grab_target(r"(?:Target ?1|T1|目標 ?1|目標一)")
+    out["t2"]      = grab_target(r"(?:Target ?2|T2|目標 ?2|目標二)")
 
     # Trade-card markdown TABLE fallback: rows like "| **Target 1 (T1)** | $237 |"
     # defeat the line regexes (parenthetical "(T1)" sits between label and value,
@@ -168,8 +184,10 @@ def parse_final_decision(text: str) -> dict:
         for field, kws in _TABLE_KW:
             if out[field] or not any(kw in label for kw in kws):
                 continue
-            if field in _PRICE and not re.match(r"^[\$0-9]", value):
+            if field in _PRICE and not re.match(r"^(?:NT\$|US\$|HK\$|TWD|NTD|USD|KRW|₩|\$)?\s*[0-9]", value):
                 continue
+            if field in ("t1", "t2") and re.search(r"r\s*[:/：]?\s*r\b", label):
+                continue            # ratio row, not a target
             out[field] = value.rstrip(" ,")
             break
 
@@ -323,7 +341,7 @@ def parse_rr(text: str):
 def is_phase1_only(text: str) -> bool:
     if not text:
         return False
-    return bool(re.search(r"PHASE 1 ONLY|Phase-1-only|跳過.*Top\s*\d", text, re.I))
+    return bool(re.search(r"PHASE 1 ONLY|Phase-1-only|僅\s*Phase[ -]1|跳過.*Top\s*\d", text, re.I))
 
 
 def compute_score(card: dict, text: str) -> tuple[float, int, float, bool, dict]:
@@ -347,11 +365,14 @@ def compute_score(card: dict, text: str) -> tuple[float, int, float, bool, dict]
         legacy = parse_rr(text)
         rr, rr_src = (legacy, "T2") if legacy is not None else (None, None)
     phase1 = is_phase1_only(text)
-    price_missing = any(ph in text for ph in _DECLINED_PHRASES)
+    price_missing = _lv.price_unavailable(text)
     # Phase-1-only and no-price cards are research notes, not trade plans: demote both.
     modifier = 0.35 if (phase1 or price_missing) else 1.0
-    # Score: verdict * conviction * (1 + rr/5) * modifier. No R:R -> factor 1, not a fake 1.5x.
-    score = weight * conf * (1 + min(rr, 5) / 5 if rr else 1.0) * modifier
+    # Score: verdict * (1 + rr/5) * modifier, scaled to 0-100. No R:R -> factor 1, not a fake 1.5x.
+    # R:R to T1 above 3 earns no bonus: those BUY cards won 12% (-0.58R) — tight stop or wishful T1.
+    # Conviction is shown but NOT scored: over 2,833 v2 cards it did not predict 20d return vs peers.
+    bonus = 1 + min(rr, 5) / 5 if rr and not (rr_src == "T1" and rr > 3) else 1.0
+    score = weight * 50 * bonus * modifier
     meta = {"grade": cd["grade"], "conv_source": conv_src, "rr_source": rr_src,
             "rr_t1": cd["rr_t1"], "rr_t2": cd["rr_t2"]}
     return round(score, 1), conf, rr, phase1, meta
@@ -363,6 +384,7 @@ def compute_top20(sectors_data: dict, quotes: dict | None = None) -> tuple[list,
     a card whose entry is off-scale vs the live quote is excluded and reported."""
     quotes = quotes or {}
     ranked, needs_reprice = [], []
+    tier_state = _tiers.load()
     for sector, sd in sectors_data.items():
         if sector in _u.NO_PEER_RANKING:
             continue            # serenity / tw_unassigned are watchlists, not comparables
@@ -370,6 +392,8 @@ def compute_top20(sectors_data: dict, quotes: dict | None = None) -> tuple[list,
             # Re-read final_decision text for scoring
             scan_date = t.get("scan_date")
             ticker = t.get("ticker")
+            if _tiers.tier_of(ticker, tier_state) == "removed":
+                continue            # no longer scanned: its last card must not keep a rank
             final_md = DAILY / scan_date / ticker / "final_decision.md"
             text = ""
             if final_md.exists():
@@ -378,7 +402,7 @@ def compute_top20(sectors_data: dict, quotes: dict | None = None) -> tuple[list,
                 except Exception:
                     text = ""
             score, conf, rr, phase1, meta = compute_score(t, text)
-            price_missing = any(ph in text for ph in _DECLINED_PHRASES)
+            price_missing = _lv.price_unavailable(text)
             q = quotes.get(ticker) or {}
             plan = _lv.plan_status(t, quote=q.get("price"))
             qstat = _lv.quote_status(q.get("quote_at")) if q else "UNAVAILABLE"
@@ -403,9 +427,9 @@ def compute_top20(sectors_data: dict, quotes: dict | None = None) -> tuple[list,
             rr2, rr2_derived = meta["rr_t2"], False
             if rr2 is None and None not in (emid, snum, t2s) and emid > snum:
                 rr2, rr2_derived = round((t2s - emid) / (emid - snum), 2), True
-            # LOW = the score rests on a fallback (default conviction or no R:R) —
-            # no ordinal rank for those; MEDIUM = derived T1 only; HIGH = all parsed.
-            tier = ("LOW" if ("conv default" in quality or "no R:R parsed" in quality)
+            # LOW = the score rests on a fallback (no R:R) — no ordinal rank for those;
+            # MEDIUM = derived T1 only; HIGH = all parsed.
+            tier = ("LOW" if "no R:R parsed" in quality
                     else "MEDIUM" if quality else "HIGH")
             ranked.append({
                 "trade_ready":  ready,
@@ -440,8 +464,29 @@ def compute_top20(sectors_data: dict, quotes: dict | None = None) -> tuple[list,
                 "rr_source":    meta["rr_source"],
                 "phase1_only":  phase1,
             })
-    ranked.sort(key=lambda x: (x["score"], x["conviction"]), reverse=True)
+    ranked.sort(key=lambda x: (x["score"], x["scan_date"]), reverse=True)
     return ranked[:20], needs_reprice
+
+
+def tiers_html(limit=40) -> str:
+    """Current scan tiers + the reason of every recent change (pipeline/tier_log.jsonl)."""
+    state, held = _tiers.load(), _tiers.held()
+    by = {}
+    for t in sorted(_u.static_universe() | held):
+        by.setdefault(_tiers.tier_of(t, state, held), []).append(t)
+    label = {"held": "持倉(每週,完整)", "core": "核心(每週)", "watch": "觀察(隔週)",
+             "tool": "工具(只跑 Phase 1)", "removed": "已剔除(不掃)"}
+    lists = "".join(f'<p><b>{label[k]} {len(by[k])}</b>:{_esc(" ".join(by[k]))}</p>' for k in label if by.get(k))
+    log = _tiers.LOG.read_text(encoding="utf-8").splitlines()[-limit:] if _tiers.LOG.is_file() else []
+    rows = "".join("<tr>" + "".join(f'<td class="px-2 py-1 border-b">{_esc(str(e[k] or "—"))}</td>'
+                                   for k in ("date", "ticker", "from", "to", "rule", "reason")) + "</tr>"
+                   for e in map(json.loads, reversed(log)))
+    table = ('<div class="overflow-x-auto"><table class="w-full text-xs mt-2"><tr class="bg-slate-100 text-left">'
+             + "".join(f'<th class="px-2 py-1">{h}</th>' for h in ("日期", "標的", "原層級", "新層級", "規則", "原因"))
+             + f"</tr>{rows}</table></div>") if rows else "<p>尚無異動紀錄</p>"
+    return (f'<details id="tiers" class="bg-white rounded-lg shadow p-4 text-sm"><summary class="font-bold cursor-pointer">'
+            f'掃描清單分層與異動原因(觀察 {len(by.get("watch", []))}、剔除 {len(by.get("removed", []))})</summary>'
+            f'<div class="mt-2 space-y-1">{lists}{table}</div></details>')
 
 
 def collect_payload() -> dict:
@@ -659,11 +704,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     __US_DCA__
   </section>
 
+  __TIERS__
+
   <section id="top20" class="bg-white rounded-lg shadow p-4">
     <div class="flex items-baseline justify-between mb-3 border-b pb-2">
       <div>
         <h2 class="text-xl font-bold">🔬 Research Rank <span class="text-sm font-normal text-amber-700">(legacy heuristic — 研究順位,不是「最值得買」)</span> <span class="text-xs font-normal text-slate-400">更新 __GENERATED__</span></h2>
-        <p class="text-xs text-slate-500">score = verdict × conviction × (1 + R:R T1 / 5) × modifier · Phase-1-only / 無報價 × 0.35 · 無法解析 R:R 時不套預設值 · conviction 用卡片百分比,只有 H/M/L 時取 75/55/40% · R:R T1 為卡片自述;R:R T2 / T1 / T2 的 ≈ 為由自述價位推得 · v2.0-baseline stated-T1 expectancy −0.152R,此表僅供研究分配</p>
+        <p class="text-xs text-slate-500">score = verdict × 50 × (1 + R:R T1 / 5) × modifier（R:R T1 > 3 不加分,歷史勝率僅 12%;conviction 只顯示、不計分:回測對同業超額報酬沒有預測力） · Phase-1-only / 無報價 × 0.35 · 無法解析 R:R 時不套預設值 · conviction 用卡片百分比,只有 H/M/L 時取 75/55/40% · R:R T1 為卡片自述;R:R T2 / T1 / T2 的 ≈ 為由自述價位推得 · v2.0-baseline stated-T1 expectancy −0.152R,此表僅供研究分配</p>
       </div>
       <div class="text-xs text-slate-500">Trade Ready = quote (LIVE / STALE / UNAVAILABLE) × plan (PRICED / UNPRICED / LEVELS_INVALID / LEVEL_SCALE_SUSPECT) → ACTIONABLE / NEEDS_REPRICE（數字錯,要重掃）/ RESEARCH_ONLY（無價位計畫）/ DATA_STALE · 尺度異常不進榜：__NEEDS_REPRICE__</div>
     </div>
@@ -1387,7 +1434,7 @@ def render_top20_rows(top20: list) -> str:
     for i, t in ordered:
         if i == "SEP":
             rows.append('<tr><td colspan="17" class="bg-amber-50 text-amber-800 text-[11px] px-2 py-1">'
-                        f'── Insufficient score quality — 不給名次（{len(low)} 檔:卡片無 conviction 或無 R:R）──</td></tr>')
+                        f'── Insufficient score quality — 不給名次（{len(low)} 檔:卡片無 R:R）──</td></tr>')
             continue
         v = t["verdict"]
         vcls = {"BUY": "bg-green-100 text-green-800", "HOLD": "bg-amber-100 text-amber-800",
@@ -2177,6 +2224,7 @@ def main():
             .replace("__US_DCA__", render_dca_panel() + "\n" + render_crash_panel())
             .replace("__SERENITY_SUMMARY__", render_serenity_summary())
             .replace("__SERENITY__", render_serenity_panel())
+            .replace("__TIERS__", tiers_html())
             .replace("__TOP20_ROWS__", top20_html)
             .replace("__NEEDS_REPRICE__", (", ".join(f"{n['ticker']} ({_esc(n['reason'])})" for n in payload.get("needs_reprice", [])) or "none"))
             .replace("__DATA__", json.dumps(payload, ensure_ascii=False)))

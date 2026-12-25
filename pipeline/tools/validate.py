@@ -26,14 +26,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_dashboard as bd  # reuse collect_payload/compute_top20/derive_targets
+from levels import price_unavailable
 
 ROOT = Path(os.environ.get("TRADING_SCANS_ROOT") or Path(__file__).resolve().parents[2])
 TOOLS = Path(__file__).resolve().parent
 SANITY_PCT = float(os.environ.get("SANITY_PCT", "40"))
-
-
-# "無即時" stem covers 無即時報價 / 無即時價格 / 無即時行情 (all = no real-time price).
-_PP_PHRASES = ("PRICE_DATA_UNAVAILABLE", "無即時", "暫不給進出場", "無法計算", "不設固定價位")
 
 
 def _price_pending(scan_date, ticker):
@@ -46,7 +43,7 @@ def _price_pending(scan_date, ticker):
         txt = fd.read_text(encoding="utf-8")
     except Exception:
         return False
-    return any(s in txt for s in _PP_PHRASES)
+    return price_unavailable(txt)
 
 
 def live_price(ticker):

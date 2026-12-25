@@ -14,6 +14,7 @@ daily/{DATE}/{TICKER}/fundamentals.md
 daily/{DATE}/{TICKER}/market.md
 daily/{DATE}/{TICKER}/news.md
 daily/{DATE}/{TICKER}/sentiment.md
+daily/{DATE}/{SECTOR}/peer_table.md            # 同業數字,程式產生,單位一致(無同業的 sector 仍有此檔,只看自己那列)
 ```
 
 If `daily/{DATE}/{TICKER}/debate/round_{N-1}_bull.md` exists, counter it directly.
@@ -26,7 +27,8 @@ If `daily/{DATE}/{TICKER}/debate/round_{N-1}_bull.md` exists, counter it directl
 4. **Valuation risk**: bear case multiple × bear EPS = downside %
 5. **Competitive / regulatory threats**
 6. **Technical risks**: extension, distribution, breakdown levels
-7. **Counter to bull**: address each bull point
+7. **Better alternative**: which named peer offers the same exposure on better terms, with the number that shows it; and is the bull's claimed edge already in the price?
+8. **Counter to bull**: address each bull point
 
 ## Output
 
@@ -50,6 +52,9 @@ Save to `daily/{DATE}/{TICKER}/debate/round_{N}_bear.md`:
 
 ## Competitive / regulatory
 ...
+
+## 更好的替代標的
+- {PEER}: ...(沒有就寫「無」)
 
 ## Tactical (technical)
 Key breakdown level $X.XX. RSI extension. Distribution signs.

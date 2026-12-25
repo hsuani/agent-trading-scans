@@ -257,20 +257,7 @@ TICKER_TEMPLATE = r"""
 
     <details class="mb-4 border border-slate-200 rounded">
       <summary class="bg-slate-50 px-4 py-2 font-semibold">Phase 4 — 風險辯論 (Risk debate)</summary>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
-        <div>
-          <h4 class="font-bold text-red-700 mb-2">⚡ 進攻 (Aggressive)</h4>
-          <div class="agent-prose text-sm bg-red-50 p-3 rounded border border-red-200">{aggressive_html}</div>
-        </div>
-        <div>
-          <h4 class="font-bold text-blue-700 mb-2">🛡️ 保守 (Conservative)</h4>
-          <div class="agent-prose text-sm bg-blue-50 p-3 rounded border border-blue-200">{conservative_html}</div>
-        </div>
-        <div>
-          <h4 class="font-bold text-slate-700 mb-2">⚖️ 中立 (Neutral)</h4>
-          <div class="agent-prose text-sm bg-slate-100 p-3 rounded border border-slate-300">{neutral_html}</div>
-        </div>
-      </div>
+      <div class="grid grid-cols-1 gap-4 p-4">{risk_html}</div>
     </details>
 
   </div>
@@ -438,7 +425,7 @@ def render_ticker_block(date: str, ticker: str) -> tuple[str, str]:
     """Returns (nav_link_html, ticker_section_html)."""
     base = _DBASE / date / ticker
     if not base.exists():
-        return ("", f"<div class='bg-white p-4 mb-4 rounded shadow'>Missing data for {ticker}</div>")
+        return ("", f"<div class='bg-white p-4 mb-4 rounded shadow'>{ticker}:今天沒有掃描(隔週觀察、已剔除,或該次掃描失敗)</div>")
 
     final_md = read_md(base / "final_decision.md")
     verdict_info = parse_verdict(final_md)
@@ -457,9 +444,11 @@ def render_ticker_block(date: str, ticker: str) -> tuple[str, str]:
     trade_proposal = md_to_html(read_md(base / "trade_proposal.md"))
 
     rd = base / "risk_debate"
-    aggressive = md_to_html(read_md(rd / "aggressive.md"))
-    conservative = md_to_html(read_md(rd / "conservative.md"))
-    neutral = md_to_html(read_md(rd / "neutral.md"))
+    # v3 runs only the conservative voice; older reports still have all three
+    risk = "".join(f'<div><h4 class="font-bold text-slate-700 mb-2">{label}</h4>'
+                   f'<div class="agent-prose text-sm bg-slate-50 p-3 rounded border border-slate-200">{md_to_html(read_md(rd / f))}</div></div>'
+                   for f, label in (("aggressive.md", "⚡ 進攻 (Aggressive)"), ("conservative.md", "🛡️ 保守 (Conservative)"),
+                                    ("neutral.md", "⚖️ 中立 (Neutral)")) if (rd / f).exists())
 
     final_decision_html = md_to_html(final_md)
 
@@ -486,9 +475,7 @@ def render_ticker_block(date: str, ticker: str) -> tuple[str, str]:
         bear_html=bear or "<em>n/a</em>",
         investment_plan_html=investment_plan or "<em>n/a</em>",
         trade_proposal_html=trade_proposal or "<em>n/a</em>",
-        aggressive_html=aggressive or "<em>n/a</em>",
-        conservative_html=conservative or "<em>n/a</em>",
-        neutral_html=neutral or "<em>n/a</em>",
+        risk_html=risk or "<em>n/a</em>",
         final_decision_html=final_decision_html or "<em>n/a</em>",
         chart_data_json=chart_json,
     )

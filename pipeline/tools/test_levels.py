@@ -23,8 +23,23 @@ assert parse_rr("no ratio here") is None and parse_rr("R:R to T2 ≈ 2.70") == 2
 assert derive_targets("$100 – $104", "$95", None)[2] is None
 s_none = compute_score({"verdict": "BUY"}, "VERDICT: BUY 信心度 60%")[0]
 s_rr = compute_score({"verdict": "BUY"}, "VERDICT: BUY 信心度 60% R:R to T2 = 2.5")[0]
-assert s_none == 60.0 and s_rr == 90.0, (s_none, s_rr)
-assert compute_score({"verdict": "BUY"}, "VERDICT: BUY 信心度 60% PRICE_DATA_UNAVAILABLE")[0] == 21.0
+assert s_none == 50.0 and s_rr == 75.0, (s_none, s_rr)
+assert compute_score({"verdict": "BUY"}, "VERDICT: BUY 信心度 60% PRICE_DATA_UNAVAILABLE")[0] == 17.5
+
+# 0a. Targets: currency prefix and thousands commas are part of the price, the
+#     "R:R to T1" ratio row never is (3037.TW 2026-12-24 showed T1 = 2.0).
+from build_dashboard import parse_final_decision as pfd  # noqa: E402
+c = pfd("| Target 1 | TWD 790.00 |\n| Target 2 | TWD 858.00 |\n| R:R to T1 | 2.0（655 進場） |")
+assert (c["t1"], c["t2"]) == ("790.00", "858.00"), c
+c = pfd("| **Target 1 (T1)** | NT$3,682 |\n| Target 2 | **NT$4,734** |")
+from levels import parse_price  # noqa: E402
+assert (parse_price(c["t1"]), parse_price(c["t2"])) == (3682.0, 4734.0), c
+c = pfd("| R:R to T1 | 2.0 |\n| R:R T2 | 3.1 |")
+assert (c["t1"], c["t2"]) == ("", ""), c
+c = pfd("至 T1 約 1.8、至 T2 約 3.0\n| Target 1 | $316.00 |\n| Target 2 | $339.63 |")
+assert (c["t1"], c["t2"]) == ("316.00", "339.63"), c
+c = pfd("目標: T1 $6,095、T2 $7,440")
+assert (c["t1"], c["t2"]) == ("6,095", "7,440"), c
 
 # 0b. The PM's trade-card table is the primary source: letter grade maps to a %
 #     only when the card gives none, R:R to T1 drives the score, 不適用 is None.
@@ -37,7 +52,8 @@ assert parse_card("| Conviction | REJECT 信心 M |\n| R:R to T1 | 不適用（�
 assert parse_card("| Conviction | M（續抱）／L（加碼） |")["grade"] == "M"
 sc, conf, rr, _, meta = compute_score({"verdict": "BUY"}, card)
 assert (conf, rr, meta["conv_source"], meta["rr_source"]) == (GRADE_PCT["M"], 1.5, "grade", "T1")
-assert sc == round(55 * (1 + 1.5 / 5), 1), sc
+assert sc == round(50 * (1 + 1.5 / 5), 1), sc      # conviction is displayed, not scored
+assert compute_score({"verdict": "BUY"}, card.replace("1.5", "4.0"))[0] == 50.0, "R:R to T1 > 3 earns no bonus"
 assert compute_score({"verdict": "BUY"}, "VERDICT: BUY 信心度 60%")[4]["conv_source"] == "stated"
 assert compute_score({"verdict": "BUY"}, "nothing here")[4] == {"grade": None, "conv_source": "default", "rr_source": None, "rr_t1": None, "rr_t2": None}
 

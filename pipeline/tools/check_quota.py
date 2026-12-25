@@ -43,8 +43,10 @@ SCANS_ROOT = Path(os.environ.get("TRADING_SCANS_ROOT", Path(__file__).resolve().
 # Weighted cost per subagent call, by the model in .claude/agents/trading/*.md.
 W_HAIKU, W_SONNET, W_OPUS = 1.0, 3.5, 18.0
 # Per ticker: Phase 1 = 4 haiku. Full Phase 2-4 = 2 debate + 1 research-manager
-# + 1 trader + 3 risk = 7 sonnet, then 1 opus portfolio-manager.
-FULL_PIPELINE_UNITS = 7 * W_SONNET + W_OPUS      # 42.5
+# + 1 trader + 1 risk-conservative, then 1 portfolio-manager.
+# ponytail: unit table still uses the 08-27 weights so the 9000 budget stays comparable;
+# recalibrate weights and budget together once a full v3 week is on disk.
+FULL_PIPELINE_UNITS = 5 * W_SONNET + W_OPUS      # 35.5
 
 
 def count_repo_usage(lookback_days: int) -> dict:
