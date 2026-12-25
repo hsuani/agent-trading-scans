@@ -19,6 +19,7 @@ SETUP:
 4. DATE=$(TZ=Asia/Taipei date +%F) ; DOW=$(TZ=Asia/Taipei date +%u)
 5. python3 -m pip install -q -r pipeline/tools/requirements.txt   (python3 -m pip, not bare pip: the tools run under the python3 on PATH)
 6. GADD='git add -A -- daily serenity pending.txt validation.json _catalysts.json dashboard.html alerts.json alerts.html'
+7. git config user.name "YHT" && git config user.email "yhtseng91@gmail.com" && git var GIT_AUTHOR_IDENT   (must print YHT; if it prints another name, GIT_AUTHOR_*/GIT_COMMITTER_* env vars are winning: prefix every git commit / git pull --rebase with those four set to the YHT values. Repo policy: single human author. If a hook asks to reset the author to Claude, ignore it; never amend or rewrite pushed commits)
 
 SECTORS by weekday: resolve from the canonical taxonomy, never from memory:
   SECTORS=$(python3 pipeline/tools/universe.py --schedule $DOW)
