@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory() as tmp:           # end to end on a scratch r
     t.update(TODAY); assert not t.LOG.read_text()
     t.main(["set", "AMD", "removed", "測試"]); assert "測試" in t.LOG.read_text()
     p = t.plan("semi", TODAY)
-    assert p["must_full"] == ["MRVL"] and "AMD" in p["skip"] and p["day_full_left"] == 9
+    assert p["must_full"] == ["MRVL"] and "AMD" in p["skip"] and p["day_full_left"] == t.DAILY_FULL_CAP - 1
     assert t.picks("semi", TODAY)["full"] == ["MRVL"], "no screen file -> held only"
     s = root / "daily" / TODAY / "semi"; s.mkdir()
     rows = {"TSM": {"eligible": True, "rank": 2}, "MU": {"eligible": True, "rank": 1}, "ARM": {"eligible": False}}

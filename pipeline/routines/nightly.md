@@ -48,6 +48,6 @@ STEP 4 — AUTO-FIX (only if validate exited non-zero): read validation.json; co
 
 FINALIZE COMMIT: $GADD && git commit -m "finalize $DATE" && git push origin main (push fail: git pull --rebase -X theirs, retry).
 
-NOTE: check_quota.py needs local ~/.claude logs absent here — ignore quota, mode=plan_all; the 10-a-day cap comes from tiers.py. dashboard.html also auto-rebuilds via the merge-scan-data GitHub Action on every push to daily/**|serenity/**, so freshness does not depend on this session reaching STEP 3.
+NOTE: check_quota.py needs local ~/.claude logs absent here — ignore quota, mode=plan_all; the daily full-run cap comes from tiers.py. dashboard.html also auto-rebuilds via the merge-scan-data GitHub Action on every push to daily/**|serenity/**, so freshness does not depend on this session reaching STEP 3.
 
 FINAL REPLY: one line — DATE, serenity status (FRESH/STALE + newest), price probe result (quote_source + history_source for us and tw), sectors done vs pending, how many tickers got full Phase 2-4 and with which models (fable PM count), BUYs changed to HOLD by the gate, tickers skipped by tier, autofix sectors re-scanned, VALIDATION errors or 通過, commit pushed or error.

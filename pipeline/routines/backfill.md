@@ -54,6 +54,6 @@ FINALIZE COMMIT: $GADD && git commit -m "finalize $DATE" && git push origin main
 
 If A and B both nothing, reply nothing needed backfill.
 
-NOTE: check_quota.py needs local ~/.claude logs absent here — ignore quota, mode=plan_all; the 10-a-day cap comes from tiers.py and is shared with the nightly run, so late backfills may get Phase 1 only. dashboard.html also auto-rebuilds via the merge-scan-data GitHub Action on every push to daily/**|serenity/**.
+NOTE: check_quota.py needs local ~/.claude logs absent here — ignore quota, mode=plan_all; the daily full-run cap comes from tiers.py and is shared with the nightly run, so late backfills may get Phase 1 only. dashboard.html also auto-rebuilds via the merge-scan-data GitHub Action on every push to daily/**|serenity/**.
 
 FINAL REPLY: one line — DATE, price probe result (quote_source + history_source for us and tw), today-sectors done, detected + price-missing + pending cleared vs still-pending (and how many sectors the 3-sector budget left for next run), how many tickers got full Phase 2-4 and with which models (fable PM count), BUYs changed to HOLD by the gate, tickers skipped by tier, autofix sectors re-scanned, VALIDATION errors or 通過, commit pushed or push error.

@@ -35,7 +35,7 @@ import universe as u  # noqa: E402
 ROOT = u.ROOT
 STATE, LOG = ROOT / "pipeline" / "tiers.json", ROOT / "pipeline" / "tier_log.jsonl"
 TIERS = ("core", "watch", "removed")          # held / tool are derived, never stored
-DAILY_FULL_CAP = 10                           # non-held full runs per Taipei day, nightly + backfill together
+DAILY_FULL_CAP = 18                           # non-held full runs per Taipei day, nightly + backfill together
 D1_SCANS, D2_FULLS, U1_SCANS = 8, 2, 2
 COOLDOWN, R1_DAYS, R2_DAYS, WATCH_GAP = 28, 182, 15, 11   # 11: a mid-week backfill must not cost a cycle
 _STANCE = re.compile(r"\b(LONG|NEUTRAL|SHORT_OR_AVOID)\b")
