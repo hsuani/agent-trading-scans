@@ -19,8 +19,8 @@ RSI14 = 45.85，位於中性區，較 12-18 的 53.71 回落，未進入超買�
 
 ## Key levels
 - Resistance: $36.26 (MA20 / BB 中軌), $36.73 (2026-07-29 local low，已跌破，轉為上方壓力), $42.42 (MA50), $42.72 (2026-12-03 local high), $50.57 (2026-10-16 local low，現為上方壓力), $52.76 (2026-09-03 local low，現為上方壓力), $88.36 (2026-10-06 local high), $97.79 (2026-08-17 local high)
-- Support:    $34.10 (2025-12-22 intraday low，即 2026-12-22), $31.31 (2026-12-11 intraday low), $27.61 (2026-11-25 local low)
-- Stop-loss suggestion (logical, not advice): 收盤below $34.10 (12-22 低點失守，短線結構確認轉弱)；結構性失效參考 $27.61 (2026-11-25 local low)
+- Support:    $34.10 (2026-12-22 intraday low), $31.31 (2026-12-11 intraday low), $27.61 (2026-11-25 local low)
+- Stop-loss suggestion (logical, not advice): 收盤跌破 $34.10 (12-22 低點失守，短線結構確認轉弱)；結構性失效參考 $27.61 (2026-11-25 local low)
 
 註：ta levels 工具將 $36.73、$50.57、$52.76 標為 support，但目前價格已位於其下方，本報告依價格行為改列為 resistance。
 
